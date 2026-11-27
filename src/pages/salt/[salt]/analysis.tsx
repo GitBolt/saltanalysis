@@ -16,6 +16,11 @@ import { getSaltPrelims } from "@/utils/prelims";
 import { trackEvent } from "@/utils/mixpanel";
 import { getFeaturedSalt } from "@/data/featured";
 import { contentDate, isUnlistedSaltId } from "@/utils/listing";
+import ShareBar from "@/components/ShareBar";
+import RevisionToggle from "@/components/RevisionToggle";
+import MiniQuiz, { MiniQuizQuestion } from "@/components/MiniQuiz";
+import { buildMiniQuiz } from "@/utils/miniQuiz";
+import { examSaltIds, ionByFormula, testLinks, GROUP_NAMES } from "@/data/content";
 
 const SaltAnalysisFlow = dynamic(() => import("@/components/SaltAnalysisFlow"), {
   ssr: false,
@@ -36,6 +41,9 @@ interface AnalysisProps {
     name: string;
     formula: string;
   }>;
+  examIds: string[];
+  quiz: MiniQuizQuestion[];
+  learn: Array<{ href: string; label: string }>;
 }
 
 const renderTests = (tests: Test[]) => {
@@ -101,6 +109,9 @@ const Analysis: React.FC<AnalysisProps> = ({
   salt,
   writeup,
   related,
+  examIds,
+  quiz,
+  learn,
 }) => {
   const [isNotebookTheme, setIsNotebookTheme] = useState(true);
   const [showFlow, setShowFlow] = useState(false);
@@ -230,6 +241,16 @@ const Analysis: React.FC<AnalysisProps> = ({
           </button>
         </div>
 
+        <ShareBar
+          text={`${salt.name} (${salt.formula}) salt analysis: full table, equations and viva`}
+          path={`/salt/${salt.id}/analysis`}
+          placement="salt_top"
+          floating
+        />
+        {!unlisted && (
+          <RevisionToggle saltId={salt.id} saltName={salt.name} examSaltIds={examIds} />
+        )}
+
         <div className={styles.section}>
           <h2 className={styles.sectionTitle}>Aim</h2>
           <p className={styles.blueText}>
@@ -307,6 +328,26 @@ const Analysis: React.FC<AnalysisProps> = ({
                 </li>
               ))}
             </ol>
+          </div>
+        )}
+
+        <MiniQuiz
+          saltName={salt.name}
+          saltFormula={salt.formula}
+          path={`/salt/${salt.id}/analysis`}
+          questions={quiz}
+        />
+
+        {learn.length > 0 && (
+          <div className={`${styles.section} ${styles.noPrint}`}>
+            <h2 className={styles.sectionTitle}>Revise the ions and tests</h2>
+            <ul className={styles.relatedList}>
+              {learn.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 
@@ -451,8 +492,28 @@ export const getStaticProps: GetStaticProps = async ({
     formula: item.formula,
   }));
 
+  const cationContent = ionByFormula(salt.cation.formula);
+  const anionContent = ionByFormula(salt.anion.formula);
+  const learn = [
+    cationContent && { href: `/ion/${cationContent.slug}`, label: `Tests for ${cationContent.formula} (${cationContent.name})` },
+    anionContent && { href: `/ion/${anionContent.slug}`, label: `Tests for ${anionContent.formula} (${anionContent.name})` },
+    cationContent?.group && { href: `/group/${cationContent.group}`, label: `${GROUP_NAMES[cationContent.group]} reagent and precipitates` },
+    ...testLinks([...(anionContent?.tests ?? []).slice(0, 2), ...(cationContent?.tests ?? []).slice(0, 2)]).map((t) => ({
+      href: t.href,
+      label: t.label,
+    })),
+  ].filter((x): x is { href: string; label: string } => Boolean(x));
+
   return {
     props: {
+      examIds: examSaltIds(),
+      quiz: buildMiniQuiz(
+        salt.cation,
+        salt.anion,
+        salt.formula,
+        writeup?.cationTests ?? salt.cation.tests
+      ),
+      learn: Array.from(new Map(learn.map((l) => [l.href, l])).values()),
       salt: {
         id: salt.id,
         name: salt.name,

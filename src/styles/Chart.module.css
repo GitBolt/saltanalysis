@@ -1,0 +1,167 @@
+.page {
+  max-width: 1000px;
+  margin: 0 auto 8rem;
+  padding: clamp(4.5rem, 11vh, 7rem) 16px 2rem;
+}
+
+.page h1 {
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  margin: 0 0 0.6rem;
+}
+
+.lead {
+  color: var(--mute);
+  line-height: 1.55;
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  background: #1f6feb;
+  color: #fff !important;
+  border: 0;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+
+.sheet {
+  background: #fff;
+  color: #111;
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin: 1.5rem 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  overflow-x: auto;
+}
+
+.sheetHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 2px solid #111;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.sheetHead h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.sheetHead span {
+  font-weight: 700;
+  color: #1f4fbf;
+  white-space: nowrap;
+}
+
+.sheet h3 {
+  font-size: 12.5px;
+  margin: 10px 0 4px;
+}
+
+.sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+.row2 table {
+  min-width: 0;
+}
+
+.sheet th,
+.sheet td {
+  border: 1px solid #999;
+  padding: 3px 5px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sheet th {
+  background: #eef2f8;
+}
+
+.ion {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sheetFoot {
+  margin: 10px 0 0;
+  text-align: center;
+  font-weight: 600;
+  color: #1f4fbf;
+}
+
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  .screenOnly {
+    display: none !important;
+  }
+  .page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sheet {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    font-size: 11.4px;
+    line-height: 1.36;
+    overflow: visible;
+  }
+  .sheet table {
+    min-width: 0;
+  }
+  .sheet th,
+  .sheet td {
+    padding: 4px 6px;
+  }
+  .sheet h3 {
+    font-size: 14px;
+    margin: 11px 0 5px;
+  }
+  .sheetHead h2 {
+    font-size: 20px;
+  }
+}

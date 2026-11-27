@@ -14,11 +14,11 @@ type SaltLink = {
 const GROUPS = [
   ["0", "NH₄⁺", "NaOH, heat; Nessler’s reagent. Always first. Then stop if positive."],
   ["I", "Pb²⁺ (also Ag⁺, Hg₂²⁺ in older lists)", "Dilute HCl. White ppt; PbCl₂ soluble in hot water."],
-  ["II", "Cu²⁺, As³⁺, …", "H₂S in dilute HCl. CuS is black."],
-  ["III", "Al³⁺, Fe³⁺", "NH₄Cl + NH₄OH. White gelatinous Al(OH)₃ or reddish-brown Fe(OH)₃."],
+  ["II", "Pb²⁺, Cu²⁺, As³⁺", "H₂S in dilute HCl. PbS and CuS are black; As₂S₃ is yellow."],
+  ["III", "Al³⁺, Fe³⁺", "Original solution heated with a few drops of conc. HNO₃, cooled, then solid NH₄Cl + excess NH₄OH. White gelatinous Al(OH)₃ or reddish-brown Fe(OH)₃."],
   ["IV", "Zn²⁺, Ni²⁺, Co²⁺, Mn²⁺", "H₂S in ammoniacal medium. ZnS is white."],
-  ["V", "Ba²⁺, Sr²⁺, Ca²⁺", "(NH₄)₂CO₃. Then flame + chromate / sulphate / oxalate."],
-  ["VI", "Mg²⁺", "Na₂HPO₄ after I-V are absent. Scratch the tube."],
+  ["V", "Ba²⁺, Sr²⁺, Ca²⁺", "Original solution + solid NH₄Cl + excess NH₄OH + solid (NH₄)₂CO₃. Then chromate / sulphate / oxalate, and flame."],
+  ["VI", "Mg²⁺", "Na₂HPO₄ in the ammoniacal original solution after I-V are absent. Warm and scratch the tube."],
 ];
 
 const ANIONS = [

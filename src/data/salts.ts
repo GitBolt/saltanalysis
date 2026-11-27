@@ -113,3 +113,9 @@ export const getRelatedSaltPages = (cation: Ion, anion: Ion): SaltSummary[] => {
     .filter((salt) => salt.id !== formulaToUrl(cation.formula, anion.formula))
     .slice(0, 3);
 };
+
+/** Every ion from the JSON files, keyed by formula. */
+export const getIonByFormula = (formula: string): Ion | undefined =>
+  [...readJsonFile("cations.json"), ...readJsonFile("anions.json")].find(
+    (ion) => ion.formula === formula
+  );

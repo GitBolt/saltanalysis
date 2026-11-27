@@ -3,10 +3,10 @@ import { removeCharge } from "@/utils/formula";
 
 const COLOURED_CATIONS: Record<string, string> = {
   Cu: "Blue",
-  Fe: "Pale green",
-  Ni: "Green",
+  Fe: "Light green",
+  Ni: "Bright green",
   Co: "Pink",
-  Mn: "Pale pink",
+  Mn: "Light pink",
 };
 
 const Fe3 = "Fe³⁺";

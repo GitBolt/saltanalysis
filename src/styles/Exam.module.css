@@ -1,0 +1,142 @@
+.page {
+  max-width: 1040px;
+  margin: 0 auto 8rem;
+  padding: clamp(4.5rem, 11vh, 7rem) 16px 2rem;
+}
+
+.page h1 {
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  margin: 0 0 0.8rem;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  color: var(--mute);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.rules {
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+}
+
+.primary {
+  min-height: 46px;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  border: 0;
+  background: #1f6feb;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stage h2,
+.answer h2 {
+  font-size: 1.1rem;
+  margin: 1.2rem 0 0.5rem;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.step {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--glass);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.step:hover:not(:disabled) {
+  background: var(--glass-strong);
+}
+
+.stepRan {
+  border-color: #4c8dff;
+}
+
+.observation {
+  margin: 0.35rem 0 0.2rem 0.8rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid #4c8dff;
+  line-height: 1.5;
+}
+
+.answer {
+  position: sticky;
+  top: 1rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.answer label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.92rem;
+}
+
+.answer select {
+  min-height: 42px;
+  padding: 0.4rem;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.verdict {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.55;
+}
+
+.share {
+  text-align: center;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: #1f8f4e;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.about {
+  margin-top: 3rem;
+  line-height: 1.6;
+}
+
+.about h2 {
+  font-size: 1.2rem;
+}

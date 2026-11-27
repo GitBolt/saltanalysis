@@ -1,18 +1,105 @@
 # Salt Analysis
 
-Qualitative salt analysis writeups. Used most by Class 12 CBSE / ISC students.
+Qualitative inorganic salt analysis for the Class 11 and 12 chemistry practical (CBSE, ISC and state boards). Follows the NCERT laboratory manual scheme: preliminary tests, anion tests with dilute and conc. H2SO4, cation groups 0 to VI, confirmatory tests, equations and viva.
 https://saltanalysis.com
 
 Copper sulphate is blue. Ammonium chloride smells of ammonia. Write BaCl2, not Ba(Cl)2.
 
-## Guides
+## Guides and tools
 
-- How to do salt analysis: https://saltanalysis.com/how-to-do-salt-analysis
+- How to do salt analysis (full scheme): https://saltanalysis.com/how-to-do-salt-analysis
+- One-page salt analysis chart (A4 PDF): https://saltanalysis.com/salt-analysis-chart
+- Chart PDF file: https://saltanalysis.com/salt-analysis-chart.pdf
+- Exam Mode, unknown-salt practical simulator: https://saltanalysis.com/exam
 - Viva questions: https://saltanalysis.com/viva
-- Unknown salt quiz: https://saltanalysis.com/quiz
-- Create a salt: https://saltanalysis.com/lab
+- Quiz: https://saltanalysis.com/quiz
+- Create any salt and view its analysis: https://saltanalysis.com/lab
+- About and how content is checked: https://saltanalysis.com/about
 
-## Common salts
+## Cation groups (group reagents)
+
+- All groups: https://saltanalysis.com/group
+- Group 0: https://saltanalysis.com/group/zero
+- Group I: https://saltanalysis.com/group/1
+- Group II: https://saltanalysis.com/group/2
+- Group III: https://saltanalysis.com/group/3
+- Group IV: https://saltanalysis.com/group/4
+- Group V: https://saltanalysis.com/group/5
+- Group VI: https://saltanalysis.com/group/6
+
+## Confirmatory test for each ion
+
+- All ions: https://saltanalysis.com/ion
+- Sodium ion (Na⁺): https://saltanalysis.com/ion/sodium-na
+- Potassium ion (K⁺): https://saltanalysis.com/ion/potassium-k
+- Ammonium ion (NH₄⁺): https://saltanalysis.com/ion/ammonium-nh4
+- Magnesium ion (Mg²⁺): https://saltanalysis.com/ion/magnesium-mg
+- Barium ion (Ba²⁺): https://saltanalysis.com/ion/barium-ba
+- Zinc ion (Zn²⁺): https://saltanalysis.com/ion/zinc-zn
+- Aluminium ion (Al³⁺): https://saltanalysis.com/ion/aluminium-al
+- Ferrous ion (iron(II) ion) (Fe²⁺): https://saltanalysis.com/ion/iron-ii-fe2
+- Ferric ion (iron(III) ion) (Fe³⁺): https://saltanalysis.com/ion/iron-iii-fe3
+- Cupric ion (copper(II) ion) (Cu²⁺): https://saltanalysis.com/ion/copper-cu
+- Lead ion (lead(II) ion) (Pb²⁺): https://saltanalysis.com/ion/lead-pb
+- Strontium ion (Sr²⁺): https://saltanalysis.com/ion/strontium-sr
+- Calcium ion (Ca²⁺): https://saltanalysis.com/ion/calcium-ca
+- Arsenic ion (arsenic(III)) (As³⁺): https://saltanalysis.com/ion/arsenic-as
+- Cobalt ion (cobalt(II) ion) (Co²⁺): https://saltanalysis.com/ion/cobalt-co
+- Nickel ion (nickel(II) ion) (Ni²⁺): https://saltanalysis.com/ion/nickel-ni
+- Manganese ion (manganese(II) ion) (Mn²⁺): https://saltanalysis.com/ion/manganese-mn
+- Chloride ion (Cl⁻): https://saltanalysis.com/ion/chloride-cl
+- Bromide ion (Br⁻): https://saltanalysis.com/ion/bromide-br
+- Iodide ion (I⁻): https://saltanalysis.com/ion/iodide-i
+- Fluoride ion (F⁻): https://saltanalysis.com/ion/fluoride-f
+- Sulphate ion (SO₄²⁻): https://saltanalysis.com/ion/sulphate-so4
+- Nitrate ion (NO₃⁻): https://saltanalysis.com/ion/nitrate-no3
+- Carbonate ion (CO₃²⁻): https://saltanalysis.com/ion/carbonate-co3
+- Sulphide ion (S²⁻): https://saltanalysis.com/ion/sulphide-s
+- Sulphite ion (SO₃²⁻): https://saltanalysis.com/ion/sulphite-so3
+- Phosphate ion (PO₄³⁻): https://saltanalysis.com/ion/phosphate-po4
+- Nitrite ion (NO₂⁻): https://saltanalysis.com/ion/nitrite-no2
+- Hydroxide ion (OH⁻): https://saltanalysis.com/ion/hydroxide-oh
+- Acetate ion (CH₃COO⁻): https://saltanalysis.com/ion/acetate-ch3coo
+- Oxalate ion (C₂O₄²⁻): https://saltanalysis.com/ion/oxalate-c2o4
+
+## Named tests
+
+- All tests: https://saltanalysis.com/test
+- Brown ring test: https://saltanalysis.com/test/brown-ring-test
+- Chromyl chloride test: https://saltanalysis.com/test/chromyl-chloride-test
+- Nessler’s reagent test: https://saltanalysis.com/test/nesslers-reagent-test
+- Silver nitrate test: https://saltanalysis.com/test/silver-nitrate-test
+- Layer test: https://saltanalysis.com/test/layer-test
+- Lime water test: https://saltanalysis.com/test/lime-water-test
+- Ester test: https://saltanalysis.com/test/ester-test
+- Ferric chloride test: https://saltanalysis.com/test/ferric-chloride-test
+- Flame test: https://saltanalysis.com/test/flame-test
+- Blue lake test: https://saltanalysis.com/test/blue-lake-test
+- Ammonium molybdate test: https://saltanalysis.com/test/ammonium-molybdate-test
+- Sodium nitroprusside test: https://saltanalysis.com/test/sodium-nitroprusside-test
+- Lead acetate test: https://saltanalysis.com/test/lead-acetate-test
+- Barium chloride test: https://saltanalysis.com/test/barium-chloride-test
+- Potassium ferrocyanide test: https://saltanalysis.com/test/potassium-ferrocyanide-test
+- Potassium iodide test: https://saltanalysis.com/test/potassium-iodide-test
+- Potassium chromate test: https://saltanalysis.com/test/potassium-chromate-test
+- Dimethylglyoxime test: https://saltanalysis.com/test/dimethylglyoxime-test
+- Potassium thiocyanate test: https://saltanalysis.com/test/potassium-thiocyanate-test
+- Disodium hydrogen phosphate test: https://saltanalysis.com/test/disodium-hydrogen-phosphate-test
+- KMnO₄ decolourisation test: https://saltanalysis.com/test/kmno4-decolourisation-test
+- Dry heating test: https://saltanalysis.com/test/dry-heating-test
+
+## Identify a salt by colour or smell
+
+- Blue salt: https://saltanalysis.com/identify/blue-salt
+- Green salt: https://saltanalysis.com/identify/green-salt
+- Pink salt: https://saltanalysis.com/identify/pink-salt
+- Brown salt: https://saltanalysis.com/identify/brown-salt
+- White salt: https://saltanalysis.com/identify/white-salt
+- Salt with an ammonia smell: https://saltanalysis.com/identify/ammonia-smell
+- Salt with a vinegar smell: https://saltanalysis.com/identify/vinegar-smell
+- Salt with a rotten egg smell: https://saltanalysis.com/identify/rotten-egg-smell
+
+## Common salts (full writeups)
 
 - Ammonium Chloride (NH4Cl): https://saltanalysis.com/salt/nh_4%7Ccl/analysis
 - Lead Acetate (Pb(CH3COO)2): https://saltanalysis.com/salt/pb%7Cch_3coo/analysis
@@ -32,3 +119,9 @@ Copper sulphate is blue. Ammonium chloride smells of ammonia. Write BaCl2, not B
 - Zinc Chloride (ZnCl2): https://saltanalysis.com/salt/zn%7Ccl/analysis
 - Ammonium Oxalate ((NH4)2C2O4): https://saltanalysis.com/salt/nh_4%7Cc_2o_4/analysis
 - Barium Bromide (BaBr2): https://saltanalysis.com/salt/ba%7Cbr/analysis
+- Ferrous Sulphate (FeSO4): https://saltanalysis.com/salt/fe%7Cso_4/analysis
+- Sodium Chloride (NaCl): https://saltanalysis.com/salt/na%7Ccl/analysis
+- Calcium Chloride (CaCl2): https://saltanalysis.com/salt/ca%7Ccl/analysis
+- Strontium Nitrate (Sr(NO3)2): https://saltanalysis.com/salt/sr%7Cno_3/analysis
+- Ammonium Acetate (CH3COONH4): https://saltanalysis.com/salt/nh_4%7Cch_3coo/analysis
+- Aluminium Chloride (AlCl3): https://saltanalysis.com/salt/al%7Ccl/analysis

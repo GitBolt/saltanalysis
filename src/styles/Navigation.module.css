@@ -16,7 +16,8 @@
     0 12px 40px rgba(0, 0, 0, 0.28);
   border-radius: 999px;
   padding: 6px;
-  width: auto;
+  /* left: 50% caps shrink-to-fit width at half the screen; size to content instead. */
+  width: max-content;
   max-width: calc(100vw - 16px);
 }
 
@@ -129,5 +130,18 @@
   .builtByContainer {
     bottom: 30px;
     right: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navItem {
+    padding: 8px 8px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .builtByContainer {
+    display: none;
   }
 }

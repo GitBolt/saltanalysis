@@ -36,6 +36,10 @@ export const normalizeSaltId = (raw: string): string => {
   return value.replace(/[⁺⁻¹²³]/g, "");
 };
 
+// Fe²⁺ and Fe³⁺ both reduce to "fe" once the charge is stripped. Fe²⁺ keeps the
+// plain "fe" id (existing URLs); Fe³⁺ gets its own so its salts are reachable.
+const SPECIAL_IDS: Record<string, string> = { "Fe³⁺": "fe_iii" };
+
 export const formulaToUrl = (cation: string, anion: string): string => {
   const encodeFormula = (formula: string): string =>
     removeCharge(formula)
@@ -43,7 +47,8 @@ export const formulaToUrl = (cation: string, anion: string): string => {
       .replace(/\[/g, "(")
       .replace(/\]/g, ")");
 
-  return `${encodeFormula(cation)}|${encodeFormula(anion)}`.toLowerCase();
+  const cationId = SPECIAL_IDS[cation] ?? encodeFormula(cation);
+  return `${cationId}|${encodeFormula(anion)}`.toLowerCase();
 };
 
 export const urlToFormula = (

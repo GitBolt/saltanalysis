@@ -5,7 +5,8 @@ import styles from "@/styles/Home.module.css";
 import { getGradientByIndex } from "@/utils/gradients";
 import { trackEvent } from "@/utils/mixpanel";
 import dynamic from "next/dynamic";
-import { getHomepageSalts, SaltSummary } from "@/data/salts";
+import { getFeaturedSaltPages, getHomepageSalts, SaltSummary } from "@/data/salts";
+import RevisionList, { RevisionSalt } from "@/components/RevisionList";
 import { Ion } from "@/types/ions";
 
 const SaltAnalysisFlow = dynamic(() => import("@/components/SaltAnalysisFlow"), {
@@ -32,7 +33,13 @@ const toHomeSalt = (salt: SaltSummary): HomeSalt => ({
   fullAnion: salt.anion,
 });
 
-export default function Home({ salts }: { salts: HomeSalt[] }) {
+export default function Home({
+  salts,
+  examSalts,
+}: {
+  salts: HomeSalt[];
+  examSalts: RevisionSalt[];
+}) {
   const preview = salts[0];
 
   const handleSaltClick = (salt: HomeSalt, position: number) => {
@@ -94,13 +101,33 @@ export default function Home({ salts }: { salts: HomeSalt[] }) {
             >
               Create Salt
             </Link>
+            <Link
+              href="/exam"
+              className={styles.createButton}
+              onClick={() => trackEvent("Exam Mode Opened", { source: "home_primary_action" })}
+            >
+              Exam Mode
+            </Link>
           </div>
           <p className={styles.secondaryLinks}>
+            <Link href="/salt-analysis-chart">Chart (PDF)</Link>
+            {" · "}
             <Link href="/how-to-do-salt-analysis">How to do salt analysis</Link>
             {" · "}
             <Link href="/viva">Viva questions</Link>
             {" · "}
-            <Link href="/quiz">Unknown-salt quiz</Link>
+            <Link href="/quiz">Quiz</Link>
+          </p>
+          <p className={styles.secondaryLinks}>
+            <Link href="/ion">Tests for each ion</Link>
+            {" · "}
+            <Link href="/test">Named tests</Link>
+            {" · "}
+            <Link href="/group">Cation groups</Link>
+            {" · "}
+            <Link href="/identify">Identify by colour or smell</Link>
+            {" · "}
+            <Link href="/about">About</Link>
           </p>
 
           <h2 className={styles.sectionTitle}>Common salts</h2>
@@ -129,6 +156,8 @@ export default function Home({ salts }: { salts: HomeSalt[] }) {
               </Link>
             ))}
           </div>
+
+          <RevisionList salts={examSalts} />
         </div>
 
         <div className={styles.rightSection}>
@@ -153,8 +182,13 @@ export default function Home({ salts }: { salts: HomeSalt[] }) {
 
 export const getStaticProps: GetStaticProps = async () => {
   const salts = getHomepageSalts().map(toHomeSalt);
+  const examSalts = getFeaturedSaltPages().map((s) => ({
+    id: s.id,
+    name: s.name,
+    formula: s.formula,
+  }));
   return {
-    props: { salts },
+    props: { salts, examSalts },
     revalidate: 3600,
   };
 };

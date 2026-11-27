@@ -11,14 +11,14 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Flame test in a clean non-luminous flame",
-        "observation": "Intense yellow flame",
+        "experiment": "Make a paste of the salt with conc. HCl and introduce it into a non-luminous flame on a platinum or nichrome wire",
+        "observation": "Persistent golden-yellow flame",
         "inference": "Na⁺ may be present"
       },
       {
         "name": "Zinc Uranyl Acetate Test",
-        "experiment": "Take a filtrate and add zinc uranyl acetate solution",
-        "observation": "Yellow crystalline precipitate",
+        "experiment": "Acidify the salt solution with a few drops of acetic acid, add zinc uranyl acetate reagent and scratch the sides of the test tube",
+        "observation": "Pale yellow (greenish-yellow) crystalline precipitate of sodium zinc uranyl acetate",
         "inference": "Na⁺ is confirmed",
         "confirmatory": true
       }
@@ -36,15 +36,15 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Flame test in a clean non-luminous flame",
-        "observation": "Lilac flame",
+        "experiment": "Make a paste of the salt with conc. HCl and introduce it into a non-luminous flame on a platinum or nichrome wire",
+        "observation": "Lilac (pale violet) flame; crimson-red when seen through blue glass",
         "inference": "K⁺ may be present"
       },
       {
         "name": "Sodium Cobaltinitrite Test",
-        "experiment": "Salt solution + sodium cobaltinitrite reagent",
-        "observation": "Yellow precipitate",
-        "inference": "K⁺ is confirmed",
+        "experiment": "Acidify the salt solution with acetic acid and add freshly prepared sodium cobaltinitrite solution",
+        "observation": "Yellow precipitate of potassium cobaltinitrite, K₃[Co(NO₂)₆]",
+        "inference": "K⁺ is confirmed (NH₄⁺ gives the same ppt and must be absent)",
         "confirmatory": true
       }
     ]
@@ -62,18 +62,18 @@
     "tests": [
       {
         "experiment": "Take 0.1 g of salt and add 1–2 mL of NaOH solution, then heat",
-        "observation": "A smell of ammonia is evolved",
+        "observation": "A colourless gas with a characteristic smell of ammonia is evolved; it turns moist red litmus blue",
         "inference": "NH₄⁺ may be present"
       },
       {
-        "experiment": "Bring a glass rod dipped in hydrochloric acid near the mouth of the test tube",
-        "observation": "Dense white fumes are observed",
+        "experiment": "Bring a glass rod dipped in conc. HCl near the mouth of the test tube",
+        "observation": "Dense white fumes of NH₄Cl are observed",
         "inference": "NH₄⁺ may be present"
       },
       {
         "name": "Nessler's Reagent Test",
         "experiment": "Pass the evolved gas through Nessler’s reagent",
-        "observation": "Brown colouration or a brown precipitate of basic mercury(II) amido-iodide is obtained",
+        "observation": "Brown colouration or a brown precipitate of basic mercury(II) amido-iodide, HgO·Hg(NH₂)I, is obtained",
         "inference": "Presence of NH₄⁺ is confirmed",
         "confirmatory": true
       }
@@ -91,15 +91,15 @@
     "solubility": "Slightly soluble in water",
     "tests": [
       {
-        "experiment": "If Group V is absent, add disodium hydrogen phosphate solution and scratch the inner walls with a glass rod",
+        "experiment": "If Groups I–V are absent, add solid NH₄Cl, NH₄OH and disodium hydrogen phosphate solution to the original solution, warm and scratch the inner walls with a glass rod",
         "observation": "A white crystalline precipitate of magnesium ammonium phosphate is formed",
-        "inference": "Mg²⁺ may be present",
+        "inference": "Mg²⁺ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Magneson Test",
-        "experiment": "To the alkaline solution add a drop of Magneson I reagent (p-nitrobenzeneazoresorcinol)",
-        "observation": "A blue precipitate / blue lake is formed",
+        "experiment": "To the salt solution add 2–3 drops of Magneson I reagent (p-nitrobenzeneazoresorcinol) and then NaOH solution",
+        "observation": "A blue precipitate (blue lake) is formed",
         "inference": "Mg²⁺ is confirmed",
         "confirmatory": true
       }
@@ -117,36 +117,41 @@
     "solubility": "Insoluble in water",
     "tests": [
       {
-        "experiment": "Original solution + Dilute HCl",
-        "observation": "No reaction",
+        "experiment": "Original solution + dilute HCl",
+        "observation": "No precipitate",
         "inference": "Group I cation is absent"
       },
       {
-        "experiment": "Original solution + Dilute HCl + H₂S gas (with NH₄Cl)",
-        "observation": "No reaction",
+        "experiment": "Original solution + dilute HCl + H₂S gas",
+        "observation": "No precipitate",
         "inference": "Group II cation is absent"
       },
       {
-        "experiment": "Original solution + Dilute HCl + NH₄Cl solid + NH₄OH",
-        "observation": "No reaction",
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH in excess",
+        "observation": "No precipitate",
         "inference": "Group III cation is absent"
       },
       {
-        "experiment": "Original solution + NH₄Cl + NH₄OH + (NH₄)₂CO₃",
-        "observation": "White ppt is formed",
+        "experiment": "Pass H₂S gas through the ammoniacal solution from Group III",
+        "observation": "No precipitate",
+        "inference": "Group IV cation is absent"
+      },
+      {
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH in excess + solid (NH₄)₂CO₃",
+        "observation": "White precipitate of barium carbonate is formed",
         "inference": "Group V cation may be present"
       },
       {
-        "name": "Flame Test",
-        "experiment": "Moisten the salt with conc. HCl and introduce it into a non-luminous flame on a platinum / nichrome wire",
-        "observation": "Apple-green flame",
+        "name": "Potassium Chromate Test",
+        "experiment": "Dissolve the white precipitate by boiling with dilute acetic acid and add potassium chromate solution",
+        "observation": "Yellow precipitate of barium chromate, BaCrO₄",
         "inference": "Ba²⁺ is confirmed",
         "confirmatory": true
       },
       {
-        "name": "Potassium Chromate Test",
-        "experiment": "Dissolve the white precipitate in dilute acetic acid and add potassium chromate",
-        "observation": "Yellow precipitate of barium chromate",
+        "name": "Flame Test",
+        "experiment": "Make a paste of the preserved precipitate (or the salt) with conc. HCl and introduce it into a non-luminous flame on a platinum / nichrome wire",
+        "observation": "Apple-green (grassy green) flame",
         "inference": "Ba²⁺ is confirmed",
         "confirmatory": true
       }
@@ -164,21 +169,21 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Original solution + H₂S gas in presence of NH₄OH",
-        "observation": "White precipitate is formed",
-        "inference": "Group IV cation may be present"
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH, then pass H₂S gas (Group IV)",
+        "observation": "White precipitate of ZnS is formed",
+        "inference": "Group IV cation (Zn²⁺) may be present"
       },
       {
         "name": "Sodium Hydroxide Test",
-        "experiment": "Add sodium hydroxide solution dropwise",
-        "observation": "White precipitate forms and dissolves in excess NaOH on heating",
+        "experiment": "Dissolve the precipitate in dilute HCl by boiling (this drives off H₂S) and add sodium hydroxide solution dropwise, then in excess",
+        "observation": "White precipitate of Zn(OH)₂ forms and dissolves in excess NaOH (sodium zincate)",
         "inference": "Zn²⁺ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Potassium Ferrocyanide Test",
-        "experiment": "After neutralisation with NH₄OH, add potassium ferrocyanide solution",
-        "observation": "Bluish-white precipitate",
+        "experiment": "Neutralise a second part of the solution with NH₄OH and add potassium ferrocyanide solution",
+        "observation": "White or bluish-white precipitate of zinc ferrocyanide, Zn₂[Fe(CN)₆]",
         "inference": "Zn²⁺ is confirmed",
         "confirmatory": true
       }
@@ -193,23 +198,23 @@
     "odor": "Odorless",
     "texture": "Crystalline",
     "color": "White",
-    "solubility": "Insoluble in water",
+    "solubility": "Soluble in water (chloride, sulphate, nitrate)",
     "tests": [
       {
-        "experiment": "Original solution + Dil. HCl + NH₄Cl solid + NH₄OH",
-        "observation": "White gelatinous precipitate",
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH in excess (Group III)",
+        "observation": "White gelatinous precipitate of Al(OH)₃",
         "inference": "Al³⁺ may be present"
       },
       {
-        "experiment": "Dissolve white precipitate in dilute HCl and divide into two parts",
-        "observation": "To the first part, add sodium hydroxide and warm. A white gelatinous precipitate dissolves in excess sodium hydroxide solution",
-        "inference": "Aluminium is confirmed",
+        "experiment": "Dissolve the white precipitate in dilute HCl and divide into two parts. To the first part add NaOH solution dropwise, then in excess",
+        "observation": "White gelatinous precipitate forms and dissolves in excess NaOH (sodium meta-aluminate, NaAlO₂)",
+        "inference": "Al³⁺ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Blue Lake Test",
-        "experiment": "To the second part, add few drops of blue litmus solution and then NH₄OH dropwise along the sides of the test tube",
-        "observation": "A blue floating mass appears in colourless solution",
+        "experiment": "To the second part add 2 drops of blue litmus solution and then NH₄OH dropwise along the sides of the test tube",
+        "observation": "A blue floating mass (blue lake) appears in a colourless solution",
         "inference": "Presence of Al³⁺ is confirmed",
         "confirmatory": true
       }
@@ -223,8 +228,8 @@
     "category": "Additional (Outside Syllabus)",
     "odor": "Odorless",
     "texture": "Crystalline",
-    "color": "Pale green",
-    "solubility": "Slightly soluble in water",
+    "color": "Light green",
+    "solubility": "Soluble in water",
     "tests": [
       {
         "experiment": "Salt solution + NaOH solution",
@@ -248,25 +253,25 @@
     "category": "Group III",
     "odor": "Odorless",
     "texture": "Crystalline",
-    "color": "Reddish-brown",
-    "solubility": "Slightly soluble in water",
+    "color": "Yellowish-brown",
+    "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Original solution + NH₄OH solution",
-        "observation": "Reddish-brown precipitate",
-        "inference": "Group-III cation may be present"
+        "experiment": "Heat the original solution with 2–3 drops of conc. HNO₃, cool, then add solid NH₄Cl + NH₄OH in excess (Group III)",
+        "observation": "Reddish-brown precipitate of Fe(OH)₃",
+        "inference": "Group III cation (Fe³⁺) may be present"
       },
       {
         "name": "Potassium Ferrocyanide Test",
-        "experiment": "Dissolve the precipitate in dilute HCl, divide into two parts and add potassium ferrocyanide to one part",
-        "observation": "Blue/Prussian blue precipitate",
+        "experiment": "Dissolve the precipitate in dilute HCl, divide into two parts and add potassium ferrocyanide solution to one part",
+        "observation": "Blue precipitate or colouration (Prussian blue, ferric ferrocyanide, Fe₄[Fe(CN)₆]₃)",
         "inference": "Fe³⁺ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Potassium Thiocyanate Test",
-        "experiment": "To second part add potassium thiocyanate solution",
-        "observation": "Blood-red colouration is formed",
+        "experiment": "To the second part add potassium thiocyanate solution",
+        "observation": "Blood-red colouration of [Fe(SCN)]²⁺",
         "inference": "Fe³⁺ is confirmed",
         "confirmatory": true
       }
@@ -284,21 +289,21 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Original solution + H₂S gas in presence of dil. HCl",
-        "observation": "Black precipitate of Group-II A is formed",
-        "inference": "Group-II cation may be present"
+        "experiment": "Original solution + dilute HCl, then pass H₂S gas (Group II)",
+        "observation": "Black precipitate of CuS is formed",
+        "inference": "Group II cation (Cu²⁺) may be present"
       },
       {
         "name": "Ammonium Hydroxide Test",
-        "experiment": "To the original solution (or the filtrate after dissolving the black ppt in dilute HNO₃) add NH₄OH dropwise, then in excess",
-        "observation": "Pale blue precipitate of Cu(OH)₂ dissolves in excess NH₄OH giving a deep blue tetraamminecopper(II) solution",
+        "experiment": "Boil the black precipitate with dilute HNO₃ (or take the original solution) and add NH₄OH dropwise, then in excess",
+        "observation": "A pale blue precipitate first forms and dissolves in excess NH₄OH giving a deep blue solution of tetraamminecopper(II), [Cu(NH₃)₄]²⁺",
         "inference": "Cu²⁺ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Potassium Ferrocyanide Test",
         "experiment": "Acidify the solution with acetic acid and add potassium ferrocyanide",
-        "observation": "Chocolate-brown precipitate of copper ferrocyanide",
+        "observation": "Chocolate-brown precipitate of copper ferrocyanide, Cu₂[Fe(CN)₆]",
         "inference": "Presence of Cu²⁺ is confirmed",
         "confirmatory": true
       }
@@ -316,28 +321,28 @@
     "solubility": "Insoluble in water",
     "tests": [
       {
-        "experiment": "Original solution + Dilute HCl",
-        "observation": "White precipitate",
-        "inference": "Pb²⁺ may be present"
+        "experiment": "Original solution + dilute HCl",
+        "observation": "White precipitate of PbCl₂, soluble in hot water",
+        "inference": "Group I cation (Pb²⁺) may be present"
       },
       {
         "name": "Potassium Iodide Test",
-        "experiment": "Dissolve one part of the hot precipitate in hot water and add potassium iodide solution",
-        "observation": "Yellow precipitate is formed",
+        "experiment": "Boil the white precipitate with water to dissolve it and add potassium iodide solution to one part of the hot solution",
+        "observation": "Yellow precipitate of PbI₂, which dissolves in boiling water and reappears on cooling as shining crystals (golden spangles)",
         "inference": "Presence of Pb²⁺ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Potassium Chromate Test",
-        "experiment": "To the acidified solution obtained above, add potassium chromate solution",
-        "observation": "Yellow precipitate is formed",
+        "experiment": "To the second part of the hot solution add potassium chromate solution",
+        "observation": "Yellow precipitate of PbCrO₄, soluble in NaOH and insoluble in ammonium acetate solution",
         "inference": "Presence of Pb²⁺ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Lead Sulphate Test",
-        "experiment": "Dissolve lead sulphide precipitate in dilute HNO₃, then add a few drops of dilute H₂SO₄ and alcohol",
-        "observation": "White precipitate of lead sulphate is formed",
+        "experiment": "To the third part of the hot solution add a few drops of alcohol and dilute H₂SO₄",
+        "observation": "White precipitate of lead sulphate, PbSO₄, soluble in ammonium acetate solution",
         "inference": "Presence of Pb²⁺ is confirmed",
         "confirmatory": true
       }
@@ -355,36 +360,41 @@
     "solubility": "Slightly soluble in water",
     "tests": [
       {
-        "experiment": "Original solution + Dilute HCl",
-        "observation": "No reaction",
+        "experiment": "Original solution + dilute HCl",
+        "observation": "No precipitate",
         "inference": "Group I cation is absent"
       },
       {
-        "experiment": "Original solution + Dilute HCl + H₂S gas (with NH₄Cl)",
-        "observation": "No reaction",
+        "experiment": "Original solution + dilute HCl + H₂S gas",
+        "observation": "No precipitate",
         "inference": "Group II cation is absent"
       },
       {
-        "experiment": "Original solution + Dilute HCl + NH₄Cl solid + NH₄OH",
-        "observation": "No reaction",
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH in excess",
+        "observation": "No precipitate",
         "inference": "Group III cation is absent"
       },
       {
-        "experiment": "Original solution + NH₄Cl + NH₄OH + (NH₄)₂CO₃",
-        "observation": "White precipitate is formed",
+        "experiment": "Pass H₂S gas through the ammoniacal solution from Group III",
+        "observation": "No precipitate",
+        "inference": "Group IV cation is absent"
+      },
+      {
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH in excess + solid (NH₄)₂CO₃",
+        "observation": "White precipitate of strontium carbonate is formed",
         "inference": "Group V cation may be present"
       },
       {
-        "name": "Flame Test",
-        "experiment": "Moisten the salt with conc. HCl and introduce it into a non-luminous flame",
-        "observation": "Crimson-red flame",
+        "name": "Ammonium Sulphate Test",
+        "experiment": "Dissolve the white precipitate by boiling with dilute acetic acid, add ammonium sulphate solution, heat, scratch the sides of the test tube with a glass rod and cool",
+        "observation": "White precipitate of strontium sulphate, SrSO₄",
         "inference": "Sr²⁺ is confirmed",
         "confirmatory": true
       },
       {
-        "name": "Ammonium Sulphate Test",
-        "experiment": "Dissolve white precipitate in dilute acetic acid and add ammonium sulphate solution",
-        "observation": "White precipitate of strontium sulphate",
+        "name": "Flame Test",
+        "experiment": "Make a paste of the preserved precipitate (or the salt) with conc. HCl and introduce it into a non-luminous flame on a platinum / nichrome wire",
+        "observation": "Crimson-red flame",
         "inference": "Sr²⁺ is confirmed",
         "confirmatory": true
       }
@@ -402,36 +412,41 @@
     "solubility": "Slightly soluble in water",
     "tests": [
       {
-        "experiment": "Original solution + Dilute HCl",
-        "observation": "No reaction",
+        "experiment": "Original solution + dilute HCl",
+        "observation": "No precipitate",
         "inference": "Group I cation is absent"
       },
       {
-        "experiment": "Original solution + Dilute HCl + H₂S gas (with NH₄Cl)",
-        "observation": "No reaction",
+        "experiment": "Original solution + dilute HCl + H₂S gas",
+        "observation": "No precipitate",
         "inference": "Group II cation is absent"
       },
       {
-        "experiment": "Original solution + Dilute HCl + NH₄Cl solid + NH₄OH",
-        "observation": "No reaction",
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH in excess",
+        "observation": "No precipitate",
         "inference": "Group III cation is absent"
       },
       {
-        "experiment": "Original solution + NH₄Cl + NH₄OH + (NH₄)₂CO₃",
-        "observation": "White precipitate is formed",
+        "experiment": "Pass H₂S gas through the ammoniacal solution from Group III",
+        "observation": "No precipitate",
+        "inference": "Group IV cation is absent"
+      },
+      {
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH in excess + solid (NH₄)₂CO₃",
+        "observation": "White precipitate of calcium carbonate is formed",
         "inference": "Group V cation may be present"
       },
       {
-        "name": "Flame Test",
-        "experiment": "Moisten the salt with conc. HCl and introduce it into a non-luminous flame",
-        "observation": "Brick-red flame",
+        "name": "Ammonium Oxalate Test",
+        "experiment": "Dissolve the white precipitate by boiling with dilute acetic acid, add ammonium oxalate solution and shake well",
+        "observation": "White precipitate of calcium oxalate, CaC₂O₄",
         "inference": "Ca²⁺ is confirmed",
         "confirmatory": true
       },
       {
-        "name": "Ammonium Oxalate Test",
-        "experiment": "Dissolve white precipitate in dilute acetic acid and add ammonium oxalate solution",
-        "observation": "White precipitate of calcium oxalate",
+        "name": "Flame Test",
+        "experiment": "Make a paste of the preserved precipitate (or the salt) with conc. HCl and introduce it into a non-luminous flame on a platinum / nichrome wire",
+        "observation": "Brick-red flame, which looks greenish-yellow through blue glass",
         "inference": "Ca²⁺ is confirmed",
         "confirmatory": true
       }
@@ -449,14 +464,14 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Original solution + H₂S gas in presence of dil. HCl and NH₄Cl",
-        "observation": "Yellow precipitate is formed",
-        "inference": "Group-II-B (As³⁺) may be present"
+        "experiment": "Original solution + dilute HCl, then pass H₂S gas (Group II)",
+        "observation": "Yellow precipitate of As₂S₃ is formed",
+        "inference": "Group II B cation (As³⁺) may be present"
       },
       {
         "name": "Ammonium Molybdate Test",
-        "experiment": "Treat the dissolved precipitate with concentrated nitric acid and ammonium molybdate solution",
-        "observation": "Canary yellow precipitate is formed",
+        "experiment": "Dissolve the yellow precipitate in yellow ammonium sulphide, acidify with dilute HCl to reprecipitate it, heat the yellow precipitate with conc. HNO₃ (arsenic is oxidised to arsenic acid), add ammonium molybdate solution and heat",
+        "observation": "Canary yellow precipitate of ammonium arsenomolybdate, (NH₄)₃[As(Mo₃O₁₀)₄]",
         "inference": "Presence of As³⁺ is confirmed",
         "confirmatory": true
       }
@@ -474,20 +489,27 @@
     "solubility": "Slightly soluble in water",
     "tests": [
       {
-        "experiment": "Original solution + H₂S gas in presence of NH₄OH",
-        "observation": "Black precipitate is formed",
-        "inference": "Group IV cation may be present"
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH, then pass H₂S gas (Group IV)",
+        "observation": "Black precipitate of CoS is formed, insoluble in dilute HCl",
+        "inference": "Group IV cation (Co²⁺ or Ni²⁺) may be present"
       },
       {
-        "name": "Aqua regia treatment",
-        "experiment": "Dissolve the black sulphide precipitate in aqua regia and heat",
-        "observation": "Residue remains in solution after evaporation",
+        "name": "Aqua Regia Treatment",
+        "experiment": "Dissolve the black precipitate in aqua regia, evaporate to dryness and dissolve the residue in water",
+        "observation": "Blue residue that gives a pink solution in water",
         "inference": "Co²⁺ may be present"
       },
       {
-        "name": "Potassium Hexanitritocobaltate(III) Test",
-        "experiment": "Neutralise with NH₄OH, acidify with dilute acetic acid and add strong potassium nitrite solution",
-        "observation": "Yellow precipitate is formed",
+        "name": "Potassium Nitrite Test",
+        "experiment": "Neutralise a part of the solution with NH₄OH, acidify with dilute acetic acid, add solid or strong potassium nitrite solution and warm",
+        "observation": "Yellow precipitate of potassium hexanitritocobaltate(III), K₃[Co(NO₂)₆]",
+        "inference": "Presence of Co²⁺ is confirmed",
+        "confirmatory": true
+      },
+      {
+        "name": "Ammonium Thiocyanate Test",
+        "experiment": "To another part add solid ammonium thiocyanate and a little amyl alcohol, then shake",
+        "observation": "Blue colour in the amyl alcohol layer",
         "inference": "Presence of Co²⁺ is confirmed",
         "confirmatory": true
       }
@@ -501,24 +523,24 @@
     "category": "Group IV",
     "odor": "Odorless",
     "texture": "Crystalline",
-    "color": "Green",
+    "color": "Bright green",
     "solubility": "Slightly soluble in water",
     "tests": [
       {
-        "experiment": "Original solution + H₂S gas in presence of NH₄OH",
-        "observation": "Black precipitate is formed",
-        "inference": "Group IV cation may be present"
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH, then pass H₂S gas (Group IV)",
+        "observation": "Black precipitate of NiS is formed, insoluble in dilute HCl",
+        "inference": "Group IV cation (Ni²⁺ or Co²⁺) may be present"
       },
       {
-        "name": "Aqua regia treatment",
-        "experiment": "Dissolve black precipitate in aqua regia",
-        "observation": "Nickel chloride solution is obtained",
+        "name": "Aqua Regia Treatment",
+        "experiment": "Dissolve the black precipitate in aqua regia, evaporate to dryness and dissolve the residue in water",
+        "observation": "Yellow residue that gives a green solution of nickel chloride",
         "inference": "Ni²⁺ may be present"
       },
       {
         "name": "Dimethylglyoxime Test",
-        "experiment": "Make the solution alkaline with NH₄OH and add dimethylglyoxime",
-        "observation": "Brilliant red precipitate",
+        "experiment": "Make the solution alkaline with NH₄OH and add dimethylglyoxime solution",
+        "observation": "Bright red (rosy-red) precipitate of nickel dimethylglyoxime",
         "inference": "Presence of Ni²⁺ is confirmed",
         "confirmatory": true
       }
@@ -536,14 +558,14 @@
     "solubility": "Slightly soluble in water",
     "tests": [
       {
-        "experiment": "Original solution + H₂S gas in presence of NH₄OH",
-        "observation": "Black or flesh-coloured precipitate is formed",
-        "inference": "Group IV cation may be present"
+        "experiment": "Original solution + solid NH₄Cl + NH₄OH, then pass H₂S gas (Group IV)",
+        "observation": "Buff (flesh-coloured) precipitate of MnS is formed",
+        "inference": "Group IV cation (Mn²⁺) may be present"
       },
       {
         "name": "Sodium Hydroxide Test",
-        "experiment": "Dissolve the precipitate in dilute HCl by boiling and add NaOH in excess",
-        "observation": "White precipitate forms first, then turns brown on standing",
+        "experiment": "Dissolve the precipitate in dilute HCl by boiling (this drives off H₂S) and add NaOH solution in excess",
+        "observation": "White precipitate of Mn(OH)₂, insoluble in excess, which turns brown on keeping (hydrated manganese dioxide, MnO(OH)₂)",
         "inference": "Presence of Mn²⁺ is confirmed",
         "confirmatory": true
       }

@@ -16,7 +16,7 @@ const chlorideAnion: Test[] = [
   ),
   row(
     "Heat the salt with conc. H₂SO₄ and a pinch of MnO₂",
-    "Greenish-yellow chlorine gas is evolved",
+    "Greenish-yellow chlorine gas with a pungent odour and bleaching action",
     "Cl⁻ is indicated",
     { name: "MnO₂ / conc. H₂SO₄", confirmatory: true }
   ),
@@ -28,7 +28,7 @@ const chlorideAnion: Test[] = [
   ),
   row(
     "Heat salt + K₂Cr₂O₇ + conc. H₂SO₄. Pass vapours into NaOH; acidify with acetic acid and add lead acetate",
-    "Yellow chromyl chloride vapours; yellow ppt of PbCrO₄",
+    "Orange-red chromyl chloride vapours; yellow ppt of PbCrO₄",
     "Cl⁻ is confirmed (chromyl chloride test)",
     { name: "Chromyl chloride", confirmatory: true }
   ),
@@ -56,8 +56,8 @@ const nitrateAnion: Test[] = [
     "NO₃⁻ may be present"
   ),
   row(
-    "To 1 mL of the solution add freshly prepared FeSO₄, then pour conc. H₂SO₄ slowly down the side",
-    "Brown ring at the junction of the two layers (nitroso-ferrous sulphate)",
+    "To 1 mL of the solution add 2 mL conc. H₂SO₄, mix and cool under the tap, then add freshly prepared FeSO₄ slowly along the side",
+    "Dark brown ring at the junction of the two layers (nitroso ferrous sulphate, [Fe(NO)]SO₄)",
     "NO₃⁻ is confirmed",
     { name: "Brown ring", confirmatory: true }
   ),
@@ -84,14 +84,14 @@ const acetateAnion: Test[] = [
     "CH₃COO⁻ may be present"
   ),
   row(
-    "Heat salt + ethanol + a few drops of conc. H₂SO₄. Pour into water and smell",
+    "Heat 0.1 g salt with 1 mL ethanol and 0.2 mL conc. H₂SO₄ in a china dish and smell",
     "Fruity odour of ethyl acetate",
     "CH₃COO⁻ is confirmed",
     { name: "Ester test", confirmatory: true }
   ),
   row(
-    "Add neutral FeCl₃ to the aqueous solution",
-    "Deep red colour; on boiling, a reddish-brown ppt of basic ferric acetate",
+    "Add 1-2 mL neutral FeCl₃ to the aqueous solution, then boil",
+    "Deep red colour, which disappears on boiling; a brown-red ppt of iron(III) dihydroxyacetate (basic ferric acetate) forms",
     "CH₃COO⁻ is confirmed",
     { name: "Ferric chloride", confirmatory: true }
   ),
@@ -105,13 +105,13 @@ const oxalateAnion: Test[] = [
   ),
   row(
     "Acidify the extract with acetic acid and add CaCl₂",
-    "White ppt of calcium oxalate, insoluble in acetic acid, soluble in HCl",
+    "White ppt of calcium oxalate, insoluble in ammonium oxalate and oxalic acid, soluble in dilute HCl and dilute HNO₃",
     "C₂O₄²⁻ is confirmed",
     { name: "Calcium chloride", confirmatory: true }
   ),
   row(
-    "To the oxalate ppt add dilute H₂SO₄ and warm with dilute KMnO₄",
-    "Pink colour of KMnO₄ is discharged",
+    "Dissolve the oxalate ppt in dilute H₂SO₄, add very dilute KMnO₄ and warm; pass the gas into lime water",
+    "Pink colour of KMnO₄ is discharged; the gas turns lime water milky",
     "C₂O₄²⁻ is confirmed",
     { name: "KMnO₄", confirmatory: true }
   ),
@@ -124,7 +124,7 @@ const bromideAnion: Test[] = [
     "Br⁻ may be present"
   ),
   row(
-    "To the aqueous extract add CCl₄ / CHCl₃ and chlorine water; shake",
+    "To the water extract (or soda extract neutralised with dilute HCl) add CCl₄ / CHCl₃ and excess chlorine water dropwise; shake",
     "Orange-brown organic layer",
     "Br⁻ is confirmed",
     { name: "Layer test", confirmatory: true }
@@ -150,7 +150,7 @@ const ammoniumCation: Test[] = [
   ),
   row(
     "Pass the gas into Nessler’s reagent (K₂[HgI₄] in KOH)",
-    "Brown colouration or brown ppt of basic mercury(II) amidoiodide",
+    "Brown colouration or brown ppt of basic mercury(II) amido-iodide, HgO·Hg(NH₂)I",
     "NH₄⁺ is confirmed. Stop cation analysis here for ammonium salts.",
     { name: "Nessler’s reagent", confirmatory: true }
   ),
@@ -163,16 +163,22 @@ const leadCation: Test[] = [
     "Group I (Pb²⁺) may be present"
   ),
   row(
-    "To the hot solution of the ppt add KI",
-    "Yellow ppt of PbI₂ (golden spangles on cooling)",
+    "Dissolve the ppt in hot water and divide into three parts. To the first add KI",
+    "Yellow ppt of PbI₂; it dissolves in boiling water and reappears as shining crystals (golden spangles) on cooling",
     "Pb²⁺ is confirmed",
     { name: "Potassium iodide", confirmatory: true }
   ),
   row(
-    "To the acidified solution add K₂CrO₄",
-    "Yellow ppt of PbCrO₄, insoluble in acetic acid",
+    "To the second part add K₂CrO₄",
+    "Yellow ppt of PbCrO₄, soluble in NaOH, insoluble in ammonium acetate",
     "Pb²⁺ is confirmed",
     { name: "Potassium chromate", confirmatory: true }
+  ),
+  row(
+    "To the third part add a few drops of alcohol and dilute H₂SO₄",
+    "White ppt of PbSO₄, soluble in ammonium acetate",
+    "Pb²⁺ is confirmed",
+    { name: "Dilute H₂SO₄ and alcohol", confirmatory: true }
   ),
 ];
 
@@ -203,14 +209,14 @@ const copperCation: Test[] = [
     "Group II (Cu²⁺) may be present"
   ),
   row(
-    "Dissolve the ppt in dilute HNO₃. Add NH₄OH dropwise, then in excess",
+    "Boil the ppt with dilute HNO₃. Add NH₄OH dropwise, then in excess",
     "Pale blue ppt dissolves giving a deep blue [Cu(NH₃)₄]²⁺ solution",
     "Cu²⁺ is confirmed",
     { name: "Ammonium hydroxide", confirmatory: true }
   ),
   row(
     "Acidify with acetic acid and add K₄[Fe(CN)₆]",
-    "Chocolate-brown ppt of copper ferrocyanide",
+    "Chocolate-brown ppt of copper ferrocyanide, Cu₂[Fe(CN)₆]",
     "Cu²⁺ is confirmed",
     { name: "Potassium ferrocyanide", confirmatory: true }
   ),
@@ -223,14 +229,14 @@ const zincCation: Test[] = [
     "Group IV (Zn²⁺) may be present"
   ),
   row(
-    "Add NaOH dropwise, then in excess, and warm",
+    "Dissolve the ppt in dilute HCl by boiling and divide into two parts. To one add NaOH dropwise, then in excess",
     "White ppt of Zn(OH)₂ dissolves in excess NaOH",
     "Zn²⁺ is confirmed",
     { name: "Sodium hydroxide", confirmatory: true }
   ),
   row(
-    "Neutralise and add K₄[Fe(CN)₆]",
-    "Bluish-white ppt of zinc ferrocyanide",
+    "Neutralise the other part with NH₄OH and add K₄[Fe(CN)₆]",
+    "White or bluish-white ppt of zinc ferrocyanide, Zn₂[Fe(CN)₆]",
     "Zn²⁺ is confirmed",
     { name: "Potassium ferrocyanide", confirmatory: true }
   ),
@@ -243,67 +249,67 @@ const bariumCation: Test[] = [
     "Groups I-IV cations are absent"
   ),
   row(
-    "To the ammoniacal solution add (NH₄)₂CO₃",
+    "To the original solution add solid NH₄Cl, excess NH₄OH and solid (NH₄)₂CO₃",
     "White ppt of BaCO₃",
     "Group V may be present"
   ),
   row(
-    "Flame test of the salt moistened with conc. HCl",
-    "Apple-green flame",
-    "Ba²⁺ is confirmed",
-    { name: "Flame test", confirmatory: true }
-  ),
-  row(
-    "Dissolve the carbonate ppt in acetic acid and add K₂CrO₄",
+    "Dissolve the carbonate ppt by boiling with dilute acetic acid and add K₂CrO₄",
     "Yellow ppt of BaCrO₄",
     "Ba²⁺ is confirmed",
     { name: "Potassium chromate", confirmatory: true }
+  ),
+  row(
+    "Flame test with the kept ppt (or the salt) made into a paste with conc. HCl",
+    "Apple-green (grassy green) flame",
+    "Ba²⁺ is confirmed",
+    { name: "Flame test", confirmatory: true }
   ),
 ];
 
 const strontiumCation: Test[] = [
   row(
-    "Groups I-IV reagents give no ppt. Then add (NH₄)₂CO₃ in ammoniacal medium",
+    "Groups I-IV reagents give no ppt. To the original solution add solid NH₄Cl, excess NH₄OH and solid (NH₄)₂CO₃",
     "White ppt of SrCO₃",
     "Group V may be present"
   ),
   row(
-    "Flame test moistened with conc. HCl",
-    "Crimson-red flame",
-    "Sr²⁺ is confirmed",
-    { name: "Flame test", confirmatory: true }
-  ),
-  row(
-    "Dissolve ppt in acetic acid and add (NH₄)₂SO₄",
+    "Dissolve ppt by boiling with dilute acetic acid, add (NH₄)₂SO₄, heat, scratch the sides and cool",
     "White ppt of SrSO₄",
     "Sr²⁺ is confirmed",
     { name: "Ammonium sulphate", confirmatory: true }
+  ),
+  row(
+    "Flame test with the kept ppt (or the salt) made into a paste with conc. HCl",
+    "Crimson-red flame",
+    "Sr²⁺ is confirmed",
+    { name: "Flame test", confirmatory: true }
   ),
 ];
 
 const calciumCation: Test[] = [
   row(
-    "Groups I-IV absent. Add (NH₄)₂CO₃ in ammoniacal medium",
+    "Groups I-IV absent. To the original solution add solid NH₄Cl, excess NH₄OH and solid (NH₄)₂CO₃",
     "White ppt of CaCO₃",
     "Group V may be present"
   ),
   row(
-    "Flame test moistened with conc. HCl",
-    "Brick-red flame",
-    "Ca²⁺ is confirmed",
-    { name: "Flame test", confirmatory: true }
-  ),
-  row(
-    "Dissolve ppt in acetic acid and add (NH₄)₂C₂O₄",
+    "Dissolve ppt by boiling with dilute acetic acid, add (NH₄)₂C₂O₄ and shake well",
     "White ppt of calcium oxalate",
     "Ca²⁺ is confirmed",
     { name: "Ammonium oxalate", confirmatory: true }
+  ),
+  row(
+    "Flame test with the kept ppt (or the salt) made into a paste with conc. HCl",
+    "Brick-red flame (greenish-yellow through blue glass)",
+    "Ca²⁺ is confirmed",
+    { name: "Flame test", confirmatory: true }
   ),
 ];
 
 const magnesiumCation: Test[] = [
   row(
-    "Groups I-V reagents give no ppt. Add Na₂HPO₄ and scratch the walls",
+    "Groups I-V reagents give no ppt. To the original solution add NH₄OH and Na₂HPO₄, warm and scratch the walls",
     "White crystalline ppt of MgNH₄PO₄",
     "Group VI (Mg²⁺) is confirmed",
     { name: "Disodium hydrogen phosphate", confirmatory: true }
@@ -313,6 +319,54 @@ const magnesiumCation: Test[] = [
     "Blue lake / blue ppt",
     "Mg²⁺ is confirmed",
     { name: "Magneson", confirmatory: true }
+  ),
+];
+
+const ironIICation: Test[] = [
+  row(
+    "Dissolve the salt in cold water with a few drops of dilute H₂SO₄ and test this fresh original solution directly",
+    "Clear pale green solution",
+    "Fe²⁺ is tested on the original solution; it is not part of the Group I-VI scheme"
+  ),
+  row(
+    "To the original solution add NaOH solution",
+    "Dirty green ppt of Fe(OH)₂ that turns brown on standing in air",
+    "Fe²⁺ may be present"
+  ),
+  row(
+    "To the original solution add potassium ferricyanide, K₃[Fe(CN)₆]",
+    "Dark blue ppt (Turnbull’s blue)",
+    "Fe²⁺ is confirmed",
+    { name: "Potassium ferricyanide", confirmatory: true }
+  ),
+  row(
+    "To the fresh original solution add KSCN solution",
+    "No blood-red colour (a faint red only if some Fe²⁺ has been oxidised by air)",
+    "Fe³⁺ absent; the iron is in the +2 state"
+  ),
+  row(
+    "If the salt is run through the groups: heat the original solution with 2-3 drops of conc. HNO₃, cool, then add solid NH₄Cl + excess NH₄OH",
+    "Reddish-brown ppt of Fe(OH)₃ in Group III, not a dirty green ppt",
+    "HNO₃ oxidises Fe²⁺ to Fe³⁺, so the group scheme cannot tell Fe²⁺ from Fe³⁺"
+  ),
+];
+
+const sodiumCation: Test[] = [
+  row(
+    "Heat with NaOH; then run the Group I-VI reagents on the original solution",
+    "No ammonia; no ppt in any group",
+    "Groups 0-VI are absent"
+  ),
+  row(
+    "Flame test with a clean wire moistened with conc. HCl; view also through blue cobalt glass",
+    "Intense golden-yellow flame that persists; it is cut off by blue glass",
+    "Na⁺ may be present"
+  ),
+  row(
+    "To a small volume of concentrated solution (acidified with acetic acid) add zinc uranyl acetate and scratch the walls",
+    "Yellow crystalline ppt of sodium zinc uranyl acetate",
+    "Na⁺ is confirmed",
+    { name: "Zinc uranyl acetate", confirmatory: true }
   ),
 ];
 
@@ -329,8 +383,8 @@ const sulphateEq = [
 ];
 
 const nitrateEq = [
-  "2NO₃⁻ + 4H₂SO₄ + 6Fe²⁺ → 2NO + 6Fe³⁺ + 4SO₄²⁻ + 4H₂O",
-  "FeSO₄ + NO → [Fe(H₂O)₅NO]SO₄ (brown ring)",
+  "6FeSO₄ + 3H₂SO₄ + 2HNO₃ → 3Fe₂(SO₄)₃ + 4H₂O + 2NO",
+  "FeSO₄ + NO → [Fe(NO)]SO₄ (brown ring, nitroso ferrous sulphate)",
 ];
 
 const carbonateEq = [
@@ -342,13 +396,25 @@ const carbonateEq = [
 const ammoniumEq = [
   "NH₄⁺ + OH⁻ → NH₃ ↑ + H₂O",
   "NH₃ + HCl → NH₄Cl (white fumes)",
-  "2K₂[HgI₄] + 3KOH + NH₃ → H₂N–Hg–O–Hg–I ↓ + 7KI + 2H₂O",
+  "2K₂[HgI₄] + NH₃ + 3KOH → HgO·Hg(NH₂)I ↓ (brown) + 7KI + 2H₂O",
 ];
 
 const leadEq = [
   "Pb²⁺ + 2Cl⁻ → PbCl₂ ↓",
   "Pb²⁺ + 2I⁻ → PbI₂ ↓ (yellow)",
   "Pb²⁺ + CrO₄²⁻ → PbCrO₄ ↓ (yellow)",
+  "PbCl₂ + H₂SO₄ → PbSO₄ ↓ (white) + 2HCl",
+];
+
+const ironIIEq = [
+  "Fe²⁺ + 2OH⁻ → Fe(OH)₂ ↓ (dirty green)",
+  "4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃ (reddish-brown, in air)",
+  "3Fe²⁺ + 2[Fe(CN)₆]³⁻ → Fe₃[Fe(CN)₆]₂ ↓ (Turnbull’s blue)",
+  "3Fe²⁺ + NO₃⁻ + 4H⁺ → 3Fe³⁺ + NO ↑ + 2H₂O (conc. HNO₃ before Group III)",
+];
+
+const sodiumEq = [
+  "Na⁺ + Zn²⁺ + 3UO₂²⁺ + 9CH₃COO⁻ + 9H₂O → NaZn(UO₂)₃(CH₃COO)₉·9H₂O ↓ (yellow)",
 ];
 
 const commonPrecautions = [
@@ -621,7 +687,7 @@ const WRITEUP_LIST: WriteupInput[] = [
       { q: "Why brown fumes?", a: "NO₂ from thermal decomposition of nitrate." },
       { q: "Why is the residue yellow?", a: "PbO (litharge) is yellow." },
       { q: "Why freshly prepared FeSO₄?", a: "Fe²⁺ oxidises on standing and the ring fails." },
-      { q: "Why pour H₂SO₄ down the side?", a: "To form two layers so the ring appears at the junction." },
+      { q: "Why add FeSO₄ slowly down the side?", a: "To form two layers so the ring appears at the junction. NCERT adds FeSO₄ over cooled conc. H₂SO₄; adding the acid down the side after FeSO₄ also works." },
       { q: "Why Group I before nitrate confirmatory?", a: "You may do anion first on soda extract; cation on original solution with HCl." },
       { q: "Does nitrite also give a brown ring?", a: "Nitrite gives a ring even with dilute H₂SO₄; nitrate needs conc. H₂SO₄." },
       { q: "Why is Pb(NO₃)₂ soluble unlike PbCl₂?", a: "Nitrates of all metals are soluble." },
@@ -763,7 +829,7 @@ const WRITEUP_LIST: WriteupInput[] = [
       row("Physical examination", "Blue crystalline solid (blue vitriol); odourless", "Cu²⁺ present, not a white salt"),
       row("Solubility", "Soluble in water giving a blue solution", "Hydrated Cu²⁺ ions"),
       row("Dry heating", "Water lost; residue white anhydrous CuSO₄, then black CuO on strong heating", "Hydrated copper sulphate"),
-      row("Flame test", "Bluish-green flame", "Copper indicated"),
+      row("Flame test", "Green flame with a blue centre", "Copper indicated"),
       row("Dilute H₂SO₄", "No CO₂", "Not carbonate"),
       row("Conc. H₂SO₄", "No halide / NO₂ fumes", "Anion is sulphate, not nitrate / halide"),
     ],
@@ -1114,6 +1180,328 @@ const WRITEUP_LIST: WriteupInput[] = [
       { q: "Formula Ba(Br)₂?", a: "No. Write BaBr₂." },
     ],
     precautions: commonPrecautions,
+  },
+  {
+    cation: "Fe²⁺",
+    anion: "SO₄²⁻",
+    prelims: [
+      row("Physical examination", "Pale green crystals (green vitriol, FeSO₄·7H₂O); odourless. Old samples have yellowish-brown patches", "Fe²⁺ may be present; brown patches are Fe³⁺ from air oxidation"),
+      row("Solubility", "Soluble in water giving a pale green solution; slightly turbid unless a few drops of dilute H₂SO₄ are added", "Hydrated Fe²⁺ ions; the salt hydrolyses slightly"),
+      row("Dry heating", "Water of crystallisation lost and the crystals turn white; on strong heating SO₂ (burning-sulphur smell) and white fumes of SO₃; reddish-brown residue of Fe₂O₃", "Ferrous sulphate indicated"),
+      row("Flame test", "No characteristic flame colour", "Not Na⁺, Ca²⁺, Sr²⁺, Ba²⁺, Cu²⁺"),
+      row("Dilute H₂SO₄", "No characteristic gas", "CO₃²⁻, S²⁻, SO₃²⁻, NO₂⁻, CH₃COO⁻ absent"),
+      row("Conc. H₂SO₄", "No HCl / Br₂ / I₂ / NO₂ fumes", "Cl⁻, Br⁻, I⁻, NO₃⁻ absent; test for SO₄²⁻"),
+    ],
+    anionTests: sulphateAnion,
+    cationTests: ironIICation,
+    anionEquations: [
+      "FeSO₄·7H₂O → FeSO₄ + 7H₂O (gentle heating)",
+      "2FeSO₄ → Fe₂O₃ + SO₂ ↑ + SO₃ ↑ (strong heating)",
+      ...sulphateEq,
+    ],
+    cationEquations: ironIIEq,
+    related: [
+      { cation: "Cu²⁺", anion: "SO₄²⁻" },
+      { cation: "Zn²⁺", anion: "SO₄²⁻" },
+      { cation: "NH₄⁺", anion: "SO₄²⁻" },
+    ],
+    faqs: [
+      { q: "What colour is ferrous sulphate?", a: "Pale green. FeSO₄·7H₂O is called green vitriol. A yellowish-brown crust means part of it has been oxidised to Fe³⁺ by air." },
+      { q: "Which group is Fe²⁺ in?", a: "Fe²⁺ is not detected through Groups I-VI. Test it directly on the fresh original solution with NaOH and K₃[Fe(CN)₆]. If you run the groups, conc. HNO₃ oxidises it and iron comes down as reddish-brown Fe(OH)₃ in Group III, which looks the same as an Fe³⁺ salt." },
+      { q: "What is the confirmatory test for Fe²⁺?", a: "Potassium ferricyanide, K₃[Fe(CN)₆], gives a dark blue ppt (Turnbull’s blue)." },
+    ],
+    viva: [
+      { q: "Why is ferrous sulphate pale green?", a: "The hydrated ion [Fe(H₂O)₆]²⁺ (3d⁶) absorbs red light and looks pale green." },
+      { q: "Why does the dirty green ppt with NaOH turn brown?", a: "Fe(OH)₂ is oxidised by air to reddish-brown Fe(OH)₃." },
+      { q: "Why add dilute H₂SO₄ when dissolving the salt?", a: "It stops hydrolysis, which makes the solution turbid, and slows air oxidation of Fe²⁺." },
+      { q: "How do you tell Fe²⁺ from Fe³⁺?", a: "Fe²⁺ gives dark blue Turnbull’s blue with K₃[Fe(CN)₆] and no colour with KSCN. Fe³⁺ gives Prussian blue with K₄[Fe(CN)₆] and blood red with KSCN." },
+      { q: "Why is conc. HNO₃ added before Group III?", a: "To oxidise Fe²⁺ to Fe³⁺. Fe(OH)₃ is far less soluble and precipitates completely with NH₄Cl + NH₄OH; Fe(OH)₂ would not." },
+      { q: "What happens when FeSO₄ is heated strongly?", a: "It loses water, then decomposes: 2FeSO₄ → Fe₂O₃ + SO₂ + SO₃. The residue is reddish-brown Fe₂O₃." },
+      { q: "Why must FeSO₄ for the brown ring test be freshly prepared?", a: "Old solution has been oxidised to Fe³⁺, which does not form the brown nitroso ferrous sulphate, [Fe(NO)]SO₄." },
+      { q: "Why BaCl₂ for the anion?", a: "Sulphate gives white BaSO₄, insoluble in conc. HCl." },
+    ],
+    hindi: {
+      title: "फेरस सल्फेट (FeSO₄·7H₂O) (हिन्दी में)",
+      paragraphs: [
+        "नमक: फेरस सल्फेट (हरा कसीस)। अम्लीय मूलक: सल्फेट (SO₄²⁻)। क्षारीय मूलक: फेरस (Fe²⁺)।",
+        "नमक हल्के हरे रंग के क्रिस्टल हैं। शुष्क गर्म करने पर पहले क्रिस्टलन जल निकलता है, फिर SO₂ और SO₃ गैसें निकलती हैं और भूरा-लाल Fe₂O₃ अवशेष बचता है।",
+        "सल्फेट की पुष्टि BaCl₂ से सफेद BaSO₄ अवक्षेप से होती है। Fe²⁺ की जाँच ताज़े मूल विलयन में सीधे की जाती है: पोटैशियम फेरीसायनाइड से गहरा नीला अवक्षेप (टर्नबुल ब्लू)।",
+      ],
+    },
+    precautions: [
+      ...commonPrecautions,
+      "Prepare the Fe²⁺ solution fresh with a few drops of dilute H₂SO₄ and test it at once; air slowly oxidises Fe²⁺ to Fe³⁺.",
+    ],
+  },
+  {
+    cation: "Na⁺",
+    anion: "Cl⁻",
+    prelims: [
+      row("Physical examination", "White crystalline solid; odourless", "Not a coloured, ammonium or acetate salt"),
+      row("Solubility", "Readily soluble in water", "Water-soluble salt"),
+      row("Dry heating", "Crackles (decrepitates); no sublimate, no gas", "Not NH₄Cl; not a nitrate"),
+      row("Flame test", "Intense golden-yellow flame that persists", "Na⁺ may be present"),
+      row("Dilute H₂SO₄", "No characteristic gas", "CO₃²⁻, S²⁻, SO₃²⁻, NO₂⁻, CH₃COO⁻ absent"),
+      row("Conc. H₂SO₄", "Colourless pungent gas; white fumes with a rod dipped in NH₄OH", "Cl⁻ may be present"),
+    ],
+    anionTests: chlorideAnion,
+    cationTests: sodiumCation,
+    anionEquations: [
+      ...chlorideEq,
+      "4NaCl + K₂Cr₂O₇ + 6H₂SO₄ → 2KHSO₄ + 2CrO₂Cl₂ ↑ + 4NaHSO₄ + 3H₂O",
+      "CrO₂Cl₂ + 4NaOH → Na₂CrO₄ + 2NaCl + 2H₂O",
+      "Na₂CrO₄ + (CH₃COO)₂Pb → PbCrO₄ ↓ (yellow) + 2CH₃COONa",
+    ],
+    cationEquations: sodiumEq,
+    related: [
+      { cation: "NH₄⁺", anion: "Cl⁻" },
+      { cation: "Ba²⁺", anion: "Cl⁻" },
+      { cation: "Na⁺", anion: "CO₃²⁻" },
+    ],
+    faqs: [
+      { q: "Which group is Na⁺ in?", a: "None. Na⁺ gives no ppt with any group reagent (Groups 0-VI). It is identified by the flame test and zinc uranyl acetate." },
+      { q: "Is a yellow flame enough to say Na⁺?", a: "No. Traces of sodium in almost every salt give a brief yellow flash. Only an intense, persistent golden-yellow flame counts, and zinc uranyl acetate confirms it." },
+      { q: "What is the confirmatory test for chloride in NaCl?", a: "AgNO₃ gives a curdy white ppt of AgCl, soluble in NH₄OH. The chromyl chloride test is a second confirmatory." },
+    ],
+    viva: [
+      { q: "Why is there no group reagent for Na⁺?", a: "Almost all sodium salts are soluble in water, so no reagent in the scheme precipitates it." },
+      { q: "Why does sodium give a golden-yellow flame?", a: "Excited sodium atoms emit light at about 589 nm (the sodium D line), which is yellow." },
+      { q: "Why view the flame through blue cobalt glass?", a: "Blue glass absorbs the yellow sodium light, so it can reveal a lilac K⁺ flame hidden by sodium." },
+      { q: "Why does NaCl crackle on heating?", a: "Water trapped inside the crystals turns to steam and bursts them (decrepitation)." },
+      { q: "Why scratch the tube with zinc uranyl acetate?", a: "The yellow ppt crystallises slowly; scratching gives sites for crystals to start." },
+      { q: "What are the orange-red vapours in the chromyl chloride test?", a: "Chromyl chloride, CrO₂Cl₂. Passed into NaOH it gives yellow Na₂CrO₄, which gives yellow PbCrO₄ with lead acetate." },
+      { q: "Why does AgCl dissolve in NH₄OH?", a: "It forms the soluble complex [Ag(NH₃)₂]Cl." },
+      { q: "How is NaCl told apart from NH₄Cl?", a: "NaCl is odourless, does not sublime and gives no ammonia with NaOH. NH₄Cl smells of ammonia and sublimes." },
+    ],
+    hindi: {
+      title: "सोडियम क्लोराइड (NaCl) (हिन्दी में)",
+      paragraphs: [
+        "नमक: सोडियम क्लोराइड (साधारण नमक)। अम्लीय मूलक: क्लोराइड (Cl⁻)। क्षारीय मूलक: सोडियम (Na⁺)।",
+        "Na⁺ किसी भी वर्ग (0-VI) में अवक्षेप नहीं देता। ज्वाला परीक्षण में तेज़ और देर तक रहने वाली सुनहरी पीली ज्वाला मिलती है। जिंक यूरेनिल एसीटेट से पीला क्रिस्टलीय अवक्षेप Na⁺ की पुष्टि करता है।",
+        "क्लोराइड की पुष्टि AgNO₃ से सफेद दहीनुमा अवक्षेप (NH₄OH में घुलनशील) और क्रोमिल क्लोराइड परीक्षण से होती है।",
+      ],
+    },
+    precautions: [
+      ...commonPrecautions,
+      "Judge the flame by a persistent golden-yellow colour; a brief yellow flash comes from traces of sodium in most salts.",
+      "Zinc uranyl acetate contains uranium; handle it with care and do not spill it.",
+    ],
+  },
+  {
+    cation: "Ca²⁺",
+    anion: "Cl⁻",
+    prelims: [
+      row("Physical examination", "White solid, deliquescent (absorbs moisture and becomes wet); odourless", "Not a coloured, ammonium or acetate salt"),
+      row("Solubility", "Readily soluble in water; the anhydrous salt dissolves with evolution of heat", "Soluble chloride"),
+      row("Dry heating", "Hydrated salt loses water; no sublimate, no brown fumes", "Not NH₄Cl; not a nitrate"),
+      row("Flame test", "Brick-red flame", "Ca²⁺ may be present"),
+      row("Dilute H₂SO₄", "No gas; a white ppt of CaSO₄ may appear in a strong solution", "CO₃²⁻, S²⁻, SO₃²⁻, NO₂⁻, CH₃COO⁻ absent"),
+      row("Conc. H₂SO₄", "Colourless pungent gas; white fumes with a rod dipped in NH₄OH", "Cl⁻ may be present"),
+    ],
+    anionTests: chlorideAnion,
+    cationTests: calciumCation,
+    anionEquations: chlorideEq,
+    cationEquations: [
+      "Ca²⁺ + CO₃²⁻ → CaCO₃ ↓ (white)",
+      "CaCO₃ + 2CH₃COOH → (CH₃COO)₂Ca + CO₂ ↑ + H₂O",
+      "Ca²⁺ + C₂O₄²⁻ → CaC₂O₄ ↓ (white, insoluble in acetic acid)",
+    ],
+    related: [
+      { cation: "Ca²⁺", anion: "CO₃²⁻" },
+      { cation: "Sr²⁺", anion: "Cl⁻" },
+      { cation: "Ba²⁺", anion: "Cl⁻" },
+    ],
+    faqs: [
+      { q: "What is the flame colour of calcium?", a: "Brick-red. Strontium is crimson-red and barium is apple-green." },
+      { q: "Which group is Ca²⁺ in?", a: "Group V. (NH₄)₂CO₃ in the presence of NH₄Cl + NH₄OH gives white CaCO₃ once Groups I-IV are absent." },
+      { q: "Why does CaCl₂ become wet in the bottle?", a: "It is deliquescent: it absorbs water from the air and dissolves in it. That is why fused CaCl₂ is used as a drying agent." },
+    ],
+    viva: [
+      { q: "Why brick-red flame?", a: "Characteristic emission of calcium." },
+      { q: "Why is the carbonate ppt dissolved in acetic acid?", a: "Acetic acid dissolves CaCO₃ but does not dissolve the calcium oxalate formed next, so the oxalate ppt is a clean confirmatory." },
+      { q: "How is Ca²⁺ told apart from Sr²⁺?", a: "Ca gives a brick-red flame and a white oxalate ppt; CaSO₄ is fairly soluble, so (NH₄)₂SO₄ gives little or no ppt. Sr gives a crimson flame and white SrSO₄." },
+      { q: "Why is the solution only warmed, not boiled, with (NH₄)₂CO₃?", a: "Ammonium carbonate decomposes on boiling and is lost before the Group V carbonates precipitate." },
+      { q: "Why is NH₄Cl present in Group V?", a: "It keeps [CO₃²⁻] and [OH⁻] low enough that Mg²⁺ does not ppt with the Group V cations." },
+      { q: "Why can fused CaCl₂ not dry ammonia?", a: "It combines with NH₃ to form an addition compound (CaCl₂·8NH₃)." },
+      { q: "Why AgNO₃ for the anion?", a: "Cl⁻ gives curdy white AgCl, soluble in NH₄OH." },
+      { q: "Is the formula Ca(Cl)₂?", a: "No. Cl is monoatomic; write CaCl₂." },
+    ],
+    hindi: {
+      title: "कैल्शियम क्लोराइड (CaCl₂) (हिन्दी में)",
+      paragraphs: [
+        "नमक: कैल्शियम क्लोराइड। अम्लीय मूलक: क्लोराइड (Cl⁻)। क्षारीय मूलक: कैल्शियम (Ca²⁺), वर्ग V।",
+        "नमक सफेद और प्रस्वेद्य (हवा से नमी सोखने वाला) है। ज्वाला परीक्षण में ईंट जैसी लाल ज्वाला मिलती है।",
+        "Ca²⁺ की पुष्टि अमोनियम ऑक्सलेट से सफेद कैल्शियम ऑक्सलेट अवक्षेप से होती है। क्लोराइड की पुष्टि AgNO₃ से सफेद अवक्षेप से होती है।",
+      ],
+    },
+    precautions: [
+      ...commonPrecautions,
+      "Keep the CaCl₂ bottle tightly closed; the salt absorbs moisture from the air.",
+    ],
+  },
+  {
+    cation: "Sr²⁺",
+    anion: "NO₃⁻",
+    prelims: [
+      row("Physical examination", "White crystalline solid; odourless", "Not a coloured, ammonium or acetate salt"),
+      row("Solubility", "Soluble in water", "Nitrates are soluble"),
+      row("Dry heating", "Crackles; brown fumes of NO₂; white residue of SrO", "Nitrate of an alkaline earth metal"),
+      row("Flame test", "Crimson-red flame", "Sr²⁺ may be present"),
+      row("Dilute H₂SO₄", "No gas; a white ppt of SrSO₄ may form", "CO₃²⁻, S²⁻, SO₃²⁻, NO₂⁻, CH₃COO⁻ absent"),
+      row("Conc. H₂SO₄ + Cu turnings", "Brown fumes of NO₂; solution turns bluish", "NO₃⁻ may be present"),
+    ],
+    anionTests: nitrateAnion,
+    cationTests: strontiumCation,
+    anionEquations: [
+      "2Sr(NO₃)₂ → 2SrO + 4NO₂ ↑ + O₂ ↑ (dry heating)",
+      "Cu + 4H⁺ + 2NO₃⁻ → Cu²⁺ + 2NO₂ ↑ + 2H₂O",
+      ...nitrateEq,
+    ],
+    cationEquations: [
+      "Sr²⁺ + CO₃²⁻ → SrCO₃ ↓ (white)",
+      "SrCO₃ + 2CH₃COOH → (CH₃COO)₂Sr + CO₂ ↑ + H₂O",
+      "Sr²⁺ + SO₄²⁻ → SrSO₄ ↓ (white)",
+    ],
+    related: [
+      { cation: "Sr²⁺", anion: "Cl⁻" },
+      { cation: "Ba²⁺", anion: "NO₃⁻" },
+      { cation: "Pb²⁺", anion: "NO₃⁻" },
+    ],
+    faqs: [
+      { q: "What is the flame colour of strontium?", a: "Crimson (carmine) red. Strontium nitrate is used in red fireworks and flares for this reason." },
+      { q: "Which group is Sr²⁺ in?", a: "Group V. White SrCO₃ with (NH₄)₂CO₃ after Groups I-IV are absent; white SrSO₄ with (NH₄)₂SO₄ confirms it." },
+      { q: "What is the confirmatory test for nitrate?", a: "The brown ring test with freshly prepared FeSO₄ and conc. H₂SO₄. For a strontium salt, do it on the sodium carbonate extract." },
+    ],
+    viva: [
+      { q: "Why crimson flame?", a: "Characteristic emission of strontium." },
+      { q: "Why use the soda extract for the brown ring test here?", a: "FeSO₄ and H₂SO₄ would ppt white SrSO₄ from the salt solution and hide the ring. Boiling with Na₂CO₃ removes Sr²⁺ as SrCO₃ and leaves NO₃⁻ in the filtrate; acidify it with dilute H₂SO₄ before the test." },
+      { q: "Why brown fumes on heating?", a: "The nitrate decomposes to NO₂: 2Sr(NO₃)₂ → 2SrO + 4NO₂ + O₂." },
+      { q: "Why copper turnings with conc. H₂SO₄?", a: "Copper reduces the nitric acid formed to NO₂, giving denser brown fumes and a blue Cu²⁺ solution." },
+      { q: "How is Sr²⁺ told apart from Ba²⁺?", a: "Ba gives an apple-green flame and a yellow BaCrO₄ ppt with K₂CrO₄ in acetic acid. Sr gives a crimson flame and no ppt with chromate in acetic acid." },
+      { q: "How is Sr²⁺ told apart from Ca²⁺?", a: "Ca gives a brick-red flame and a white oxalate ppt; CaSO₄ is too soluble to ppt well with (NH₄)₂SO₄." },
+      { q: "Why freshly prepared FeSO₄?", a: "Old FeSO₄ is oxidised to Fe³⁺ and the ring does not form." },
+      { q: "Is the formula SrNO₃₂?", a: "No. Write Sr(NO₃)₂; brackets go round the polyatomic nitrate because its subscript is 2." },
+    ],
+    hindi: {
+      title: "स्ट्रॉन्शियम नाइट्रेट (Sr(NO₃)₂) (हिन्दी में)",
+      paragraphs: [
+        "नमक: स्ट्रॉन्शियम नाइट्रेट। अम्लीय मूलक: नाइट्रेट (NO₃⁻)। क्षारीय मूलक: स्ट्रॉन्शियम (Sr²⁺), वर्ग V।",
+        "शुष्क गर्म करने पर चटचटाहट और भूरे NO₂ धुएँ निकलते हैं। ज्वाला परीक्षण में किरमिजी लाल ज्वाला मिलती है।",
+        "नाइट्रेट की पुष्टि सोडा निष्कर्ष में ब्राउन रिंग परीक्षण से होती है। Sr²⁺ की पुष्टि अमोनियम सल्फेट से सफेद SrSO₄ अवक्षेप से होती है।",
+      ],
+    },
+    precautions: [
+      ...commonPrecautions,
+      "Do the brown ring test on the sodium carbonate extract so that SrSO₄ does not precipitate and hide the ring.",
+    ],
+  },
+  {
+    cation: "NH₄⁺",
+    anion: "CH₃COO⁻",
+    prelims: [
+      row("Physical examination", "White crystalline, deliquescent solid; smells of both ammonia and vinegar", "Ammonium salt of acetic acid may be present"),
+      row("Solubility", "Very soluble in water; solution is nearly neutral to litmus", "Salt of a weak acid and a weak base"),
+      row("Dry heating", "Melts; vapours smell of ammonia and vinegar; little or no residue", "Volatile ammonium salt"),
+      row("Flame test", "No characteristic flame colour", "Not Na⁺, Ca²⁺, Sr²⁺, Ba²⁺, Cu²⁺"),
+      row("Dilute H₂SO₄", "Vinegar-like smell of acetic acid on warming", "CH₃COO⁻ may be present"),
+      row("Conc. H₂SO₄", "Vinegar vapours; no HCl / Br₂ / I₂ / NO₂ fumes", "Acetate, not a halide or nitrate"),
+    ],
+    anionTests: acetateAnion,
+    cationTests: ammoniumCation,
+    anionEquations: [
+      "CH₃COO⁻ + H⁺ → CH₃COOH (vinegar smell)",
+      "CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (conc. H₂SO₄; fruity smell)",
+      "6CH₃COO⁻ + 3Fe³⁺ + 2H₂O → [Fe₃(OH)₂(CH₃COO)₆]⁺ (deep red) + 2H⁺",
+      "[Fe₃(OH)₂(CH₃COO)₆]⁺ + 4H₂O → 3Fe(OH)₂(CH₃COO) ↓ (brown-red) + 3CH₃COOH + H⁺ (on boiling)",
+    ],
+    cationEquations: ammoniumEq,
+    related: [
+      { cation: "NH₄⁺", anion: "Cl⁻" },
+      { cation: "Pb²⁺", anion: "CH₃COO⁻" },
+      { cation: "NH₄⁺", anion: "SO₄²⁻" },
+    ],
+    faqs: [
+      { q: "What does ammonium acetate smell of?", a: "Both ammonia and vinegar. The salt slowly gives off NH₃ and CH₃COOH, so both smells are present." },
+      { q: "Is ammonium acetate solution acidic or basic?", a: "Nearly neutral. Acetic acid and ammonia are about equally weak (Ka ≈ Kb), so the hydrolysis effects cancel." },
+      { q: "Which group is NH₄⁺?", a: "Group 0. Confirm it with NaOH and Nessler’s reagent and stop; do not run Groups I-VI." },
+    ],
+    viva: [
+      { q: "Why does the salt smell of both ammonia and vinegar?", a: "It is a salt of a weak acid and a weak base, and both NH₃ and CH₃COOH are volatile." },
+      { q: "Why is the solution nearly neutral?", a: "NH₄⁺ makes it acidic and CH₃COO⁻ makes it basic by hydrolysis; Ka of acetic acid and Kb of ammonia are almost equal, so the effects cancel." },
+      { q: "Why does NaOH give ammonia but dilute H₂SO₄ give acetic acid?", a: "A strong base displaces the weak base NH₃; a strong acid displaces the weak acid CH₃COOH." },
+      { q: "Why must FeCl₃ be neutral for the acetate test?", a: "Free acid stops the deep-red acetate complex [Fe₃(OH)₂(CH₃COO)₆]⁺ from forming." },
+      { q: "Why conc. H₂SO₄ in the ester test?", a: "It is a catalyst and dehydrating agent for esterification." },
+      { q: "Why is Nessler’s reagent used?", a: "It gives a brown ppt with ammonia, confirming NH₄⁺ even in small amounts." },
+      { q: "How is this told apart from lead acetate?", a: "Both smell of vinegar, but ammonium acetate also smells of ammonia, gives NH₃ with NaOH and no PbCl₂ ppt with dilute HCl." },
+      { q: "Why stop after Group 0?", a: "Once NH₄⁺ is confirmed, the salt has only one cation; the groups are not run." },
+    ],
+    hindi: {
+      title: "अमोनियम एसीटेट (CH₃COONH₄) (हिन्दी में)",
+      paragraphs: [
+        "नमक: अमोनियम एसीटेट। अम्लीय मूलक: एसीटेट (CH₃COO⁻)। क्षारीय मूलक: अमोनियम (NH₄⁺), वर्ग 0।",
+        "नमक में अमोनिया और सिरके दोनों जैसी गंध होती है। इसका जलीय विलयन लगभग उदासीन होता है।",
+        "एसीटेट की पुष्टि एस्टर परीक्षण (फल जैसी गंध) और उदासीन FeCl₃ से गहरे लाल रंग से होती है। अमोनियम की पुष्टि नैस्लर अभिकर्मक से भूरे अवक्षेप से होती है।",
+      ],
+    },
+    precautions: [
+      ...commonPrecautions,
+      "Smell vapours by wafting them towards the nose; do not inhale directly from the tube.",
+    ],
+  },
+  {
+    cation: "Al³⁺",
+    anion: "Cl⁻",
+    prelims: [
+      row("Physical examination", "Anhydrous AlCl₃: white to pale yellow, hygroscopic, fumes in moist air with a pungent smell of HCl. School labs use the hydrated salt AlCl₃·6H₂O: white deliquescent crystals", "Not a coloured or ammonium salt; HCl fumes suggest a hydrolysing chloride"),
+      row("Solubility", "Soluble in water; solution is acidic to litmus (anhydrous salt reacts vigorously with water, hissing and giving HCl)", "Hydrolysis of Al³⁺"),
+      row("Dry heating", "Hydrated salt gives steamy HCl fumes (white fumes with a rod dipped in NH₄OH); white residue of Al₂O₃", "Hydrated aluminium chloride; it does not give back anhydrous AlCl₃"),
+      row("Flame test", "No characteristic flame colour", "Not Na⁺, Ca²⁺, Sr²⁺, Ba²⁺, Cu²⁺"),
+      row("Dilute H₂SO₄", "No characteristic gas", "CO₃²⁻, S²⁻, SO₃²⁻, NO₂⁻, CH₃COO⁻ absent"),
+      row("Conc. H₂SO₄", "Colourless pungent gas; white fumes with a rod dipped in NH₄OH", "Cl⁻ may be present"),
+    ],
+    anionTests: chlorideAnion,
+    cationTests: aluminiumCation,
+    anionEquations: [
+      "AlCl₃ + 3H₂O → Al(OH)₃ + 3HCl (fuming in moist air)",
+      "2AlCl₃·6H₂O → Al₂O₃ + 6HCl ↑ + 9H₂O (dry heating)",
+      ...chlorideEq,
+    ],
+    cationEquations: [
+      "Al³⁺ + 3NH₄OH → Al(OH)₃ ↓ (white, gelatinous) + 3NH₄⁺",
+      "Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻ (soluble)",
+    ],
+    related: [
+      { cation: "Al³⁺", anion: "SO₄²⁻" },
+      { cation: "Al³⁺", anion: "NO₃⁻" },
+      { cation: "Zn²⁺", anion: "Cl⁻" },
+    ],
+    faqs: [
+      { q: "Why does aluminium chloride fume in air?", a: "Anhydrous AlCl₃ reacts with moisture in the air and gives off HCl gas, which forms misty fumes." },
+      { q: "Is AlCl₃ solution acidic?", a: "Yes. Al³⁺ hydrolyses and releases H⁺, so the solution turns blue litmus red." },
+      { q: "Which group is Al³⁺?", a: "Group III. NH₄Cl + NH₄OH gives a white gelatinous Al(OH)₃ ppt. The blue lake test confirms it." },
+    ],
+    viva: [
+      { q: "Why does anhydrous AlCl₃ fume in moist air?", a: "It hydrolyses: AlCl₃ + 3H₂O → Al(OH)₃ + 3HCl, and the HCl forms fumes with moisture." },
+      { q: "Why can anhydrous AlCl₃ not be made by heating the hydrate?", a: "The hydrate hydrolyses on heating and loses HCl, leaving Al₂O₃." },
+      { q: "Why is AlCl₃ largely covalent?", a: "The small, highly charged Al³⁺ strongly polarises the large Cl⁻ ion (Fajans’ rules). In the vapour it exists as the dimer Al₂Cl₆." },
+      { q: "Why is NH₄Cl added before NH₄OH in Group III?", a: "Common-ion effect lowers [OH⁻] so Mg(OH)₂ and Group IV hydroxides do not ppt." },
+      { q: "Why does Al(OH)₃ dissolve in excess NaOH?", a: "It is amphoteric and forms soluble [Al(OH)₄]⁻ (aluminate)." },
+      { q: "What is the blue lake?", a: "Al(OH)₃ adsorbs blue litmus and floats as a blue mass in a colourless solution." },
+      { q: "How is Al³⁺ told apart from Fe³⁺ in Group III?", a: "Fe(OH)₃ is reddish-brown and does not dissolve in excess NaOH; Al(OH)₃ is white and gelatinous and does." },
+      { q: "Is the formula Al(Cl)₃?", a: "No. Cl is monoatomic; write AlCl₃." },
+    ],
+    hindi: {
+      title: "ऐलुमिनियम क्लोराइड (AlCl₃) (हिन्दी में)",
+      paragraphs: [
+        "नमक: ऐलुमिनियम क्लोराइड। अम्लीय मूलक: क्लोराइड (Cl⁻)। क्षारीय मूलक: ऐलुमिनियम (Al³⁺), वर्ग III।",
+        "निर्जल AlCl₃ आर्द्रताग्राही है और नम हवा में HCl के धुएँ देता है। विद्यालय प्रयोगशाला में जलयोजित लवण AlCl₃·6H₂O प्रयोग होता है।",
+        "Al³⁺ की पुष्टि NH₄Cl + NH₄OH से सफेद जिलेटिनी अवक्षेप और ब्लू लेक परीक्षण से होती है। क्लोराइड की पुष्टि AgNO₃ से सफेद अवक्षेप से होती है।",
+      ],
+    },
+    precautions: [
+      ...commonPrecautions,
+      "Do not add water directly to anhydrous AlCl₃; it reacts vigorously and gives off HCl. Keep the bottle closed.",
+    ],
   },
 ];
 

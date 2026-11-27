@@ -6,6 +6,8 @@ import { trackEvent } from "@/utils/mixpanel";
 const LINKS = [
   { href: "/", label: "Home", event: "Home" },
   { href: "/lab", label: "Lab", event: "Lab" },
+  { href: "/exam", label: "Exam", event: "Exam" },
+  { href: "/salt-analysis-chart", label: "Chart", event: "Chart" },
   { href: "/how-to-do-salt-analysis", label: "Guide", event: "Guide" },
   { href: "/viva", label: "Viva", event: "Viva" },
 ];
@@ -53,6 +55,10 @@ const Navigation: React.FC = () => {
           >
             Aabis
           </a>
+          {" · "}
+          <Link href="/about" className={styles.boltLink}>
+            About
+          </Link>
         </span>
       </div>
     </>

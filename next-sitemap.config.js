@@ -48,7 +48,7 @@ module.exports = {
   autoLastmod: false,
   changefreq: "weekly",
   priority: 0.7,
-  exclude: ["/api/*", "/salt/*/flow", "/404"],
+  exclude: ["/api/*", "/salt/*/flow", "/404", "/category/cation/Group*"],
   robotsTxtOptions: {
     policies: [
       {

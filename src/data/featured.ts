@@ -116,11 +116,47 @@ export const FEATURED_SALTS: FeaturedSalt[] = [
     commonName: "Barium Bromide",
     aliases: ["barium bromide"],
   },
+  {
+    cation: "Fe²⁺",
+    anion: "SO₄²⁻",
+    commonName: "Ferrous Sulphate",
+    aliases: ["ferrous sulphate", "ferrous sulfate", "iron(ii) sulphate", "iron sulphate", "green vitriol", "feso4"],
+  },
+  {
+    cation: "Na⁺",
+    anion: "Cl⁻",
+    commonName: "Sodium Chloride",
+    aliases: ["sodium chloride", "common salt", "table salt", "nacl"],
+  },
+  {
+    cation: "Ca²⁺",
+    anion: "Cl⁻",
+    commonName: "Calcium Chloride",
+    aliases: ["calcium chloride", "cacl2"],
+  },
+  {
+    cation: "Sr²⁺",
+    anion: "NO₃⁻",
+    commonName: "Strontium Nitrate",
+    aliases: ["strontium nitrate", "sr(no3)2"],
+  },
+  {
+    cation: "NH₄⁺",
+    anion: "CH₃COO⁻",
+    commonName: "Ammonium Acetate",
+    aliases: ["ammonium acetate", "ch3coonh4", "ammonium ethanoate"],
+  },
+  {
+    cation: "Al³⁺",
+    anion: "Cl⁻",
+    commonName: "Aluminium Chloride",
+    aliases: ["aluminium chloride", "aluminum chloride", "alcl3"],
+  },
 ];
 
 export const HOMEPAGE_SALT_COUNT = 12;
 
-export const CONTENT_UPDATED = "2026-09-10";
+export const CONTENT_UPDATED = "2026-11-27";
 
 export const featuredId = (salt: Pick<FeaturedSalt, "cation" | "anion">): string =>
   formulaToUrl(salt.cation, salt.anion);

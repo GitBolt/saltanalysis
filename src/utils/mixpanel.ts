@@ -12,6 +12,15 @@ const cleanProperties = (properties: EventProperties = {}) =>
 const getPageType = (path: string) => {
   if (path === '/') return 'home';
   if (path === '/lab') return 'lab';
+  if (path === '/exam') return 'exam_mode';
+  if (path === '/quiz') return 'quiz';
+  if (path === '/viva') return 'viva';
+  if (path === '/salt-analysis-chart') return 'chart';
+  if (path === '/how-to-do-salt-analysis') return 'guide';
+  if (path.startsWith('/ion')) return 'ion';
+  if (path.startsWith('/test')) return 'named_test';
+  if (path.startsWith('/group')) return 'group';
+  if (path.startsWith('/identify')) return 'identify';
   if (path.includes('/analysis')) return 'salt_analysis';
   if (path.includes('/flow')) return 'flow_diagram';
   if (path.startsWith('/category/')) return 'category';
@@ -46,6 +55,31 @@ export const trackEvent = (name: string, properties: EventProperties = {}) => {
   }
 };
 
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const;
+
+/** Remember the first campaign that brought this visitor, so every later event carries it. */
+const registerAttribution = (parsed: URL) => {
+  const current: Record<string, string> = {};
+  UTM_KEYS.forEach((key) => {
+    const value = parsed.searchParams.get(key);
+    if (value) current[key] = value;
+  });
+  try {
+    if (Object.keys(current).length) {
+      mixpanel.register(current);
+      mixpanel.register_once(
+        Object.fromEntries(Object.entries(current).map(([k, v]) => [`first_${k}`, v]))
+      );
+    }
+    const ref = document.referrer ? new URL(document.referrer).hostname : 'direct';
+    mixpanel.register_once({ first_referrer_domain: ref, first_landing_path: parsed.pathname });
+  } catch {
+    // attribution is best-effort
+  }
+};
+
+export { getPageType };
+
 export const trackPageView = (url: string) => {
   if (typeof window === 'undefined') return;
 
@@ -54,7 +88,10 @@ export const trackPageView = (url: string) => {
   if (path === lastTrackedPath) return;
   lastTrackedPath = path;
 
-  const campaignProperties = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].reduce<EventProperties>(
+  if (!initialized) initMixpanel();
+  registerAttribution(parsed);
+
+  const campaignProperties = UTM_KEYS.reduce<EventProperties>(
     (properties, key) => {
       const value = parsed.searchParams.get(key);
       if (value) properties[key] = value;

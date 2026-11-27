@@ -1,0 +1,79 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem auto 1.5rem;
+  max-width: 760px;
+}
+
+.label {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  margin-right: 0.25rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.button:hover {
+  opacity: 1;
+}
+
+.whatsapp {
+  background: #1f8f4e;
+  border-color: #1f8f4e;
+  color: #fff !important;
+  opacity: 1;
+}
+
+.whatsapp:hover {
+  background: #187a41;
+}
+
+.fab {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .fab {
+    position: fixed;
+    right: 16px;
+    bottom: 84px;
+    z-index: 99;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #1f8f4e;
+    color: #fff !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  .fab svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media print {
+  .bar,
+  .fab {
+    display: none !important;
+  }
+}

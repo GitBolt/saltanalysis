@@ -11,28 +11,28 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Take 0.1 g of salt and add conc. H₂SO₄",
-        "observation": "A colourless gas is evolved which gives dense white fumes with ammonia",
+        "experiment": "Heat 0.1 g of salt with conc. H₂SO₄",
+        "observation": "A colourless gas with a pungent smell is evolved which gives dense white fumes with a glass rod dipped in NH₄OH",
         "inference": "Cl⁻ may be present"
       },
       {
         "name": "Concentrated H₂SO₄ and MnO₂ Test",
-        "experiment": "Take a pinch of MnO₂ in salt solution and add 3–4 drops of conc. H₂SO₄, then heat",
-        "observation": "Greenish yellow chlorine gas is evolved",
+        "experiment": "Heat a pinch of the salt with a pinch of MnO₂ and 3–4 drops of conc. H₂SO₄",
+        "observation": "Greenish-yellow chlorine gas is evolved, detected by its pungent odour and bleaching action (it also turns moist starch-iodide paper blue)",
         "inference": "Presence of Cl⁻ is indicated",
         "confirmatory": true
       },
       {
         "name": "Silver Nitrate Test",
-        "experiment": "Acidify 1 mL of sodium carbonate extract with dilute HNO₃ (or use water extract) and add AgNO₃ solution",
-        "observation": "Curdy white precipitate soluble in NH₄OH",
+        "experiment": "Acidify 1 mL of sodium carbonate extract (or water extract) with dilute HNO₃ and add AgNO₃ solution",
+        "observation": "Curdy white precipitate of AgCl, soluble in NH₄OH",
         "inference": "Cl⁻ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Chromyl Chloride Test",
-        "experiment": "Take a little salt with solid K₂Cr₂O₇, add conc. H₂SO₄, heat. Pass the evolved gas through sodium hydroxide solution, divide into two parts. Acidify one part with acetic acid and add lead acetate solution",
-        "observation": "The sodium hydroxide solution becomes yellow; adding acetic acid and lead acetate gives yellow precipitate of lead chromate",
+        "experiment": "Heat a little salt with solid K₂Cr₂O₇ and conc. H₂SO₄. Pass the evolved vapours into NaOH solution and divide it into two parts. Acidify one part with acetic acid and add lead acetate solution; acidify the other with dilute H₂SO₄, add amyl alcohol and 1 mL of 10% H₂O₂ and shake gently",
+        "observation": "Orange-red vapours of chromyl chloride turn the NaOH solution yellow; lead acetate gives a yellow precipitate of lead chromate, and the amyl alcohol layer of the second part turns blue (CrO₅)",
         "inference": "Cl⁻ is confirmed",
         "confirmatory": true
       }
@@ -50,21 +50,21 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Take 0.1 g of salt in a test tube and add conc. H₂SO₄ (or add MnO₂ if needed) and warm",
-        "observation": "Reddish brown fumes of bromine are evolved",
+        "experiment": "Heat 0.1 g of salt with conc. H₂SO₄ (adding a pinch of MnO₂ makes the vapours stronger)",
+        "observation": "Reddish-brown vapours of bromine are evolved",
         "inference": "Br⁻ may be present"
       },
       {
         "name": "Layer Test",
-        "experiment": "Take 1 mL of neutralized extract, add CCl₄/CHCl₃ (or other suitable organic solvent), then add chlorine water dropwise and shake vigorously",
+        "experiment": "Neutralise 1 mL of sodium carbonate extract with dil. HCl (or take the water extract), add 1 mL CCl₄/CHCl₃ (or carbon disulphide), then add excess chlorine water dropwise and shake vigorously",
         "observation": "Orange-brown colouration appears in the organic layer",
         "inference": "Br⁻ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Silver Nitrate Test",
-        "experiment": "Acidify sodium carbonate extract with dilute HNO₃ (or use water extract) and add AgNO₃",
-        "observation": "Pale yellow precipitate",
+        "experiment": "Acidify sodium carbonate extract (or water extract) with dilute HNO₃ and add AgNO₃",
+        "observation": "Pale yellow precipitate of AgBr, sparingly soluble in NH₄OH",
         "inference": "Br⁻ is confirmed",
         "confirmatory": true
       }
@@ -82,21 +82,21 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Take 0.1 g of salt in a test tube and add conc. H₂SO₄",
-        "observation": "Deep violet vapour with a pungent odour is evolved",
+        "experiment": "Heat 0.1 g of salt with conc. H₂SO₄",
+        "observation": "Violet vapours of iodine are evolved which turn starch paper blue",
         "inference": "I⁻ may be present"
       },
       {
         "name": "Layer Test",
-        "experiment": "Take test solution or extract, add CHCl₃/CCl₄ and chlorine water dropwise, then shake vigorously",
+        "experiment": "Take 1 mL of salt solution (or sodium carbonate extract neutralised with dil. HCl), add 1 mL CHCl₃/CCl₄, then add excess chlorine water dropwise and shake vigorously",
         "observation": "Violet colouration appears in the organic layer",
         "inference": "I⁻ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Silver Nitrate Test",
-        "experiment": "Acidify sodium carbonate extract with dilute HNO₃ and add AgNO₃",
-        "observation": "Yellow precipitate is obtained, insoluble in excess NH₄OH",
+        "experiment": "Acidify sodium carbonate extract (or water extract) with dilute HNO₃ and add AgNO₃",
+        "observation": "Yellow precipitate of AgI, insoluble in NH₄OH",
         "inference": "I⁻ is confirmed",
         "confirmatory": true
       }
@@ -114,14 +114,14 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Take the salt and treat with concentrated H₂SO₄",
-        "observation": "Colourless gas evolves and it etches glass",
+        "experiment": "Heat the salt with conc. H₂SO₄ in a dry test tube",
+        "observation": "A colourless gas (HF) is evolved; the tube looks greasy and the glass gets etched",
         "inference": "F⁻ may be present"
       },
       {
         "name": "Calcium Chloride Test",
-        "experiment": "Treat salt solution with calcium chloride solution",
-        "observation": "White gelatinous precipitate forms",
+        "experiment": "Acidify the sodium carbonate extract with acetic acid and add calcium chloride solution",
+        "observation": "White precipitate of CaF₂ is formed",
         "inference": "Presence of F⁻ is confirmed",
         "confirmatory": true
       }
@@ -129,7 +129,7 @@
   },
   {
     "id": 5,
-    "name": "Sulfate",
+    "name": "Sulphate",
     "formula": "SO₄²⁻",
     "charge": -2,
     "category": "Oxy-anions",
@@ -139,15 +139,16 @@
     "solubility": "Soluble in water",
     "tests": [
       {
+        "name": "Barium Chloride Test",
         "experiment": "If no earlier anion test is positive, acidify the extract with dilute HCl and add BaCl₂ solution",
-        "observation": "White precipitate of barium sulphate, insoluble in conc. HCl or conc. HNO₃ is obtained",
-        "inference": "SO₄²⁻ may be present",
+        "observation": "White precipitate of barium sulphate, insoluble in conc. HCl or conc. HNO₃",
+        "inference": "SO₄²⁻ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Lead Acetate Test",
         "experiment": "Acidify the solution with acetic acid and add lead acetate solution",
-        "observation": "White precipitate appears",
+        "observation": "White precipitate of lead sulphate, soluble in ammonium acetate",
         "inference": "Presence of SO₄²⁻ is confirmed",
         "confirmatory": true
       }
@@ -166,14 +167,14 @@
     "tests": [
       {
         "name": "Preliminary Test",
-        "experiment": "Add conc. H₂SO₄ to the solution and boil with a few copper turnings/chips",
-        "observation": "On heating, brown fumes (NO₂) are evolved in excess and the solution becomes blue",
+        "experiment": "Heat the salt with conc. H₂SO₄ and a few copper turnings",
+        "observation": "Dense brown fumes of NO₂ are evolved and the solution turns blue",
         "inference": "NO₃⁻ may be present"
       },
       {
         "name": "Brown Ring Test",
-        "experiment": "Take 1 mL of salt solution, add 2 mL conc. H₂SO₄, cool, then add freshly prepared ferrous sulphate solution along the sides",
-        "observation": "Brown ring is formed at the junction of the two solutions",
+        "experiment": "Take 1 mL of salt solution, add 2 mL conc. H₂SO₄, mix thoroughly and cool under the tap, then add freshly prepared ferrous sulphate solution along the sides without shaking",
+        "observation": "A dark brown ring of nitroso ferrous sulphate, [Fe(NO)]SO₄, is formed at the junction of the two solutions",
         "inference": "NO₃⁻ is confirmed",
         "confirmatory": true
       }
@@ -191,8 +192,8 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Take 0.1 g of salt, add 1–2 mL of dilute H₂SO₄",
-        "observation": "Colourless odourless gas is evolved with brisk effervescence; lime water turns milky",
+        "experiment": "Take 0.1 g of salt and add 1–2 mL of dilute H₂SO₄",
+        "observation": "Brisk effervescence with a colourless, odourless gas",
         "inference": "CO₃²⁻ may be present"
       },
       {
@@ -221,16 +222,16 @@
         "inference": "S²⁻ may be present"
       },
       {
-        "name": "Lead Acetate Test",
-        "experiment": "Pass gas through filter paper dipped in lead acetate solution",
-        "observation": "Paper turns black",
+        "name": "Sodium Nitroprusside Test",
+        "experiment": "Make solution alkaline with NH₄OH (or sodium carbonate extract) and add sodium nitroprusside solution",
+        "observation": "Purple/violet colouration of Na₄[Fe(CN)₅NOS] is produced",
         "inference": "S²⁻ is confirmed",
         "confirmatory": true
       },
       {
-        "name": "Sodium Nitroprusside Test",
-        "experiment": "Make solution alkaline with NH₄OH (or sodium carbonate extract) and add sodium nitroprusside solution",
-        "observation": "Purple/violet colouration is produced",
+        "name": "Lead Acetate Test",
+        "experiment": "Pass gas through filter paper dipped in lead acetate solution",
+        "observation": "Paper turns black (lead sulphide, PbS)",
         "inference": "S²⁻ is confirmed",
         "confirmatory": true
       }
@@ -248,20 +249,20 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Warm 1 mL of water extract or sodium carbonate extract with dilute H₂SO₄",
-        "observation": "Colourless gas with pungent smell of burning sulphur is evolved",
+        "experiment": "Warm the salt with dilute H₂SO₄",
+        "observation": "A colourless gas with a suffocating smell of burning sulphur is evolved; it turns acidified K₂Cr₂O₇ paper green",
         "inference": "SO₃²⁻ may be present"
       },
       {
         "name": "Barium Chloride Test",
-        "experiment": "Add barium chloride to water extract or sodium carbonate extract",
-        "observation": "White precipitate dissolves on adding dilute HCl and SO₂ is evolved",
+        "experiment": "Add barium chloride solution to the water extract or sodium carbonate extract",
+        "observation": "White precipitate of BaSO₃ which dissolves in dilute HCl with evolution of SO₂",
         "inference": "SO₃²⁻ is confirmed",
         "confirmatory": true
       },
       {
         "name": "KMnO₄ Decolourisation Test",
-        "experiment": "Add dilute H₂SO₄ to the barium sulphite precipitate and then very dilute KMnO₄ solution",
+        "experiment": "Take the barium sulphite precipitate and add a few drops of potassium permanganate solution acidified with dilute H₂SO₄",
         "observation": "Colour of potassium permanganate solution is discharged",
         "inference": "SO₃²⁻ is confirmed",
         "confirmatory": true
@@ -281,8 +282,8 @@
     "tests": [
       {
         "name": "Ammonium Molybdate Test",
-        "experiment": "Acidify with conc. HNO₃ and add ammonium molybdate solution, boil",
-        "observation": "Canary yellow precipitate is formed",
+        "experiment": "Acidify the sodium carbonate extract (or salt solution) with conc. HNO₃, add ammonium molybdate solution and boil",
+        "observation": "Canary yellow precipitate of ammonium phosphomolybdate, (NH₄)₃[P(Mo₃O₁₀)₄]",
         "inference": "PO₄³⁻ is confirmed",
         "confirmatory": true
       }
@@ -301,20 +302,20 @@
     "tests": [
       {
         "experiment": "Warm the solid salt with dilute H₂SO₄",
-        "observation": "Brown fumes of NO₂ are evolved",
+        "observation": "Brown fumes of NO₂ are evolved which turn acidified KI–starch paper blue",
         "inference": "NO₂⁻ may be present"
       },
       {
         "name": "Potassium Iodide Starch Test",
-        "experiment": "Take evolved gas and add KI + starch solution acidified with acetic acid",
-        "observation": "Blue colour appears",
+        "experiment": "Acidify the salt solution with acetic acid and add KI solution and freshly prepared starch solution",
+        "observation": "Blue colour appears (iodine liberated)",
         "inference": "NO₂⁻ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Sulphanilic Acid / 1-Naphthylamine Test",
         "experiment": "Acidify 1 mL of water extract with acetic acid and add sulphanilic acid solution followed by 1-naphthylamine reagent",
-        "observation": "Red colour is formed",
+        "observation": "Red colour (azo dye) is formed",
         "inference": "NO₂⁻ is confirmed",
         "confirmatory": true
       }
@@ -332,13 +333,13 @@
     "solubility": "Soluble in water",
     "tests": [
       {
-        "experiment": "Universal Indicator",
-        "observation": "Solution turns blue or purple",
+        "experiment": "Add a few drops of universal indicator to the salt solution",
+        "observation": "Solution turns blue or violet (alkaline)",
         "inference": "OH⁻ may be present"
       },
       {
         "name": "Phenolphthalein Test",
-        "experiment": "Add phenolphthalein indicator to salt solution",
+        "experiment": "Add phenolphthalein indicator to the salt solution",
         "observation": "Solution turns pink",
         "inference": "OH⁻ is confirmed",
         "confirmatory": true
@@ -363,15 +364,15 @@
       },
       {
         "name": "Ester Test",
-        "experiment": "Take 0.1 g salt in a test tube with ethanol and a little conc. H₂SO₄, then heat",
-        "observation": "Fruity odour of ethyl acetate is developed",
+        "experiment": "Take 0.1 g of salt in a china dish, add 1 mL of ethanol and 0.2 mL of conc. H₂SO₄ and heat",
+        "observation": "Fruity odour of ethyl acetate",
         "inference": "CH₃COO⁻ is confirmed",
         "confirmatory": true
       },
       {
         "name": "Ferric Chloride Test",
-        "experiment": "Add neutral ferric chloride solution to the salt solution",
-        "observation": "Deep red colour appears; on heating it disappears and a brown-red precipitate forms",
+        "experiment": "Add 1–2 mL of neutral ferric chloride solution to the salt solution, then boil",
+        "observation": "Deep red colour appears, which disappears on boiling and a brown-red precipitate of iron(III) dihydroxyacetate (basic ferric acetate), Fe(OH)₂(CH₃COO), forms",
         "inference": "CH₃COO⁻ is confirmed",
         "confirmatory": true
       }
@@ -389,21 +390,21 @@
     "solubility": "Slightly soluble in water",
     "tests": [
       {
-        "experiment": "Take 0.1 g salt and add conc. H₂SO₄",
-        "observation": "Colourless gases are evolved. On testing further, CO₂ and CO are evolved",
+        "experiment": "Heat 0.1 g of salt with conc. H₂SO₄",
+        "observation": "Colourless, odourless gases (CO and CO₂) are evolved; CO burns with a blue flame and CO₂ turns lime water milky",
         "inference": "C₂O₄²⁻ may be present"
       },
       {
         "name": "Calcium Chloride Test",
-        "experiment": "Acidify extract with acetic acid and add calcium chloride",
-        "observation": "White precipitate of calcium oxalate is obtained",
+        "experiment": "Acidify the sodium carbonate extract with acetic acid and add calcium chloride solution",
+        "observation": "White precipitate of calcium oxalate, insoluble in ammonium oxalate and oxalic acid solution but soluble in dilute HCl and dilute HNO₃",
         "inference": "C₂O₄²⁻ is confirmed",
         "confirmatory": true
       },
       {
         "name": "KMnO₄ Test",
-        "experiment": "Filter and add dilute H₂SO₄ to the precipitate, then dilute KMnO₄ and warm",
-        "observation": "KMnO₄ pink colour is discharged",
+        "experiment": "Filter, dissolve the precipitate in dilute H₂SO₄, add very dilute KMnO₄ solution and warm; pass the gas evolved through lime water",
+        "observation": "Pink colour of KMnO₄ is discharged and the gas (CO₂) turns lime water milky",
         "inference": "C₂O₄²⁻ is confirmed",
         "confirmatory": true
       }

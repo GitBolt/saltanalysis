@@ -1,0 +1,170 @@
+.revision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 0.9rem;
+  margin: 0 auto 1.5rem;
+  max-width: 760px;
+  font-size: 0.9rem;
+}
+
+.revisionButton {
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.revisionDone {
+  background: #1f6feb;
+  border-color: #1f6feb;
+  color: #fff;
+}
+
+.revisionCount {
+  opacity: 0.75;
+}
+
+.quiz {
+  max-width: 760px;
+  margin: 2.5rem auto;
+  padding: 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: 14px;
+}
+
+.quizTitle {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+}
+
+.quizLead {
+  margin: 0 0 1rem;
+  opacity: 0.8;
+}
+
+.quizList {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.quizList > li {
+  margin-bottom: 1.2rem;
+}
+
+.quizQ {
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.quizOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 0.45rem;
+}
+
+.quizOption {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.quizOption:disabled {
+  cursor: default;
+}
+
+.right {
+  background: rgba(31, 143, 78, 0.18);
+  border-color: #1f8f4e;
+  border-width: 2px;
+  opacity: 1;
+}
+
+.right::after {
+  content: "  ✓";
+}
+
+.wrongPick {
+  background: rgba(207, 34, 46, 0.14);
+  border-color: #cf222e;
+  border-width: 2px;
+  opacity: 1;
+}
+
+.wrongPick::after {
+  content: "  ✗";
+}
+
+.quizExplain {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+.scoreCard {
+  text-align: center;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px dashed currentColor;
+}
+
+.scoreBig {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.scoreShare {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: #1f8f4e;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+@media print {
+  .revision,
+  .quiz {
+    display: none !important;
+  }
+}
+
+.revisionList {
+  margin-top: 2.5rem;
+}
+
+.revisionList h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.revisionList p {
+  color: var(--mute);
+  line-height: 1.5;
+}
+
+.revisionList ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 0.4rem 1rem;
+}
+
+.checked a {
+  color: #7ee2a8;
+}
