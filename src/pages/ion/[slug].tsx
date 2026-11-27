@@ -2,6 +2,7 @@ import { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
 import ShareBar from "@/components/ShareBar";
+import NcertNote from "@/components/NcertNote";
 import styles from "@/styles/Content.module.css";
 import {
   Breadcrumbs,
@@ -89,6 +90,7 @@ export default function IonPage({ ion, tests, salts, testLinkList, siblings }: I
         </h1>
         <QuickAnswer item={ion.quickAnswer} />
         <p className={styles.lead}>{ion.summary}</p>
+        <NcertNote section="ion" />
 
         <ul className={styles.facts}>
           <li>

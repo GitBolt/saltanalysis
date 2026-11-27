@@ -20,6 +20,9 @@ import ShareBar from "@/components/ShareBar";
 import RevisionToggle from "@/components/RevisionToggle";
 import MiniQuiz, { MiniQuizQuestion } from "@/components/MiniQuiz";
 import { buildMiniQuiz } from "@/utils/miniQuiz";
+import NcertNote from "@/components/NcertNote";
+import practice from "@/styles/Practice.module.css";
+import { getSaltColour, getSaltOdour } from "@/utils/prelims";
 import { examSaltIds, ionByFormula, testLinks, GROUP_NAMES } from "@/data/content";
 
 const SaltAnalysisFlow = dynamic(() => import("@/components/SaltAnalysisFlow"), {
@@ -44,6 +47,7 @@ interface AnalysisProps {
   examIds: string[];
   quiz: MiniQuizQuestion[];
   learn: Array<{ href: string; label: string }>;
+  answer: VivaItem | null;
 }
 
 const renderTests = (tests: Test[]) => {
@@ -112,6 +116,7 @@ const Analysis: React.FC<AnalysisProps> = ({
   examIds,
   quiz,
   learn,
+  answer,
 }) => {
   const [isNotebookTheme, setIsNotebookTheme] = useState(true);
   const [showFlow, setShowFlow] = useState(false);
@@ -162,7 +167,7 @@ const Analysis: React.FC<AnalysisProps> = ({
       description={`Qualitative analysis of ${salt.name} (${salt.formula}). Preliminary tests, anion and cation tables, confirmatory tests, equations, viva.`}
       canonicalUrl={`https://saltanalysis.com/salt/${encodeURI(salt.id)}/analysis`}
       keywords={`${salt.name}, ${salt.formula}, salt analysis, class 12, CBSE practical, ISC, qualitative analysis, ${cation.name}, ${anion.name}${featured ? `, ${featured.aliases.join(", ")}` : ""}`}
-      faqs={faqs}
+      faqs={answer ? [answer, ...faqs] : faqs}
       robots={unlisted ? "noindex, follow" : undefined}
       salt={{
         name: salt.name,
@@ -212,6 +217,13 @@ const Analysis: React.FC<AnalysisProps> = ({
           Analysis of {salt.name} ({salt.formula})
         </h1>
         <p className={styles.saltName}>Qualitative analysis</p>
+        {answer && (
+          <div className={practice.answer}>
+            <h2>{answer.q}</h2>
+            <p>{answer.a}</p>
+          </div>
+        )}
+        {!unlisted && <NcertNote section="salt" />}
         {unlisted && (
           <p className={styles.unlistedNote}>
             Heads up: {salt.formula} is not a stable salt you will be given in a
@@ -504,8 +516,19 @@ export const getStaticProps: GetStaticProps = async ({
     })),
   ].filter((x): x is { href: string; label: string } => Boolean(x));
 
+  const colour = getSaltColour(salt.cation, salt.anion).toLowerCase();
+  const odour = getSaltOdour(salt.cation, salt.anion);
+  const answer: VivaItem | null =
+    !isUnlistedSaltId(salt.id) && cationContent && anionContent
+      ? {
+          q: `How do you identify ${salt.name} (${salt.formula}) in salt analysis?`,
+          a: `${salt.formula} is a ${colour} salt${odour === "Odourless" ? "" : ` with a ${odour.toLowerCase()} smell`}. Anion ${anionContent.formula}: ${anionContent.quickAnswer.a} Cation ${cationContent.formula}: ${cationContent.quickAnswer.a}`,
+        }
+      : null;
+
   return {
     props: {
+      answer,
       examIds: examSaltIds(),
       quiz: buildMiniQuiz(
         salt.cation,

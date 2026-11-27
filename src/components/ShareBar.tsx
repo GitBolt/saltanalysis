@@ -16,7 +16,8 @@ interface ShareBarProps {
 const SITE = "https://saltanalysis.com";
 
 export const shareUrl = (path: string, source: string, content?: string) => {
-  const url = new URL(path, SITE);
+  // Salt ids contain "|"; WhatsApp and SMS linkifiers stop a link at a raw pipe.
+  const url = new URL(path.replace(/\|/g, "%7C"), SITE);
   url.searchParams.set("utm_source", source);
   url.searchParams.set("utm_medium", "share");
   if (content) url.searchParams.set("utm_content", content);

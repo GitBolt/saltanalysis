@@ -2,6 +2,7 @@ import { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
 import ShareBar from "@/components/ShareBar";
+import NcertNote from "@/components/NcertNote";
 import styles from "@/styles/Content.module.css";
 import {
   Breadcrumbs,
@@ -79,6 +80,7 @@ export default function TestPage({ test, ions, salts, others }: TestPageProps) {
         <h1>{test.name}</h1>
         <QuickAnswer item={test.quickAnswer} />
         <p className={styles.lead}>{test.summary}</p>
+        <NcertNote section="test" />
 
         <ul className={styles.facts}>
           <li>

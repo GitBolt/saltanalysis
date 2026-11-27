@@ -23,6 +23,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({ category, salts }) => {
       description={`${category} anions in Class 12 qualitative analysis. Open a salt for the observation table, confirmatory tests, and equations.`}
       canonicalUrl={`https://saltanalysis.com/category/anion/${encodeURIComponent(category)}`}
       keywords={`${category} salts, salt analysis, chemistry practical, qualitative analysis, anions, chemical reactions, lab experiments`}
+      robots="noindex, follow"
     >
       <div className={styles.container}>
         <h1 className={styles.title}>{category} Salts</h1>

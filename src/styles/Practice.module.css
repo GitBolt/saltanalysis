@@ -168,3 +168,31 @@
 .checked a {
   color: #7ee2a8;
 }
+
+.ncert {
+  max-width: 760px;
+  margin: 0.75rem auto 1rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.answer {
+  max-width: 760px;
+  margin: 0 auto 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid currentColor;
+  border-left-width: 4px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.answer h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.4rem;
+}
+
+.answer p {
+  margin: 0;
+  line-height: 1.55;
+}

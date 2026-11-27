@@ -34,6 +34,7 @@ export const initMixpanel = () => {
     debug: process.env.NODE_ENV === 'development',
     track_pageview: false,
     persistence: 'localStorage',
+    stop_utm_persistence: true,
   });
   mixpanel.register({
     app: 'Salt Analysis',
@@ -57,24 +58,59 @@ export const trackEvent = (name: string, properties: EventProperties = {}) => {
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const;
 
-/** Remember the first campaign that brought this visitor, so every later event carries it. */
-const registerAttribution = (parsed: URL) => {
-  const current: Record<string, string> = {};
-  UTM_KEYS.forEach((key) => {
-    const value = parsed.searchParams.get(key);
-    if (value) current[key] = value;
-  });
+const AI_RULES: Array<[string, RegExp]> = [
+  ['ChatGPT', /chatgpt|openai/i],
+  ['Perplexity', /perplexity/i],
+  ['Gemini', /gemini|bard\.google/i],
+  ['Claude', /claude|anthropic/i],
+  ['Copilot', /copilot/i],
+  ['Grok', /grok|(^|\.)x\.ai$/i],
+  ['Meta AI', /meta\.ai/i],
+  ['Other AI', /duck\.ai|you\.com|phind|deepseek|mistral|poe\.com|kagi|notebooklm|notebook\.google|genspark|qwen|kimi/i],
+];
+
+/** Which AI assistant (if any) sent this visit. A real external referrer beats a UTM tag. */
+export const classifyAI = (refHost: string, utmSource: string | null): string => {
+  for (const [name, re] of AI_RULES) if (re.test(refHost)) return name;
+  if (refHost !== 'direct' && !/saltanalysis\.com$/.test(refHost)) return 'Non-AI';
+  for (const [name, re] of AI_RULES) if (utmSource && re.test(utmSource)) return name;
+  return 'Non-AI';
+};
+
+const VISIT_KEY = 'sa:visit:v1';
+
+/**
+ * Source of the current visit (browser session). Registered as super properties, so every
+ * event carries the visit's own source instead of a UTM remembered from weeks ago.
+ * First-touch values are kept separately with register_once.
+ */
+const registerVisit = (parsed: URL): boolean => {
   try {
-    if (Object.keys(current).length) {
-      mixpanel.register(current);
-      mixpanel.register_once(
-        Object.fromEntries(Object.entries(current).map(([k, v]) => [`first_${k}`, v]))
-      );
-    }
-    const ref = document.referrer ? new URL(document.referrer).hostname : 'direct';
-    mixpanel.register_once({ first_referrer_domain: ref, first_landing_path: parsed.pathname });
+    if (window.sessionStorage.getItem(VISIT_KEY)) return false;
+    const refHost = document.referrer ? new URL(document.referrer).hostname : 'direct';
+    const utm: Record<string, string> = {};
+    UTM_KEYS.forEach((key) => {
+      const value = parsed.searchParams.get(key);
+      if (value) utm[key] = value;
+    });
+    const visit = {
+      visit_ai_source: classifyAI(refHost, utm.utm_source ?? null),
+      visit_referrer_domain: refHost,
+      visit_utm_source: utm.utm_source ?? 'none',
+      visit_utm_medium: utm.utm_medium ?? 'none',
+      visit_landing_path: parsed.pathname,
+    };
+    window.sessionStorage.setItem(VISIT_KEY, JSON.stringify(visit));
+    mixpanel.register(visit);
+    mixpanel.register_once({
+      first_ai_source: visit.visit_ai_source,
+      first_referrer_domain: refHost,
+      first_landing_path: parsed.pathname,
+      ...Object.fromEntries(Object.entries(utm).map(([k, v]) => [`first_${k}`, v])),
+    });
+    return true;
   } catch {
-    // attribution is best-effort
+    return false;
   }
 };
 
@@ -89,7 +125,7 @@ export const trackPageView = (url: string) => {
   lastTrackedPath = path;
 
   if (!initialized) initMixpanel();
-  registerAttribution(parsed);
+  const isLanding = registerVisit(parsed);
 
   const campaignProperties = UTM_KEYS.reduce<EventProperties>(
     (properties, key) => {
@@ -105,6 +141,7 @@ export const trackPageView = (url: string) => {
     page_type: getPageType(path),
     page_title: document.title,
     referrer: document.referrer || undefined,
+    is_landing: isLanding,
     ...campaignProperties,
   });
 };

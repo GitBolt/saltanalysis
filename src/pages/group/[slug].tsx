@@ -2,6 +2,7 @@ import { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
 import ShareBar from "@/components/ShareBar";
+import NcertNote from "@/components/NcertNote";
 import styles from "@/styles/Content.module.css";
 import {
   Breadcrumbs,
@@ -66,6 +67,7 @@ export default function GroupPage({ group, ions, salts, others }: GroupPageProps
         </h1>
         <QuickAnswer item={group.quickAnswer} />
         <p className={styles.lead}>{group.summary}</p>
+        <NcertNote section="group" />
 
         <ul className={styles.facts}>
           <li>
