@@ -1,0 +1,6 @@
+{
+  "_note": "Cation|anion pairs that are not real, stable salts a school lab would hand out. Their pages still render (the lab can build any pair) but are noindex and left out of the sitemap.",
+  "anions": ["oh"],
+  "cations": ["as"],
+  "pairs": ["cu|i", "cu|so_3", "cu|no_2", "al|co_3", "al|s", "al|so_3", "al|no_2"]
+}

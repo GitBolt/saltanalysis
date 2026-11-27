@@ -491,3 +491,14 @@ input:checked + .slider:before {
     margin-bottom: 0;
   }
 }
+
+.unlistedNote {
+  max-width: 760px;
+  margin: 0 auto 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed currentColor;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}

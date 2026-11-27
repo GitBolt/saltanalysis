@@ -14,7 +14,8 @@ import {
 import { getWriteup } from "@/data/writeups";
 import { getSaltPrelims } from "@/utils/prelims";
 import { trackEvent } from "@/utils/mixpanel";
-import { CONTENT_UPDATED, getFeaturedSalt } from "@/data/featured";
+import { getFeaturedSalt } from "@/data/featured";
+import { contentDate, isUnlistedSaltId } from "@/utils/listing";
 
 const SaltAnalysisFlow = dynamic(() => import("@/components/SaltAnalysisFlow"), {
   ssr: false,
@@ -142,6 +143,7 @@ const Analysis: React.FC<AnalysisProps> = ({
 
   const title = `${salt.name} (${salt.formula}) Salt Analysis | Class 12 CBSE Practical`;
   const featured = getFeaturedSalt(cation.formula, anion.formula);
+  const unlisted = isUnlistedSaltId(salt.id);
 
   return (
     <Layout
@@ -150,6 +152,7 @@ const Analysis: React.FC<AnalysisProps> = ({
       canonicalUrl={`https://saltanalysis.com/salt/${encodeURI(salt.id)}/analysis`}
       keywords={`${salt.name}, ${salt.formula}, salt analysis, class 12, CBSE practical, ISC, qualitative analysis, ${cation.name}, ${anion.name}${featured ? `, ${featured.aliases.join(", ")}` : ""}`}
       faqs={faqs}
+      robots={unlisted ? "noindex, follow" : undefined}
       salt={{
         name: salt.name,
         formula: salt.formula,
@@ -163,7 +166,7 @@ const Analysis: React.FC<AnalysisProps> = ({
           formula: anion.formula,
         },
         aliases: featured?.aliases,
-        modifiedTime: `${CONTENT_UPDATED}T00:00:00+05:30`,
+        modifiedTime: contentDate("salt"),
         tags: [
           "salt analysis",
           "CBSE practical",
@@ -198,6 +201,14 @@ const Analysis: React.FC<AnalysisProps> = ({
           Analysis of {salt.name} ({salt.formula})
         </h1>
         <p className={styles.saltName}>Qualitative analysis</p>
+        {unlisted && (
+          <p className={styles.unlistedNote}>
+            Heads up: {salt.formula} is not a stable salt you will be given in a
+            school practical. The tables below are the general ion tests, built
+            from the two ions. For a real exam salt, see the{" "}
+            <Link href="/how-to-do-salt-analysis">salt list</Link>.
+          </p>
+        )}
         <p className={`${styles.moreLinks} ${styles.noPrint}`}>
           <Link href="/how-to-do-salt-analysis">How to do salt analysis</Link>
           {" · "}
