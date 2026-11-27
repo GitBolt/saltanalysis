@@ -1,4 +1,4 @@
-// Tells Bing, Yandex, Seznam and Naver (IndexNow) about every URL in the live sitemap.
+// Tells Bing (which shares with the other IndexNow engines) about every URL in the live sitemap.
 // Run after a production deploy:  node scripts/indexnow.mjs [path-prefix ...]
 // With prefixes (e.g. /ion /test) only matching URLs are sent.
 const KEY = "d11984b2bbd8541f730b56e4aef710c3";
@@ -16,7 +16,7 @@ for (const sitemap of sitemaps) {
   }
 }
 
-const res = await fetch("https://api.indexnow.org/indexnow", {
+const res = await fetch("https://www.bing.com/indexnow", {
   method: "POST",
   headers: { "Content-Type": "application/json; charset=utf-8" },
   body: JSON.stringify({
