@@ -3,11 +3,11 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 0 2rem;
+  padding: 0 var(--gutter);
 }
 
 .flowContent {
-  max-width: 1400px;
+  max-width: 1320px;
   width: 100%;
   margin: 0 auto;
   flex: 1;
@@ -17,68 +17,65 @@
 
 .saltName {
   text-align: center;
-  padding: 0.9rem 1rem;
-  margin: 3.25rem 0 1rem;
-  font-size: 1.6rem;
+  padding: 0.9rem 1.25rem;
+  margin: 4.5rem 0 1rem;
+  font-size: clamp(1.3rem, 2.6vw, 1.65rem);
   font-weight: 650;
+  letter-spacing: -0.02em;
   color: var(--ink);
   background: var(--glass);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
   border: 1px solid var(--hairline);
-  border-radius: 18px;
-  box-shadow: var(--spec);
+  border-radius: var(--r-lg);
+  box-shadow: var(--spec), var(--shadow-glass);
 }
 
 .flowContainer {
   flex: 1;
   width: 100%;
-  height: calc(100vh - 12rem);
+  min-height: calc(100vh - 14rem);
   background: var(--glass);
-  backdrop-filter: blur(var(--blur)) saturate(170%);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(170%);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
   border: 1px solid var(--hairline);
-  border-radius: 24px;
-  margin-bottom: 6rem;
+  border-radius: var(--r-xl);
+  margin-bottom: var(--page-bottom);
   overflow: auto;
-  padding: 1rem;
-  box-shadow: var(--spec);
+  padding: 1.25rem;
+  box-shadow: var(--spec), var(--shadow-glass);
 }
 
 .backButton {
   position: fixed;
-  top: 1.5rem;
-  left: 1.5rem;
-  background: var(--glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 100;
+  min-height: 40px;
+  background: var(--glass-floating);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
   color: var(--ink);
-  border: 1px solid var(--hairline);
-  padding: 0.6rem 1.1rem;
-  border-radius: 999px;
-  box-shadow: var(--spec);
+  border: 1px solid var(--hairline-strong);
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--r-pill);
+  box-shadow: var(--spec), 0 8px 24px rgba(0, 0, 0, 0.28);
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 500;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 550;
+  transition:
+    background-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
-@media (max-width: 768px) {
-  .flowPage {
-    padding: 0 1rem;
-  }
+.backButton:hover {
+  background: var(--glass-active);
+}
 
-  .saltName {
-    font-size: 1.35rem;
-    margin: 1rem 0;
-  }
-
-  .flowContainer {
-    height: calc(100vh - 10rem);
-  }
-
-  .backButton {
-    top: 1rem;
-    left: 1rem;
-  }
+.backButton:active {
+  transform: scale(0.98);
 }

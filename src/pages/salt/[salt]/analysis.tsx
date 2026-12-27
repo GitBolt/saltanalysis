@@ -118,7 +118,7 @@ const Analysis: React.FC<AnalysisProps> = ({
   learn,
   answer,
 }) => {
-  const [isNotebookTheme, setIsNotebookTheme] = useState(true);
+  const [isNotebookTheme, setIsNotebookTheme] = useState(false);
   const [showFlow, setShowFlow] = useState(false);
   const prelims = getSaltPrelims(cation, anion);
 
@@ -195,35 +195,45 @@ const Analysis: React.FC<AnalysisProps> = ({
       <div
         className={`${styles.notebook} ${isNotebookTheme ? styles.lightTheme : ""}`}
       >
-        <div className={`${styles.themeToggle} ${styles.noPrint}`}>
-          <label className={styles.switch}>
-            <input
-              type="checkbox"
-              checked={isNotebookTheme}
-              onChange={() => {
-                const enabled = !isNotebookTheme;
-                setIsNotebookTheme(enabled);
-                trackSaltAction("Theme Changed", {
-                  theme: enabled ? "notebook" : "dark",
-                });
-              }}
-            />
-            <span className={styles.slider}></span>
-          </label>
-          <span>Notebook Theme</span>
+        <div className={`${styles.topBar} ${styles.noPrint}`}>
+          <button
+            type="button"
+            className={styles.printChip}
+            onClick={() => {
+              trackSaltAction("Print Clicked", { source: "analysis_page" });
+              window.print();
+            }}
+          >
+            Print PDF
+          </button>
+          <div className={styles.themeToggle}>
+            <label className={styles.switch}>
+              <input
+                type="checkbox"
+                checked={isNotebookTheme}
+                onChange={() => {
+                  const enabled = !isNotebookTheme;
+                  setIsNotebookTheme(enabled);
+                  trackSaltAction("Theme Changed", {
+                    theme: enabled ? "notebook" : "dark",
+                  });
+                }}
+              />
+              <span className={styles.slider}></span>
+            </label>
+            <span>Notebook</span>
+          </div>
         </div>
 
         <h1 className={styles.experimentTitle}>
-          Analysis of {salt.name} ({salt.formula})
+          {salt.name} ({salt.formula})
         </h1>
-        <p className={styles.saltName}>Qualitative analysis</p>
         {answer && (
           <div className={practice.answer}>
             <h2>{answer.q}</h2>
             <p>{answer.a}</p>
           </div>
         )}
-        {!unlisted && <NcertNote section="salt" />}
         {unlisted && (
           <p className={styles.unlistedNote}>
             Heads up: {salt.formula} is not a stable salt you will be given in a
@@ -231,36 +241,6 @@ const Analysis: React.FC<AnalysisProps> = ({
             from the two ions. For a real exam salt, see the{" "}
             <Link href="/how-to-do-salt-analysis">salt list</Link>.
           </p>
-        )}
-        <p className={`${styles.moreLinks} ${styles.noPrint}`}>
-          <Link href="/how-to-do-salt-analysis">How to do salt analysis</Link>
-          {" · "}
-          <Link href="/viva">Viva</Link>
-          {" · "}
-          <Link href="/quiz">Quiz</Link>
-        </p>
-
-        <div className={`${styles.buttonContainer} ${styles.noPrint}`}>
-          <button
-            type="button"
-            className={styles.printButton}
-            onClick={() => {
-              trackSaltAction("Print Clicked", { source: "analysis_page" });
-              window.print();
-            }}
-          >
-            Print / Save PDF
-          </button>
-        </div>
-
-        <ShareBar
-          text={`${salt.name} (${salt.formula}) salt analysis: full table, equations and viva`}
-          path={`/salt/${salt.id}/analysis`}
-          placement="salt_top"
-          floating
-        />
-        {!unlisted && (
-          <RevisionToggle saltId={salt.id} saltName={salt.name} examSaltIds={examIds} />
         )}
 
         <div className={styles.section}>
@@ -327,6 +307,18 @@ const Analysis: React.FC<AnalysisProps> = ({
               <li key={item}>{item}</li>
             ))}
           </ol>
+        </div>
+
+        <div className={`${styles.footerTools} ${styles.noPrint}`}>
+          {!unlisted && (
+            <RevisionToggle saltId={salt.id} saltName={salt.name} examSaltIds={examIds} />
+          )}
+          <ShareBar
+            text={`${salt.name} (${salt.formula}) salt analysis: full table, equations and viva`}
+            path={`/salt/${salt.id}/analysis`}
+            placement="salt_bottom"
+          />
+          {!unlisted && <NcertNote section="salt" />}
         </div>
 
         {writeup && (

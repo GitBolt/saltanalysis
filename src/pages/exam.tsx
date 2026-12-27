@@ -1,6 +1,6 @@
 import { GetStaticProps } from "next";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Layout from "@/components/Layout";
 import styles from "@/styles/Exam.module.css";
 import { getFeaturedSaltPages } from "@/data/salts";
@@ -18,6 +18,108 @@ interface ExamProps {
 type Phase = "intro" | "testing" | "result";
 
 const STAGES = ["Preliminary", "Anion", "Cation"] as const;
+
+interface GlassSelectProps {
+  label: string;
+  value: string;
+  options: string[];
+  placeholder?: string;
+  onChange: (value: string) => void;
+}
+
+function GlassSelect({
+  label,
+  value,
+  options,
+  placeholder = "Choose…",
+  onChange,
+}: GlassSelectProps) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className={styles.selectField} ref={rootRef}>
+      <span className={styles.selectLabel}>{label}</span>
+      <button
+        type="button"
+        className={`${styles.selectTrigger} ${open ? styles.selectTriggerOpen : ""}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className={value ? styles.selectValue : styles.selectPlaceholder}>
+          {value || placeholder}
+        </span>
+        <svg
+          className={`${styles.selectChevron} ${open ? styles.selectChevronOpen : ""}`}
+          viewBox="0 0 16 16"
+          width="15"
+          height="15"
+          aria-hidden="true"
+          fill="none"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+      {open && (
+        <ul className={styles.selectMenu} role="listbox" aria-label={label}>
+          {options.map((opt) => {
+            const active = opt === value;
+            return (
+              <li key={opt} role="option" aria-selected={active}>
+                <button
+                  type="button"
+                  className={`${styles.selectOption} ${active ? styles.selectOptionActive : ""}`}
+                  onClick={() => {
+                    onChange(opt);
+                    setOpen(false);
+                  }}
+                >
+                  <span>{opt}</span>
+                  {active && (
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none">
+                      <path
+                        d="M3.5 8.5l3 3 6-6.5"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 const bumpSolved = (): number => {
   try {
@@ -149,24 +251,20 @@ export default function ExamMode({ salts, cations, anions }: ExamProps) {
                 {phase === "testing" && (
                   <>
                     <h2>Your result</h2>
-                    <label>
-                      Cation (basic radical)
-                      <select value={guessCation} onChange={(e) => setGuessCation(e.target.value)}>
-                        <option value="">Choose…</option>
-                        {cations.map((c) => (
-                          <option key={c}>{c}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label>
-                      Anion (acidic radical)
-                      <select value={guessAnion} onChange={(e) => setGuessAnion(e.target.value)}>
-                        <option value="">Choose…</option>
-                        {anions.map((a) => (
-                          <option key={a}>{a}</option>
-                        ))}
-                      </select>
-                    </label>
+                    <GlassSelect
+                      label="Cation (basic radical)"
+                      value={guessCation}
+                      options={cations}
+                      placeholder="Select cation"
+                      onChange={setGuessCation}
+                    />
+                    <GlassSelect
+                      label="Anion (acidic radical)"
+                      value={guessAnion}
+                      options={anions}
+                      placeholder="Select anion"
+                      onChange={setGuessAnion}
+                    />
                     <button
                       type="button"
                       className={styles.primary}

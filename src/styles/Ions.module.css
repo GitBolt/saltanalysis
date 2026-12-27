@@ -1,89 +1,59 @@
 .title {
-  font-size: 2rem;
-  text-align: center;
-  margin-bottom: 1.5rem;
-  color: #3498db;
-  animation: fadeInDown 0.5s ease-out;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  text-align: left;
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .group {
-  margin-bottom: 1.5rem;
-  animation: fadeIn 0.7s ease-out;
+  margin-bottom: 2rem;
 }
 
 .group h2 {
-  font-size: 1.5rem;
-  color: #2c3e50;
-  border-bottom: 2px solid #3498db;
+  font-size: 1.3rem;
+  font-weight: 650;
+  color: var(--ink);
+  border-bottom: 1px solid var(--hairline);
   padding-bottom: 0.5rem;
-  margin-bottom: 1rem;
+  margin: 0 0 1rem;
 }
 
 .ionList {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.8rem;
 }
 
 .ionItem {
-  background: white;
-  padding: 0.75rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur-sm)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--blur-sm)) saturate(170%);
+  border: 1px solid var(--hairline);
+  padding: 0.9rem 1rem;
+  border-radius: var(--r-md);
+  box-shadow: var(--spec);
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .ionItem:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  background: var(--glass-strong);
+  border-color: var(--hairline-strong);
+  transform: translateY(-2px);
 }
 
 .ionItem h3 {
-  margin: 0 0 0.5rem 0;
-  color: #3498db;
-  font-size: 1rem;
+  margin: 0 0 0.35rem;
+  color: var(--link);
+  font-size: 1.02rem;
 }
 
 .ionItem p {
   margin: 0;
-  color: #2c3e50;
-  font-size: 0.875rem;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (min-width: 768px) {
-  .title {
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .group h2 {
-    font-size: 1.8rem;
-  }
-
-  .ionList {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1rem;
-  }
-
-  .ionItem {
-    padding: 1rem;
-  }
-
-  .ionItem h3 {
-    font-size: 1.25rem;
-  }
-
-  .ionItem p {
-    font-size: 1rem;
-  }
+  color: var(--mute);
+  font-size: 0.88rem;
 }

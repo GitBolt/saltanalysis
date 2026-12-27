@@ -39,12 +39,10 @@ const SaltResult: React.FC<SaltResultProps> = ({
         </div>
       )}
       {(!selectedCation && !selectedAnion) && (
-        <>
-          <div className={styles.selectedIons}>
-            <span className={styles.selectedIon}>Nothing</span>
-            <span className={styles.selectedIon}>Selected</span>
-          </div>
-        </>
+        <div className={styles.saltResult}>
+          <p className={styles.emptyTitle}>No salt yet</p>
+          <p className={styles.emptyHint}>Pick a cation and an anion to build its formula and analysis.</p>
+        </div>
       )}
       {salt && (
         <div className={styles.buttonContainer}>

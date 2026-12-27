@@ -161,6 +161,6 @@ export const learningJsonLd = (opts: {
   inLanguage: "en-IN",
   isAccessibleForFree: true,
   dateModified: opts.dateModified,
-  author: { "@type": "Person", name: "Aabis", url: "https://saltanalysis.com/about" },
+  author: { "@type": "Person", name: "Aabis", url: "https://aabis.dev" },
   publisher: { "@type": "Organization", name: "Salt Analysis", url: "https://saltanalysis.com" },
 });

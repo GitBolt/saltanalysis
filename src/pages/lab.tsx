@@ -112,7 +112,7 @@ export default function Combine() {
       ]}
     >
       <div className={styles.labContainer}>
-        <h1 className={styles.title}>Create Salt To View Analysis</h1>
+        <h1 className={styles.title}>Create a salt</h1>
         <p className={styles.subtitle}>
           Search by name, or click a cation and an anion. Same tests as the{" "}
           <Link href="/how-to-do-salt-analysis">qualitative analysis scheme</Link>.

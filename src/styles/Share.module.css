@@ -2,15 +2,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.5rem;
-  margin: 1rem auto 1.5rem;
-  max-width: 760px;
+  margin: 0.85rem 0 1rem;
 }
 
 .label {
-  font-size: 0.9rem;
-  opacity: 0.75;
+  font-size: 0.85rem;
+  opacity: 0.72;
   margin-right: 0.25rem;
 }
 
@@ -19,31 +18,55 @@
   align-items: center;
   gap: 0.4rem;
   min-height: 40px;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  background: transparent;
+  padding: 0.45rem 1rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur-sm)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--blur-sm)) saturate(170%);
+  box-shadow: var(--spec);
   color: inherit;
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  font-weight: 550;
   cursor: pointer;
   text-decoration: none;
-  opacity: 0.9;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .button:hover {
-  opacity: 1;
+  background: var(--glass-strong);
+  border-color: rgba(237, 241, 248, 0.3);
+}
+
+.button:active {
+  transform: scale(0.98);
 }
 
 .whatsapp {
-  background: #1f8f4e;
-  border-color: #1f8f4e;
-  color: #fff !important;
-  opacity: 1;
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: #b7f7c8 !important;
 }
 
 .whatsapp:hover {
-  background: #187a41;
+  background: rgba(48, 209, 88, 0.24);
+}
+
+:global(html.notebook) .button {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(12, 19, 31, 0.2);
+  box-shadow: none;
+  color: #0c131f;
+}
+
+:global(html.notebook) .whatsapp {
+  background: #1f8f4e;
+  border-color: #1f8f4e;
+  color: #fff !important;
 }
 
 .fab {
@@ -54,20 +77,23 @@
   .fab {
     position: fixed;
     right: 16px;
-    bottom: 84px;
+    bottom: 80px;
     z-index: 99;
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background: #1f8f4e;
+    background: rgba(31, 143, 78, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     color: #fff !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--spec), 0 10px 28px rgba(0, 0, 0, 0.32);
   }
   .fab svg {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
   }
 }
 

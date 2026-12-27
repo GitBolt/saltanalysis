@@ -60,9 +60,6 @@ export default function SaltAnalysisChart() {
             <a href="/salt-analysis-chart.pdf" download onClick={() => download("pdf")} className={styles.primary}>
               Download A4 PDF
             </a>
-            <a href="/salt-analysis-chart.png" download onClick={() => download("png")} className={styles.secondary}>
-              Phone image (PNG)
-            </a>
             <button
               type="button"
               className={styles.secondary}
@@ -71,15 +68,18 @@ export default function SaltAnalysisChart() {
                 window.print();
               }}
             >
-              Print
+              Print chart
             </button>
+            <a href="/salt-analysis-chart.png" download onClick={() => download("png")} className={styles.inlineLink}>
+              Save phone image (PNG)
+            </a>
           </div>
           <ShareBar text="Salt analysis chart for the practical (one page, free PDF)" path="/salt-analysis-chart" floating />
         </header>
 
         <article className={styles.sheet} id="chart">
           <div className={styles.sheetHead}>
-            <h2>Salt Analysis Chart · Class 11–12 (CBSE / ISC)</h2>
+            <h2>Salt Analysis Chart (Class 11–12 CBSE, ISC)</h2>
             <span>saltanalysis.com</span>
           </div>
 

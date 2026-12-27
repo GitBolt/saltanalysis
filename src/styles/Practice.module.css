@@ -2,50 +2,70 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.6rem 0.9rem;
-  margin: 0 auto 1.5rem;
-  max-width: 760px;
+  margin: 0 0 1rem;
   font-size: 0.9rem;
 }
 
 .revisionButton {
   min-height: 40px;
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  background: transparent;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--glass-strong);
+  backdrop-filter: blur(var(--blur-sm)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--blur-sm)) saturate(170%);
+  box-shadow: var(--spec);
   color: inherit;
   font: inherit;
+  font-weight: 550;
   cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.revisionButton:hover {
+  background: var(--glass-active);
+}
+
+.revisionButton:active {
+  transform: scale(0.98);
 }
 
 .revisionDone {
-  background: #1f6feb;
-  border-color: #1f6feb;
-  color: #fff;
+  background: var(--tint);
+  border-color: var(--tint-border);
+  color: #f4f8ff;
 }
 
 .revisionCount {
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
 .quiz {
-  max-width: 760px;
-  margin: 2.5rem auto;
-  padding: 1.25rem;
-  border: 1px solid currentColor;
-  border-radius: 14px;
+  margin: 2rem 0;
+  padding: 1.4rem 1.5rem;
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-xl);
+  box-shadow: var(--spec), var(--shadow-glass);
 }
 
 .quizTitle {
-  margin: 0 0 0.3rem;
-  font-size: 1.25rem;
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  font-weight: 650;
 }
 
 .quizLead {
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
   opacity: 0.8;
+  font-size: 0.94rem;
 }
 
 .quizList {
@@ -54,31 +74,46 @@
 }
 
 .quizList > li {
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.25rem;
 }
 
 .quizQ {
   font-weight: 600;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.55rem;
 }
 
 .quizOptions {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
-  gap: 0.45rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@media (max-width: 520px) {
+  .quizOptions {
+    grid-template-columns: 1fr;
+  }
 }
 
 .quizOption {
   min-height: 44px;
-  padding: 0.5rem 0.75rem;
-  border-radius: 10px;
-  border: 1px solid currentColor;
-  background: transparent;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--hairline);
+  background: var(--glass);
+  box-shadow: var(--spec);
   color: inherit;
   font: inherit;
+  font-size: 0.92rem;
   text-align: left;
   cursor: pointer;
-  opacity: 0.9;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.quizOption:hover:not(:disabled) {
+  background: var(--glass-strong);
+  border-color: var(--hairline-strong);
 }
 
 .quizOption:disabled {
@@ -86,10 +121,8 @@
 }
 
 .right {
-  background: rgba(31, 143, 78, 0.18);
-  border-color: #1f8f4e;
-  border-width: 2px;
-  opacity: 1;
+  background: var(--success-soft);
+  border-color: var(--success-border);
 }
 
 .right::after {
@@ -97,10 +130,8 @@
 }
 
 .wrongPick {
-  background: rgba(207, 34, 46, 0.14);
-  border-color: #cf222e;
-  border-width: 2px;
-  opacity: 1;
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
 }
 
 .wrongPick::after {
@@ -109,30 +140,36 @@
 
 .quizExplain {
   margin: 0.5rem 0 0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   opacity: 0.85;
 }
 
 .scoreCard {
   text-align: center;
-  padding: 1rem;
-  border-radius: 12px;
-  border: 1px dashed currentColor;
+  padding: 1.2rem;
+  border-radius: var(--r-lg);
+  background: var(--glass-strong);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--spec);
 }
 
 .scoreBig {
   font-size: 2rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   margin: 0;
 }
 
 .scoreShare {
-  display: inline-block;
-  margin-top: 0.4rem;
-  padding: 0.6rem 1.1rem;
-  border-radius: 999px;
-  background: #1f8f4e;
-  color: #fff !important;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  margin-top: 0.55rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--r-pill);
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: #b7f7c8 !important;
   font-weight: 600;
 }
 
@@ -145,54 +182,187 @@
 
 .revisionList {
   margin-top: 2.5rem;
+  padding: 1.5rem 1.65rem;
+  border-radius: var(--r-xl);
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--spec);
+}
+
+.revisionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.35rem;
 }
 
 .revisionList h2 {
   font-size: 1.25rem;
-  margin-bottom: 0.4rem;
+  font-weight: 650;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.revisionProgress {
+  font-size: 0.85rem;
+  font-weight: 550;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
 }
 
 .revisionList p {
   color: var(--mute);
   line-height: 1.5;
+  margin: 0 0 1.15rem;
+  font-size: 0.92rem;
 }
 
-.revisionList ul {
+.revisionGrid {
   list-style: none;
   padding: 0;
+  margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 0.4rem 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
 }
 
-.checked a {
-  color: #7ee2a8;
+@media (max-width: 960px) {
+  .revisionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .revisionGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.revisionItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 42px;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--r-md);
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.revisionItem:hover {
+  background: var(--glass-strong);
+  border-color: var(--hairline-strong);
+  color: var(--ink);
+}
+
+.checkDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--hairline-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #0b0f17;
+}
+
+.revisionName {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.revisionFormula {
+  font-size: 0.8rem;
+  color: var(--mute);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.checked {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+}
+
+.checked .checkDot {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.checked .revisionName {
+  color: #b7f7c8;
 }
 
 .ncert {
-  max-width: 760px;
-  margin: 0.75rem auto 1rem;
+  margin: 0.75rem 0 0;
   font-size: 0.85rem;
-  opacity: 0.8;
+  opacity: 0.78;
   line-height: 1.5;
 }
 
 .answer {
-  max-width: 760px;
-  margin: 0 auto 1.25rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid currentColor;
-  border-left-width: 4px;
-  border-radius: 10px;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.2rem;
+  background: var(--tint-soft);
+  border: 1px solid var(--tint-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--spec);
   text-align: left;
 }
 
 .answer h2 {
   font-size: 1.05rem;
+  font-weight: 650;
   margin: 0 0 0.4rem;
 }
 
 .answer p {
   margin: 0;
   line-height: 1.55;
+}
+
+/* Clean light-mode overrides when rendered inside the Notebook paper view */
+:global(html.notebook) .revisionButton,
+:global(html.notebook) .quizOption {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(12, 19, 31, 0.2);
+  box-shadow: none;
+  color: #0c131f;
+}
+
+:global(html.notebook) .revisionDone {
+  background: #0a84ff;
+  border-color: #0a84ff;
+  color: #fff;
+}
+
+:global(html.notebook) .quiz,
+:global(html.notebook) .answer,
+:global(html.notebook) .scoreCard {
+  background: rgba(248, 244, 235, 0.75);
+  border-color: rgba(30, 36, 48, 0.16);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+:global(html.notebook) .scoreShare {
+  background: #1f8f4e;
+  border-color: #1f8f4e;
+  color: #fff !important;
 }

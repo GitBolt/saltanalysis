@@ -1,54 +1,124 @@
 :root {
-  --ink: #eef2f7;
-  --mute: #9aa8b8;
-  --glass: rgba(255, 255, 255, 0.07);
-  --glass-strong: rgba(255, 255, 255, 0.12);
-  --hairline: rgba(255, 255, 255, 0.11);
-  --tint: rgba(10, 132, 255, 0.62);
-  --blur: 32px;
-  --spec: inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  /* Cool dark slate neutral ladder */
+  --bg: #0b0f17;
+  --ink: #edf1f8;
+  --ink-2: #c3cbdb;
+  --mute: #8a95aa;
+  --ink-4: #7b89a2;
+
+  /* Apple Liquid Glass surfaces */
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.1);
+  --glass-active: rgba(255, 255, 255, 0.16);
+  --glass-floating: rgba(20, 26, 38, 0.64);
+  --hairline: rgba(237, 241, 248, 0.12);
+  --hairline-strong: rgba(237, 241, 248, 0.22);
+  --blur: 28px;
+  --blur-sm: 18px;
+  --spec: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  --shadow-glass: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.34);
+
+  /* Brand & semantic accents */
+  --accent: #0a84ff;
+  --tint: rgba(10, 132, 255, 0.72);
+  --tint-hover: rgba(28, 146, 255, 0.86);
+  --tint-soft: rgba(10, 132, 255, 0.15);
+  --tint-border: rgba(124, 180, 255, 0.34);
+  --link: #7cb4ff;
+  --link-hover: #b8d6ff;
+  --success: #30d158;
+  --success-soft: rgba(48, 209, 88, 0.15);
+  --success-border: rgba(48, 209, 88, 0.38);
+  --danger: #ff453a;
+  --danger-soft: rgba(255, 69, 58, 0.15);
+  --danger-border: rgba(255, 69, 58, 0.38);
+
+  /* Unified spacing, radii & motion */
+  --gutter: clamp(16px, 4vw, 36px);
+  --page-top: clamp(4.25rem, 9vh, 6rem);
+  --page-bottom: 7.5rem;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 170ms;
 }
 
 html,
 body {
   padding: 0;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
-    Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 html {
-  background: #10141b;
+  background: var(--bg);
+  color-scheme: dark;
 }
 
 body {
   min-height: 100vh;
   color: var(--ink);
   background:
-    radial-gradient(1100px 640px at 82% 0%, rgba(88, 148, 255, 0.22), transparent 58%),
-    radial-gradient(800px 520px at 8% 88%, rgba(124, 92, 255, 0.14), transparent 52%),
-    radial-gradient(700px 400px at 50% 40%, rgba(255, 255, 255, 0.04), transparent 60%),
-    #10141b;
+    radial-gradient(1000px 620px at 84% -6%, rgba(44, 128, 255, 0.2), transparent 56%),
+    radial-gradient(760px 520px at 8% 92%, rgba(98, 88, 255, 0.14), transparent 54%),
+    radial-gradient(640px 420px at 48% 36%, rgba(160, 198, 255, 0.045), transparent 62%),
+    var(--bg);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 a {
-  color: #8eb8ff;
+  color: var(--link);
   text-decoration: none;
+  transition: color var(--dur) var(--ease);
 }
 
 a:hover {
-  color: #c4daff;
+  color: var(--link-hover);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.45);
 }
 
 * {
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: rgba(26, 33, 46, 0.92);
+    --glass-strong: rgba(36, 45, 62, 0.95);
+    --glass-floating: rgba(20, 26, 38, 0.96);
+    --blur: 0px;
+    --blur-sm: 0px;
+  }
   body {
-    background: #12161d;
+    background: #0d121b;
   }
 }
 

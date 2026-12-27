@@ -14,7 +14,6 @@ Copper sulphate is blue. Ammonium chloride smells of ammonia. Write BaCl2, not B
 - Viva questions: https://saltanalysis.com/viva
 - Quiz: https://saltanalysis.com/quiz
 - Create any salt and view its analysis: https://saltanalysis.com/lab
-- About and how content is checked: https://saltanalysis.com/about
 
 ## Cation groups (group reagents)
 

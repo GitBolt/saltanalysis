@@ -1,55 +1,100 @@
 .page {
-  max-width: 1000px;
-  margin: 0 auto 8rem;
-  padding: clamp(4.5rem, 11vh, 7rem) 16px 2rem;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: var(--page-top) var(--gutter) var(--page-bottom);
 }
 
 .page h1 {
-  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  font-size: clamp(1.85rem, 4.2vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   margin: 0 0 0.6rem;
+  color: var(--ink);
 }
 
 .lead {
-  color: var(--mute);
+  color: var(--ink-2);
+  font-size: 1.05rem;
   line-height: 1.55;
+  max-width: 42rem;
 }
 
 .downloads {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1rem 0 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.inlineLink {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--mute);
+  padding: 0.4rem 0.25rem;
+}
+
+.inlineLink:hover {
+  color: var(--ink);
 }
 
 .primary,
 .secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
-  padding: 0.5rem 1.1rem;
-  border-radius: 999px;
+  padding: 0.6rem 1.35rem;
+  border-radius: var(--r-pill);
   font: inherit;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
+  backdrop-filter: blur(var(--blur-sm)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur-sm)) saturate(180%);
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .primary {
-  background: #1f6feb;
-  color: #fff !important;
-  border: 0;
+  background: var(--tint);
+  color: #f4f8ff !important;
+  border: 1px solid var(--tint-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 10px 26px rgba(10, 132, 255, 0.22);
+}
+
+.primary:hover {
+  background: var(--tint-hover);
 }
 
 .secondary {
-  background: transparent;
+  background: var(--glass-strong);
   color: var(--ink);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--spec);
 }
 
+.secondary:hover {
+  background: var(--glass-active);
+}
+
+.primary:active,
+.secondary:active {
+  transform: scale(0.98);
+}
+
+/* Printable A4 cheat-sheet preview framed cleanly on glass ground */
 .sheet {
-  background: #fff;
-  color: #111;
-  border-radius: 6px;
-  padding: 18px 20px;
+  background: #fbfcfe;
+  color: #0c131f;
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.4);
+  padding: 20px 22px;
   margin: 1.5rem 0;
   font-size: 11.5px;
   line-height: 1.35;
@@ -61,7 +106,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  border-bottom: 2px solid #111;
+  border-bottom: 2px solid #0c131f;
   padding-bottom: 6px;
   margin-bottom: 8px;
 }
@@ -145,6 +190,8 @@
   .sheet {
     margin: 0;
     padding: 0;
+    border: none;
+    box-shadow: none;
     border-radius: 0;
     font-size: 11.4px;
     line-height: 1.36;

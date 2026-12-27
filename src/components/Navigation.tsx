@@ -55,10 +55,6 @@ const Navigation: React.FC = () => {
           >
             Aabis
           </a>
-          {" · "}
-          <Link href="/about" className={styles.boltLink}>
-            About
-          </Link>
         </span>
       </div>
     </>

@@ -86,50 +86,66 @@ export default function Home({
       extraJsonLd={homepageJsonLd}
     >
       <div className={styles.container}>
-        <div className={styles.leftSection}>
-          <h1 className={styles.title}>Salt Analysis</h1>
-          <p className={styles.subtitle}>
-            Qualitative analysis for any inorganic salt: tests, flowchart, and
-            a table you can print. The scheme Class 12 CBSE students use most.
-          </p>
+        <section className={styles.heroGrid}>
+          <div className={styles.heroCopy}>
+            <h1 className={styles.title}>Salt Analysis</h1>
+            <p className={styles.subtitle}>
+              Qualitative analysis for any inorganic salt: tests, flowchart, and
+              a table you can print. The scheme Class 12 CBSE students use most.
+            </p>
 
-          <div className={styles.buttonContainer}>
-            <Link
-              href="/lab"
-              className={styles.createButton}
-              onClick={() => trackEvent("Lab Opened", { source: "home_primary_action" })}
-            >
-              Create Salt
-            </Link>
-            <Link
-              href="/exam"
-              className={styles.createButton}
-              onClick={() => trackEvent("Exam Mode Opened", { source: "home_primary_action" })}
-            >
-              Exam Mode
-            </Link>
+            <div className={styles.buttonContainer}>
+              <Link
+                href="/lab"
+                className={styles.createButton}
+                onClick={() => trackEvent("Lab Opened", { source: "home_primary_action" })}
+              >
+                Create Salt
+              </Link>
+              <Link
+                href="/exam"
+                className={styles.secondaryButton}
+                onClick={() => trackEvent("Exam Mode Opened", { source: "home_primary_action" })}
+              >
+                Exam Mode
+              </Link>
+            </div>
+            <p className={styles.secondaryLinks}>
+              <Link href="/salt-analysis-chart">Chart (PDF)</Link>
+              <Link href="/how-to-do-salt-analysis">How to do salt analysis</Link>
+              <Link href="/viva">Viva questions</Link>
+              <Link href="/quiz">Quiz</Link>
+              <Link href="/ion">Tests by ion</Link>
+              <Link href="/test">Named tests</Link>
+              <Link href="/group">Cation groups</Link>
+              <Link href="/identify">Identify by colour or smell</Link>
+            </p>
           </div>
-          <p className={styles.secondaryLinks}>
-            <Link href="/salt-analysis-chart">Chart (PDF)</Link>
-            {" · "}
-            <Link href="/how-to-do-salt-analysis">How to do salt analysis</Link>
-            {" · "}
-            <Link href="/viva">Viva questions</Link>
-            {" · "}
-            <Link href="/quiz">Quiz</Link>
-          </p>
-          <p className={styles.secondaryLinks}>
-            <Link href="/ion">Tests for each ion</Link>
-            {" · "}
-            <Link href="/test">Named tests</Link>
-            {" · "}
-            <Link href="/group">Cation groups</Link>
-            {" · "}
-            <Link href="/identify">Identify by colour or smell</Link>
-            {" · "}
-            <Link href="/about">About</Link>
-          </p>
 
+          {preview && (
+            <div className={styles.flowPreview}>
+              <div className={styles.flowHeader}>
+                <h2 className={styles.flowTitle}>
+                  {preview.name} flowchart
+                </h2>
+                <Link
+                  href={`/salt/${preview.url.split("/")[2]}/flow`}
+                  className={styles.flowExpand}
+                >
+                  Open full view
+                </Link>
+              </div>
+              <div className={styles.flowContainer}>
+                <SaltAnalysisFlow
+                  anion={preview.fullAnion}
+                  cation={preview.fullCation}
+                />
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section className={styles.catalogSection}>
           <h2 className={styles.sectionTitle}>Common salts</h2>
           <div className={styles.saltGrid} role="list">
             {salts.map((salt, index) => (
@@ -158,23 +174,7 @@ export default function Home({
           </div>
 
           <RevisionList salts={examSalts} />
-        </div>
-
-        <div className={styles.rightSection}>
-          {preview && (
-            <div className={styles.flowPreview}>
-              <h2 className={styles.flowTitle}>
-                {preview.name} flowchart
-              </h2>
-              <div className={styles.flowContainer}>
-                <SaltAnalysisFlow
-                  anion={preview.fullAnion}
-                  cation={preview.fullCation}
-                />
-              </div>
-            </div>
-          )}
-        </div>
+        </section>
       </div>
     </Layout>
   );

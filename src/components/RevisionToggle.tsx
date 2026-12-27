@@ -38,8 +38,8 @@ const RevisionToggle: React.FC<RevisionToggleProps> = ({ saltId, saltName, examS
         {done ? "✓ Revised" : "Mark as revised"}
       </button>
       <span className={styles.revisionCount}>
-        {examDone} of {examSaltIds.length} exam salts revised on this phone ·{" "}
-        <Link href="/#revision">see list</Link>
+        {examDone} of {examSaltIds.length} exam salts revised (
+        <Link href="/#revision">see list</Link>)
       </span>
     </div>
   );
