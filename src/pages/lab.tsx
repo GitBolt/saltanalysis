@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import Layout from "@/components/Layout";
+import Layout, { AUTHOR_ID, ORG_ID } from "@/components/Layout";
 import styles from "@/styles/Combine.module.css";
 import Link from "next/link";
 import { calculateSaltFormula } from "@/utils/formula";
@@ -8,6 +8,13 @@ import IonList from "@/components/IonList";
 import SaltResult from "@/components/SaltResult";
 import { searchSalts } from "@/utils/searchSalts";
 import { trackEvent } from "@/utils/mixpanel";
+import { breadcrumbJsonLd } from "@/components/ContentBlocks";
+import { contentDate } from "@/utils/listing";
+
+const crumbs = [
+  { href: "/", label: "Salt Analysis" },
+  { href: "/lab", label: "Create a salt" },
+];
 
 export default function Combine() {
   const [anions, setAnions] = useState<Ion[]>([]);
@@ -85,7 +92,9 @@ export default function Combine() {
       description="Search by salt name (lead acetate, NH4Cl) or pick a cation and anion."
       canonicalUrl="https://saltanalysis.com/lab"
       keywords="create salt, lead acetate, ammonium chloride, cation anion combination, salt analysis practical, CBSE chemistry practical, virtual salt analysis lab"
+      markdownUrl="https://saltanalysis.com/lab.md"
       extraJsonLd={[
+        breadcrumbJsonLd(crumbs),
         {
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
@@ -93,6 +102,9 @@ export default function Combine() {
           applicationCategory: "EducationalApplication",
           operatingSystem: "Web",
           url: "https://saltanalysis.com/lab",
+          dateModified: contentDate("lab"),
+          author: { "@id": AUTHOR_ID },
+          publisher: { "@id": ORG_ID },
           offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
           description:
             "Pick any cation and anion to build a salt and open its qualitative analysis: preliminary tests, anion and cation tables, confirmatory tests and a flowchart.",
@@ -108,6 +120,9 @@ export default function Combine() {
           educationalUse: "practical",
           inLanguage: "en-IN",
           isAccessibleForFree: true,
+          dateModified: contentDate("lab"),
+          author: { "@id": AUTHOR_ID },
+          publisher: { "@id": ORG_ID },
         },
       ]}
     >

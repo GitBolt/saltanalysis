@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { GetStaticProps } from "next";
-import Layout from "@/components/Layout";
+import Layout, { AUTHOR_ID, ORG_ID, WEBSITE_ID } from "@/components/Layout";
 import styles from "@/styles/Home.module.css";
 import { getGradientByIndex } from "@/utils/gradients";
 import { trackEvent } from "@/utils/mixpanel";
@@ -8,6 +8,7 @@ import dynamic from "next/dynamic";
 import { getFeaturedSaltPages, getHomepageSalts, SaltSummary } from "@/data/salts";
 import RevisionList, { RevisionSalt } from "@/components/RevisionList";
 import { Ion } from "@/types/ions";
+import { contentDate } from "@/utils/listing";
 
 const SaltAnalysisFlow = dynamic(() => import("@/components/SaltAnalysisFlow"), {
   ssr: false,
@@ -56,21 +57,27 @@ export default function Home({
   const homepageJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "@id": "https://saltanalysis.com/#webpage",
     name: "Salt Analysis",
     description:
       "Qualitative salt analysis tables. Used most by Class 12 CBSE and ISC students.",
-    url: "https://saltanalysis.com",
+    url: "https://saltanalysis.com/",
     inLanguage: "en-IN",
     isAccessibleForFree: true,
+    dateModified: contentDate("home"),
+    isPartOf: { "@id": WEBSITE_ID },
+    author: { "@id": AUTHOR_ID },
+    publisher: { "@id": ORG_ID },
     mainEntity: {
       "@type": "ItemList",
       itemListElement: salts.map((salt, index) => ({
         "@type": "ListItem",
         position: index + 1,
         item: {
-          "@type": "ChemicalSubstance",
+          "@type": ["ChemicalSubstance", "MolecularEntity"],
           name: salt.name,
           url: `https://saltanalysis.com${salt.url}`,
+          chemicalComposition: salt.formula,
           molecularFormula: salt.formula,
         },
       })),
@@ -83,6 +90,7 @@ export default function Home({
       description="Class 12 salt analysis writeups: observation tables, confirmatory tests, equations, viva, and a flowchart you can print. NH4Cl, alum, copper sulphate, lead nitrate."
       canonicalUrl="https://saltanalysis.com/"
       keywords="salt analysis, class 12, CBSE practical, ISC, qualitative analysis, ammonium chloride, aluminium sulphate, lead nitrate, copper sulphate"
+      markdownUrl="https://saltanalysis.com/index.md"
       extraJsonLd={homepageJsonLd}
     >
       <div className={styles.container}>

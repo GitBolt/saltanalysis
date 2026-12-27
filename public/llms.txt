@@ -1,126 +1,134 @@
 # Salt Analysis
 
-Qualitative inorganic salt analysis for the Class 11 and 12 chemistry practical (CBSE, ISC and state boards). Follows the NCERT laboratory manual scheme: preliminary tests, anion tests with dilute and conc. H2SO4, cation groups 0 to VI, confirmatory tests, equations and viva.
-https://saltanalysis.com
+> Qualitative inorganic salt analysis for Class 11 and Class 12 chemistry practicals (CBSE, ISC, and state boards), following the NCERT laboratory manual scheme: preliminary tests, anion tests with dilute and conc. H₂SO₄, cation groups 0 to VI, confirmatory tests, ionic equations, and viva.
 
-Copper sulphate is blue. Ammonium chloride smells of ammonia. Write BaCl2, not Ba(Cl)2.
+For the complete single-file chemistry compendium covering all 196 real salts, 31 ions, 22 named tests, 7 cation groups, 8 colour/smell guides, and 40 viva Q&As, read [llms-full.txt](https://saltanalysis.com/llms-full.txt).
 
-## Guides and tools
+- Copper sulphate (`CuSO₄·5H₂O`) is blue; ammonium chloride (`NH₄Cl`) smells of ammonia; write `BaCl₂`, not `Ba(Cl)₂`.
+- Always test Group 0 (`NH₄⁺`) on the original salt before adding ammonium reagents in Groups III–VI.
 
-- How to do salt analysis (full scheme): https://saltanalysis.com/how-to-do-salt-analysis
-- One-page salt analysis chart (A4 PDF): https://saltanalysis.com/salt-analysis-chart
-- Chart PDF file: https://saltanalysis.com/salt-analysis-chart.pdf
-- Exam Mode, unknown-salt practical simulator: https://saltanalysis.com/exam
-- Viva questions: https://saltanalysis.com/viva
-- Quiz: https://saltanalysis.com/quiz
-- Create any salt and view its analysis: https://saltanalysis.com/lab
+## Guides and Reference
 
-## Cation groups (group reagents)
+- [How to do salt analysis](https://saltanalysis.com/how-to-do-salt-analysis.md): Full NCERT scheme, anion classification, cation groups 0 to VI, and order of tests.
+- [One-page salt analysis chart](https://saltanalysis.com/salt-analysis-chart.md): Summary tables for preliminary clues, flame colours, anions, and cation groups.
+- [40 Viva questions](https://saltanalysis.com/viva.md): CBSE and ISC Class 12 practical viva questions with exact NCERT answers.
+- [Complete single-file reference](https://saltanalysis.com/llms-full.txt): Full offline compendium of all ions, tests, groups, viva Q&As, and salts.
 
-- All groups: https://saltanalysis.com/group
-- Group 0: https://saltanalysis.com/group/zero
-- Group I: https://saltanalysis.com/group/1
-- Group II: https://saltanalysis.com/group/2
-- Group III: https://saltanalysis.com/group/3
-- Group IV: https://saltanalysis.com/group/4
-- Group V: https://saltanalysis.com/group/5
-- Group VI: https://saltanalysis.com/group/6
+## Cation Groups (Group Reagents)
 
-## Confirmatory test for each ion
+- [All cation groups](https://saltanalysis.com/group.md): Overview of Groups 0 to VI in order of precipitation.
+- [Group 0: NH₄⁺](https://saltanalysis.com/group/zero.md): Sodium hydroxide (NaOH) solution, heat. Heat the solid salt with NaOH solution and test the gas evolved.
+- [Group I: Pb²⁺](https://saltanalysis.com/group/1.md): Dilute HCl. Dilute HCl added to the cold original solution.
+- [Group II: Pb²⁺, Cu²⁺, As³⁺](https://saltanalysis.com/group/2.md): H₂S gas. H₂S gas passed through the solution acidified with dilute HCl.
+- [Group III: Al³⁺, Fe³⁺](https://saltanalysis.com/group/3.md): NH₄OH in the presence of NH₄Cl. Original solution heated with 2-3 drops of conc. HNO₃ and cooled; then solid NH₄Cl and NH₄OH in excess till it smells of ammonia.
+- [Group IV: Zn²⁺, Ni²⁺, Co²⁺, Mn²⁺](https://saltanalysis.com/group/4.md): H₂S gas. H₂S gas passed for a few minutes through the ammoniacal solution (NH₄Cl + NH₄OH) of Group III.
+- [Group V: Ba²⁺, Sr²⁺, Ca²⁺](https://saltanalysis.com/group/5.md): Ammonium carbonate, (NH₄)₂CO₃. Original solution + small amount of solid NH₄Cl + excess NH₄OH, followed by solid (NH₄)₂CO₃.
+- [Group VI: Mg²⁺](https://saltanalysis.com/group/6.md): Disodium hydrogen phosphate, Na₂HPO₄. Original solution made ammoniacal with NH₄OH, then Na₂HPO₄; warm and scratch the inner walls of the tube.
 
-- All ions: https://saltanalysis.com/ion
-- Sodium ion (Na⁺): https://saltanalysis.com/ion/sodium-na
-- Potassium ion (K⁺): https://saltanalysis.com/ion/potassium-k
-- Ammonium ion (NH₄⁺): https://saltanalysis.com/ion/ammonium-nh4
-- Magnesium ion (Mg²⁺): https://saltanalysis.com/ion/magnesium-mg
-- Barium ion (Ba²⁺): https://saltanalysis.com/ion/barium-ba
-- Zinc ion (Zn²⁺): https://saltanalysis.com/ion/zinc-zn
-- Aluminium ion (Al³⁺): https://saltanalysis.com/ion/aluminium-al
-- Ferrous ion (iron(II) ion) (Fe²⁺): https://saltanalysis.com/ion/iron-ii-fe2
-- Ferric ion (iron(III) ion) (Fe³⁺): https://saltanalysis.com/ion/iron-iii-fe3
-- Cupric ion (copper(II) ion) (Cu²⁺): https://saltanalysis.com/ion/copper-cu
-- Lead ion (lead(II) ion) (Pb²⁺): https://saltanalysis.com/ion/lead-pb
-- Strontium ion (Sr²⁺): https://saltanalysis.com/ion/strontium-sr
-- Calcium ion (Ca²⁺): https://saltanalysis.com/ion/calcium-ca
-- Arsenic ion (arsenic(III)) (As³⁺): https://saltanalysis.com/ion/arsenic-as
-- Cobalt ion (cobalt(II) ion) (Co²⁺): https://saltanalysis.com/ion/cobalt-co
-- Nickel ion (nickel(II) ion) (Ni²⁺): https://saltanalysis.com/ion/nickel-ni
-- Manganese ion (manganese(II) ion) (Mn²⁺): https://saltanalysis.com/ion/manganese-mn
-- Chloride ion (Cl⁻): https://saltanalysis.com/ion/chloride-cl
-- Bromide ion (Br⁻): https://saltanalysis.com/ion/bromide-br
-- Iodide ion (I⁻): https://saltanalysis.com/ion/iodide-i
-- Fluoride ion (F⁻): https://saltanalysis.com/ion/fluoride-f
-- Sulphate ion (SO₄²⁻): https://saltanalysis.com/ion/sulphate-so4
-- Nitrate ion (NO₃⁻): https://saltanalysis.com/ion/nitrate-no3
-- Carbonate ion (CO₃²⁻): https://saltanalysis.com/ion/carbonate-co3
-- Sulphide ion (S²⁻): https://saltanalysis.com/ion/sulphide-s
-- Sulphite ion (SO₃²⁻): https://saltanalysis.com/ion/sulphite-so3
-- Phosphate ion (PO₄³⁻): https://saltanalysis.com/ion/phosphate-po4
-- Nitrite ion (NO₂⁻): https://saltanalysis.com/ion/nitrite-no2
-- Hydroxide ion (OH⁻): https://saltanalysis.com/ion/hydroxide-oh
-- Acetate ion (CH₃COO⁻): https://saltanalysis.com/ion/acetate-ch3coo
-- Oxalate ion (C₂O₄²⁻): https://saltanalysis.com/ion/oxalate-c2o4
+## Confirmatory Tests by Ion
 
-## Named tests
+- [All 31 ions](https://saltanalysis.com/ion.md): Index of all 17 cations and 14 anions.
+- [Ammonium ion (NH₄⁺)](https://saltanalysis.com/ion/ammonium-nh4.md): Nessler's reagent test: the gas evolved on heating the salt with NaOH, passed into Nessler's reagent (K₂[HgI₄] in KOH), gives a brown colour or brown ppt.
+- [Magnesium ion (Mg²⁺)](https://saltanalysis.com/ion/magnesium-mg.md): Disodium hydrogen phosphate test: Na₂HPO₄ added to the ammoniacal original solution, with warming and scratching, gives a white crystalline ppt of magnesium ammonium phosphate, MgNH₄PO₄.
+- [Barium ion (Ba²⁺)](https://saltanalysis.com/ion/barium-ba.md): Potassium chromate test: the Group V white ppt dissolved in acetic acid gives a yellow ppt of BaCrO₄ with K₂CrO₄. The flame test gives an apple-green flame.
+- [Zinc ion (Zn²⁺)](https://saltanalysis.com/ion/zinc-zn.md): Sodium hydroxide test: NaOH gives a white ppt of Zn(OH)₂ that dissolves in excess NaOH. Potassium ferrocyanide, after neutralising with NH₄OH, gives a white or bluish-white ppt of zinc ferrocyanide, Zn₂[Fe(CN)₆].
+- [Aluminium ion (Al³⁺)](https://saltanalysis.com/ion/aluminium-al.md): Blue lake test: the Group III ppt dissolved in dilute HCl, with blue litmus and then NH₄OH added along the sides, gives a blue floating lake in a colourless solution.
+- [Ferric ion (iron(III) ion) (Fe³⁺)](https://saltanalysis.com/ion/iron-iii-fe3.md): Potassium ferrocyanide gives a Prussian blue ppt, and potassium thiocyanate gives a blood-red colour, with the Group III ppt dissolved in dilute HCl.
+- [Cupric ion (copper(II) ion) (Cu²⁺)](https://saltanalysis.com/ion/copper-cu.md): Excess NH₄OH turns the solution deep blue as [Cu(NH₃)₄]²⁺ forms, and potassium ferrocyanide in acetic acid gives a chocolate-brown ppt of Cu₂[Fe(CN)₆].
+- [Lead ion (lead(II) ion) (Pb²⁺)](https://saltanalysis.com/ion/lead-pb.md): Potassium iodide test: the white PbCl₂ ppt dissolved in hot water gives a yellow ppt of PbI₂ with KI, which reappears as golden spangles on cooling. K₂CrO₄ gives a yellow ppt of PbCrO₄.
+- [Strontium ion (Sr²⁺)](https://saltanalysis.com/ion/strontium-sr.md): Ammonium sulphate test: the Group V ppt dissolved in acetic acid gives a white ppt of SrSO₄ with (NH₄)₂SO₄ on heating and scratching the sides of the tube. The flame test gives a crimson-red flame.
+- [Calcium ion (Ca²⁺)](https://saltanalysis.com/ion/calcium-ca.md): Ammonium oxalate test: the Group V ppt dissolved in acetic acid gives a white ppt of calcium oxalate with (NH₄)₂C₂O₄. The flame test gives a brick-red flame.
+- [Arsenic ion (arsenic(III)) (As³⁺)](https://saltanalysis.com/ion/arsenic-as.md): Ammonium molybdate test: the yellow As₂S₃ ppt is dissolved in yellow ammonium sulphide and reprecipitated (yellow) with dilute HCl; this ppt heated with conc. HNO₃ and ammonium molybdate gives a canary yellow ppt of ammonium arsenomolybdate, (NH₄)₃[As(Mo₃O₁₀)₄].
+- [Cobalt ion (cobalt(II) ion) (Co²⁺)](https://saltanalysis.com/ion/cobalt-co.md): Potassium nitrite test: the black Group IV ppt is dissolved in aqua regia and taken up in water; neutralised with NH₄OH, acidified with dilute acetic acid and treated with solid potassium nitrite, it gives a yellow ppt of K₃[Co(NO₂)₆]. Solid NH₄SCN also gives a blue colour in the amyl alcohol layer.
+- [Nickel ion (nickel(II) ion) (Ni²⁺)](https://saltanalysis.com/ion/nickel-ni.md): Dimethylglyoxime test: the solution made alkaline with NH₄OH gives a bright red (rosy-red) ppt of nickel dimethylglyoxime with DMG.
+- [Manganese ion (manganese(II) ion) (Mn²⁺)](https://saltanalysis.com/ion/manganese-mn.md): Sodium hydroxide test: the flesh-coloured Group IV ppt dissolved in dilute HCl by boiling gives, with NaOH in excess, a white ppt of Mn(OH)₂ that turns brown on keeping (hydrated manganese dioxide, MnO(OH)₂).
+- [Chloride ion (Cl⁻)](https://saltanalysis.com/ion/chloride-cl.md): Silver nitrate test: the extract acidified with dilute HNO₃ gives a curdy white ppt of AgCl with AgNO₃, soluble in NH₄OH. The chromyl chloride test also confirms it.
+- [Bromide ion (Br⁻)](https://saltanalysis.com/ion/bromide-br.md): Layer test: the water extract (or soda extract neutralised with dilute HCl) shaken with CCl₄ or CHCl₃ and chlorine water gives an orange-brown organic layer. AgNO₃ gives a pale yellow ppt of AgBr, sparingly soluble in NH₄OH.
+- [Iodide ion (I⁻)](https://saltanalysis.com/ion/iodide-i.md): Layer test: the water extract (or soda extract neutralised with dilute HCl) shaken with CCl₄ or CHCl₃ and chlorine water gives a violet organic layer. AgNO₃ gives a yellow ppt of AgI, insoluble in NH₄OH.
+- [Sulphate ion (SO₄²⁻)](https://saltanalysis.com/ion/sulphate-so4.md): Barium chloride test: the extract acidified with dilute HCl gives a white ppt of BaSO₄ with BaCl₂, insoluble in conc. HCl and conc. HNO₃. Lead acetate gives a white ppt of PbSO₄.
+- [Nitrate ion (NO₃⁻)](https://saltanalysis.com/ion/nitrate-no3.md): Brown ring test: 1 mL of salt solution mixed with 2 mL of conc. H₂SO₄ and cooled, with freshly prepared FeSO₄ solution added along the side, gives a dark brown ring of nitroso ferrous sulphate, [Fe(NO)]SO₄, at the junction of the two layers.
+- [Carbonate ion (CO₃²⁻)](https://saltanalysis.com/ion/carbonate-co3.md): Lime water test: dilute H₂SO₄ gives brisk effervescence of a colourless, odourless gas that turns lime water milky; the milkiness disappears with excess gas.
+- [Sulphide ion (S²⁻)](https://saltanalysis.com/ion/sulphide-s.md): Sodium nitroprusside test: the sodium carbonate extract gives a purple or violet colour with sodium nitroprusside. The H₂S gas from dilute H₂SO₄ turns lead acetate paper black.
+- [Sulphite ion (SO₃²⁻)](https://saltanalysis.com/ion/sulphite-so3.md): Barium chloride gives a white ppt of BaSO₃ that dissolves in dilute HCl with SO₂, and the sulphite decolourises acidified KMnO₄. The SO₂ gas turns acidified K₂Cr₂O₇ paper green.
+- [Phosphate ion (PO₄³⁻)](https://saltanalysis.com/ion/phosphate-po4.md): Ammonium molybdate test: the salt solution acidified with conc. HNO₃ and boiled with ammonium molybdate gives a canary yellow ppt of ammonium phosphomolybdate.
+- [Nitrite ion (NO₂⁻)](https://saltanalysis.com/ion/nitrite-no2.md): Potassium iodide starch test: the salt solution acidified with acetic acid gives a deep blue colour with KI and starch, as nitrite frees iodine. Sulphanilic acid and 1-naphthylamine give a red colour.
+- [Acetate ion (CH₃COO⁻)](https://saltanalysis.com/ion/acetate-ch3coo.md): Ester test: heating 0.1 g of the salt in a china dish with 1 mL of ethanol and 0.2 mL of conc. H₂SO₄ gives a fruity smell of ethyl acetate. Neutral FeCl₃ gives a deep red colour that disappears on boiling, leaving a brown-red ppt.
+- [Oxalate ion (C₂O₄²⁻)](https://saltanalysis.com/ion/oxalate-c2o4.md): Calcium chloride test: the extract acidified with acetic acid gives a white ppt of calcium oxalate with CaCl₂, insoluble in ammonium oxalate and oxalic acid but soluble in dilute HCl and dilute HNO₃. This ppt dissolved in dilute H₂SO₄ and warmed decolourises very dilute KMnO₄, and the gas evolved turns lime water milky.
 
-- All tests: https://saltanalysis.com/test
-- Brown ring test: https://saltanalysis.com/test/brown-ring-test
-- Chromyl chloride test: https://saltanalysis.com/test/chromyl-chloride-test
-- Nessler’s reagent test: https://saltanalysis.com/test/nesslers-reagent-test
-- Silver nitrate test: https://saltanalysis.com/test/silver-nitrate-test
-- Layer test: https://saltanalysis.com/test/layer-test
-- Lime water test: https://saltanalysis.com/test/lime-water-test
-- Ester test: https://saltanalysis.com/test/ester-test
-- Ferric chloride test: https://saltanalysis.com/test/ferric-chloride-test
-- Flame test: https://saltanalysis.com/test/flame-test
-- Blue lake test: https://saltanalysis.com/test/blue-lake-test
-- Ammonium molybdate test: https://saltanalysis.com/test/ammonium-molybdate-test
-- Sodium nitroprusside test: https://saltanalysis.com/test/sodium-nitroprusside-test
-- Lead acetate test: https://saltanalysis.com/test/lead-acetate-test
-- Barium chloride test: https://saltanalysis.com/test/barium-chloride-test
-- Potassium ferrocyanide test: https://saltanalysis.com/test/potassium-ferrocyanide-test
-- Potassium iodide test: https://saltanalysis.com/test/potassium-iodide-test
-- Potassium chromate test: https://saltanalysis.com/test/potassium-chromate-test
-- Dimethylglyoxime test: https://saltanalysis.com/test/dimethylglyoxime-test
-- Potassium thiocyanate test: https://saltanalysis.com/test/potassium-thiocyanate-test
-- Disodium hydrogen phosphate test: https://saltanalysis.com/test/disodium-hydrogen-phosphate-test
-- KMnO₄ decolourisation test: https://saltanalysis.com/test/kmno4-decolourisation-test
-- Dry heating test: https://saltanalysis.com/test/dry-heating-test
+## Named Tests
 
-## Identify a salt by colour or smell
+- [All 22 named tests](https://saltanalysis.com/test.md): Procedures, reagents, observations, equations, and precautions.
+- [Brown ring test](https://saltanalysis.com/test/brown-ring-test.md): Detects NO₃⁻. A dark brown ring forms at the junction of the acid layer and the aqueous layer.
+- [Chromyl chloride test](https://saltanalysis.com/test/chromyl-chloride-test.md): Detects Cl⁻. Orange-red vapours are evolved; the NaOH solution turns yellow and gives a yellow ppt of lead chromate with acetic acid and lead acetate. In the second part the amyl alcohol layer turns blue.
+- [Nessler’s reagent test](https://saltanalysis.com/test/nesslers-reagent-test.md): Detects NH₄⁺. A brown colouration or brown ppt of basic mercury(II) amido-iodide (iodide of Millon’s base) is formed.
+- [Silver nitrate test](https://saltanalysis.com/test/silver-nitrate-test.md): Detects Cl⁻, Br⁻, I⁻. Cl⁻: curdy white ppt of AgCl, readily soluble in NH₄OH. Br⁻: pale yellow ppt of AgBr, sparingly soluble in NH₄OH. I⁻: yellow ppt of AgI, insoluble in NH₄OH.
+- [Layer test](https://saltanalysis.com/test/layer-test.md): Detects Br⁻, I⁻. Br⁻: orange-brown organic layer. I⁻: violet organic layer.
+- [Lime water test](https://saltanalysis.com/test/lime-water-test.md): Detects CO₃²⁻. Brisk effervescence of a colourless, odourless gas that turns lime water milky; the milkiness disappears on passing excess gas.
+- [Ester test](https://saltanalysis.com/test/ester-test.md): Detects CH₃COO⁻. A pleasant fruity smell of ethyl acetate.
+- [Ferric chloride test](https://saltanalysis.com/test/ferric-chloride-test.md): Detects CH₃COO⁻. A deep red colour appears; on boiling it disappears and a brown-red ppt of iron(III) dihydroxyacetate (basic ferric acetate) forms.
+- [Flame test](https://saltanalysis.com/test/flame-test.md): Detects Na⁺, K⁺, Ca²⁺, Sr²⁺, Ba²⁺, Cu²⁺. Na⁺: golden yellow, cut out by blue glass. K⁺: lilac, pinkish-violet (crimson) through blue glass. Ca²⁺: brick red (green, or greenish-yellow, through blue glass). Sr²⁺: crimson red (purple through blue glass). Ba²⁺: apple (grassy) green (bluish green through blue glass). Cu²⁺: green flame with a blue centre (same through blue glass).
+- [Blue lake test](https://saltanalysis.com/test/blue-lake-test.md): Detects Al³⁺. A blue floating mass (blue lake) appears in a colourless solution.
+- [Ammonium molybdate test](https://saltanalysis.com/test/ammonium-molybdate-test.md): Detects PO₄³⁻, As³⁺. A canary yellow crystalline ppt of ammonium phosphomolybdate.
+- [Sodium nitroprusside test](https://saltanalysis.com/test/sodium-nitroprusside-test.md): Detects S²⁻. A purple or violet colour appears.
+- [Lead acetate test](https://saltanalysis.com/test/lead-acetate-test.md): Detects S²⁻, SO₄²⁻. S²⁻: the lead acetate paper turns black. SO₄²⁻: a white ppt of PbSO₄ forms, which dissolves in ammonium acetate solution.
+- [Barium chloride test](https://saltanalysis.com/test/barium-chloride-test.md): Detects SO₄²⁻, SO₃²⁻. SO₄²⁻: white ppt of BaSO₄, insoluble in conc. HCl and conc. HNO₃. SO₃²⁻: white ppt of BaSO₃ that dissolves in dilute HCl with a burning-sulphur smell of SO₂.
+- [Potassium ferrocyanide test](https://saltanalysis.com/test/potassium-ferrocyanide-test.md): Detects Fe³⁺, Cu²⁺, Zn²⁺. Fe³⁺: blue ppt or colouration (Prussian blue). Cu²⁺: chocolate-brown ppt of copper ferrocyanide. Zn²⁺: white or bluish-white ppt of zinc ferrocyanide.
+- [Potassium iodide test](https://saltanalysis.com/test/potassium-iodide-test.md): Detects Pb²⁺. A yellow ppt of PbI₂ forms; it dissolves on boiling and separates as shining golden yellow spangles on cooling.
+- [Potassium chromate test](https://saltanalysis.com/test/potassium-chromate-test.md): Detects Pb²⁺, Ba²⁺. Pb²⁺: yellow ppt of PbCrO₄, soluble in NaOH and insoluble in ammonium acetate solution. Ba²⁺: yellow ppt of BaCrO₄ in acetic acid.
+- [Dimethylglyoxime test](https://saltanalysis.com/test/dimethylglyoxime-test.md): Detects Ni²⁺. A bright red (brilliant rosy red) ppt.
+- [Potassium thiocyanate test](https://saltanalysis.com/test/potassium-thiocyanate-test.md): Detects Fe³⁺. A blood-red colour appears.
+- [Disodium hydrogen phosphate test](https://saltanalysis.com/test/disodium-hydrogen-phosphate-test.md): Detects Mg²⁺. A white crystalline ppt of magnesium ammonium phosphate.
+- [KMnO₄ decolourisation test](https://saltanalysis.com/test/kmno4-decolourisation-test.md): Detects C₂O₄²⁻, SO₃²⁻. The pink (purple) colour of KMnO₄ is discharged. With oxalate, colourless CO₂ is evolved, which turns lime water milky.
+- [Dry heating test](https://saltanalysis.com/test/dry-heating-test.md): Detects NH₄⁺, Cu²⁺, Zn²⁺, Pb²⁺, NO₃⁻, CO₃²⁻. White sublimate: NH₄⁺ salts (NH₄Cl). Water drops on the cooler walls: hydrated salt. Blue salt turns white: CuSO₄·5H₂O. Residue yellow when hot, white when cold: ZnO (Zn²⁺). Residue reddish-brown when hot, yellow when cold, with crackling: PbO (Pb²⁺, e.g. Pb(NO₃)₂). Brown fumes of NO₂: nitrates of heavy metals. Colourless gas turning lime water milky: carbonates (CO₂). Pink cobalt salt turns blue: Co²⁺. Green salt turns dirty white or yellow: Fe²⁺.
 
-- Blue salt: https://saltanalysis.com/identify/blue-salt
-- Green salt: https://saltanalysis.com/identify/green-salt
-- Pink salt: https://saltanalysis.com/identify/pink-salt
-- Brown salt: https://saltanalysis.com/identify/brown-salt
-- White salt: https://saltanalysis.com/identify/white-salt
-- Salt with an ammonia smell: https://saltanalysis.com/identify/ammonia-smell
-- Salt with a vinegar smell: https://saltanalysis.com/identify/vinegar-smell
-- Salt with a rotten egg smell: https://saltanalysis.com/identify/rotten-egg-smell
+## Identify a Salt by Colour or Smell
 
-## Common salts (full writeups)
+- [Identify by colour or smell](https://saltanalysis.com/identify.md): Quick physical examination lookup.
+- [Blue salt](https://saltanalysis.com/identify/blue-salt.md): A blue salt is most likely a hydrated copper(II) salt such as CuSO₄·5H₂O or Cu(NO₃)₂·3H₂O, so Cu²⁺ is expected. Anhydrous cobalt chloride and some other cobalt salts are also blue, but they give a pink solution in water.
+- [Green salt](https://saltanalysis.com/identify/green-salt.md): A green salt usually contains Ni²⁺ (NiSO₄·7H₂O, NiCl₂·6H₂O) or Fe²⁺ (pale green FeSO₄·7H₂O or Mohr’s salt). Hydrated copper(II) chloride, CuCl₂·2H₂O, is also green.
+- [Pink salt](https://saltanalysis.com/identify/pink-salt.md): A pink or red salt is usually a hydrated cobalt(II) salt such as CoCl₂·6H₂O or Co(NO₃)₂·6H₂O. A very pale, flesh-pink salt is usually a manganese(II) salt such as MnSO₄·4H₂O or MnCl₂·4H₂O.
+- [Brown salt](https://saltanalysis.com/identify/brown-salt.md): A yellowish-brown salt is usually an iron(III) salt such as FeCl₃ or Fe₂(SO₄)₃, so Fe³⁺ is expected. It is confirmed by a blood-red colour with KSCN and a Prussian blue ppt with K₄[Fe(CN)₆].
+- [White salt](https://saltanalysis.com/identify/white-salt.md): A white salt has no coloured transition metal ion, so it may contain NH₄⁺, Pb²⁺, Al³⁺, Zn²⁺, Ba²⁺, Sr²⁺, Ca²⁺, Mg²⁺, Na⁺ or K⁺. Narrow it down with the ammonium test, the flame test, the dry heating test and the solubility in water before running the groups.
+- [Salt with an ammonia smell](https://saltanalysis.com/identify/ammonia-smell.md): A salt that smells of ammonia contains the ammonium ion, NH₄⁺. Ammonium carbonate smells of ammonia even in the cold; other ammonium salts give the smell when heated with NaOH, confirmed by Nessler’s reagent.
+- [Salt with a vinegar smell](https://saltanalysis.com/identify/vinegar-smell.md): A vinegar smell, especially on warming the salt with dilute H₂SO₄, shows the acetate ion, CH₃COO⁻, because acetic acid is set free. It is confirmed by the ester test (fruity smell) and the neutral FeCl₃ test (deep red colour).
+- [Salt with a rotten egg smell](https://saltanalysis.com/identify/rotten-egg-smell.md): A rotten egg smell is H₂S gas, so the salt contains the sulphide ion, S²⁻. It is confirmed when the gas turns lead acetate paper black and the alkaline salt solution gives a purple colour with sodium nitroprusside.
 
-- Ammonium Chloride (NH4Cl): https://saltanalysis.com/salt/nh_4%7Ccl/analysis
-- Lead Acetate (Pb(CH3COO)2): https://saltanalysis.com/salt/pb%7Cch_3coo/analysis
-- Ammonium Carbonate ((NH4)2CO3): https://saltanalysis.com/salt/nh_4%7Cco_3/analysis
-- Ammonium Sulphate ((NH4)2SO4): https://saltanalysis.com/salt/nh_4%7Cso_4/analysis
-- Aluminium Sulphate (Al2(SO4)3): https://saltanalysis.com/salt/al%7Cso_4/analysis
-- Lead Nitrate (Pb(NO3)2): https://saltanalysis.com/salt/pb%7Cno_3/analysis
-- Zinc Sulphate (ZnSO4): https://saltanalysis.com/salt/zn%7Cso_4/analysis
-- Barium Chloride (BaCl2): https://saltanalysis.com/salt/ba%7Ccl/analysis
-- Aluminium Nitrate (Al(NO3)3): https://saltanalysis.com/salt/al%7Cno_3/analysis
-- Copper Sulphate (CuSO4): https://saltanalysis.com/salt/cu%7Cso_4/analysis
-- Magnesium Sulphate (MgSO4): https://saltanalysis.com/salt/mg%7Cso_4/analysis
-- Lead Chloride (PbCl2): https://saltanalysis.com/salt/pb%7Ccl/analysis
-- Strontium Chloride (SrCl2): https://saltanalysis.com/salt/sr%7Ccl/analysis
-- Barium Nitrate (Ba(NO3)2): https://saltanalysis.com/salt/ba%7Cno_3/analysis
-- Calcium Carbonate (CaCO3): https://saltanalysis.com/salt/ca%7Cco_3/analysis
-- Zinc Chloride (ZnCl2): https://saltanalysis.com/salt/zn%7Ccl/analysis
-- Ammonium Oxalate ((NH4)2C2O4): https://saltanalysis.com/salt/nh_4%7Cc_2o_4/analysis
-- Barium Bromide (BaBr2): https://saltanalysis.com/salt/ba%7Cbr/analysis
-- Ferrous Sulphate (FeSO4): https://saltanalysis.com/salt/fe%7Cso_4/analysis
-- Sodium Chloride (NaCl): https://saltanalysis.com/salt/na%7Ccl/analysis
-- Calcium Chloride (CaCl2): https://saltanalysis.com/salt/ca%7Ccl/analysis
-- Strontium Nitrate (Sr(NO3)2): https://saltanalysis.com/salt/sr%7Cno_3/analysis
-- Ammonium Acetate (CH3COONH4): https://saltanalysis.com/salt/nh_4%7Cch_3coo/analysis
-- Aluminium Chloride (AlCl3): https://saltanalysis.com/salt/al%7Ccl/analysis
+## Common Exam Salts (Full Writeups)
+
+- [Ammonium Chloride (NH₄Cl)](https://saltanalysis.com/salt/nh_4%7Ccl/analysis.md): White, ammoniacal (nh4cl).
+- [Lead Acetate (Pb(CH₃COO)₂)](https://saltanalysis.com/salt/pb%7Cch_3coo/analysis.md): White, vinegar-like (lead acetate).
+- [Ammonium Carbonate ((NH₄)₂CO₃)](https://saltanalysis.com/salt/nh_4%7Cco_3/analysis.md): White, ammoniacal (ammonium carbonate).
+- [Ammonium Sulphate ((NH₄)₂SO₄)](https://saltanalysis.com/salt/nh_4%7Cso_4/analysis.md): White, ammoniacal (ammonium sulfate).
+- [Aluminium Sulphate (Al₂(SO₄)₃)](https://saltanalysis.com/salt/al%7Cso_4/analysis.md): White, odourless (alum).
+- [Lead Nitrate (Pb(NO₃)₂)](https://saltanalysis.com/salt/pb%7Cno_3/analysis.md): White, odourless (lead nitrate).
+- [Zinc Sulphate (ZnSO₄)](https://saltanalysis.com/salt/zn%7Cso_4/analysis.md): White, odourless (zinc sulfate).
+- [Barium Chloride (BaCl₂)](https://saltanalysis.com/salt/ba%7Ccl/analysis.md): White, odourless (barium chloride).
+- [Aluminium Nitrate (Al(NO₃)₃)](https://saltanalysis.com/salt/al%7Cno_3/analysis.md): White, odourless (aluminum nitrate).
+- [Copper Sulphate (CuSO₄)](https://saltanalysis.com/salt/cu%7Cso_4/analysis.md): Blue, odourless (copper sulfate).
+- [Magnesium Sulphate (MgSO₄)](https://saltanalysis.com/salt/mg%7Cso_4/analysis.md): White, odourless (epsom salt).
+- [Lead Chloride (PbCl₂)](https://saltanalysis.com/salt/pb%7Ccl/analysis.md): White, odourless (lead chloride).
+- [Strontium Chloride (SrCl₂)](https://saltanalysis.com/salt/sr%7Ccl/analysis.md): White, odourless (strontium chloride).
+- [Barium Nitrate (Ba(NO₃)₂)](https://saltanalysis.com/salt/ba%7Cno_3/analysis.md): White, odourless (barium nitrate).
+- [Calcium Carbonate (CaCO₃)](https://saltanalysis.com/salt/ca%7Cco_3/analysis.md): White, odourless (chalk).
+- [Zinc Chloride (ZnCl₂)](https://saltanalysis.com/salt/zn%7Ccl/analysis.md): White, odourless (zinc chloride).
+- [Ammonium Oxalate ((NH₄)₂C₂O₄)](https://saltanalysis.com/salt/nh_4%7Cc_2o_4/analysis.md): White, ammoniacal (ammonium oxalate).
+- [Barium Bromide (BaBr₂)](https://saltanalysis.com/salt/ba%7Cbr/analysis.md): White, odourless (barium bromide).
+- [Ferrous Sulphate (FeSO₄)](https://saltanalysis.com/salt/fe%7Cso_4/analysis.md): Light green, odourless (ferrous sulphate).
+- [Sodium Chloride (NaCl)](https://saltanalysis.com/salt/na%7Ccl/analysis.md): White, odourless (sodium chloride).
+- [Calcium Chloride (CaCl₂)](https://saltanalysis.com/salt/ca%7Ccl/analysis.md): White, odourless (calcium chloride).
+- [Strontium Nitrate (Sr(NO₃)₂)](https://saltanalysis.com/salt/sr%7Cno_3/analysis.md): White, odourless (strontium nitrate).
+- [Ammonium Acetate (NH₄CH₃COO)](https://saltanalysis.com/salt/nh_4%7Cch_3coo/analysis.md): White, ammoniacal (ammonium acetate).
+- [Aluminium Chloride (AlCl₃)](https://saltanalysis.com/salt/al%7Ccl/analysis.md): White, odourless (aluminium chloride).
+
+## Optional
+
+- [Sodium ion (Na⁺)](https://saltanalysis.com/ion/sodium-na.md): Outside core NCERT list — The flame test: a paste of the salt with conc. HCl gives a persistent golden-yellow flame. It can be backed up with zinc uranyl acetate, which gives a pale yellow crystalline ppt of sodium zinc uranyl acetate.
+- [Potassium ion (K⁺)](https://saltanalysis.com/ion/potassium-k.md): Outside core NCERT list — Sodium cobaltinitrite added to the salt solution acidified with acetic acid gives a yellow ppt of potassium cobaltinitrite. The flame test gives a lilac flame, crimson through blue glass.
+- [Ferrous ion (iron(II) ion) (Fe²⁺)](https://saltanalysis.com/ion/iron-ii-fe2.md): Outside core NCERT list — Potassium ferricyanide test: K₃[Fe(CN)₆] gives a dark blue ppt (Turnbull's blue) with Fe²⁺. NaOH gives a dirty green ppt of Fe(OH)₂.
+- [Fluoride ion (F⁻)](https://saltanalysis.com/ion/fluoride-f.md): Outside core NCERT list — Etching test: heating the salt with conc. H₂SO₄ gives HF, which makes the tube look greasy and etches the glass. CaCl₂ gives a white ppt of CaF₂ in acetic acid solution.
+- [Hydroxide ion (OH⁻)](https://saltanalysis.com/ion/hydroxide-oh.md): Outside core NCERT list — Phenolphthalein test: a few drops of phenolphthalein turn the salt solution pink. Universal indicator turns blue or violet.
+- [Exam Mode simulator](https://saltanalysis.com/exam.md): Unknown-salt practical simulator across the 24 exam salts.
+- [Create a salt (Virtual Lab)](https://saltanalysis.com/lab.md): Combine any cation and anion or search by salt name.
+- [Unknown salt quiz](https://saltanalysis.com/quiz.md): 15 multiple-choice practice questions with answers.
+- [Salt analysis chart (A4 PDF)](https://saltanalysis.com/salt-analysis-chart.pdf): Printable one-page A4 PDF chart.
+- [Salt analysis chart (PNG)](https://saltanalysis.com/salt-analysis-chart.png): Mobile-friendly one-page chart image.

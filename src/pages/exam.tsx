@@ -1,13 +1,20 @@
 import { GetStaticProps } from "next";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import Layout from "@/components/Layout";
+import Layout, { AUTHOR_ID, ORG_ID } from "@/components/Layout";
 import styles from "@/styles/Exam.module.css";
 import { getFeaturedSaltPages } from "@/data/salts";
 import { getSaltColour, getSaltOdour, getSaltSolubility } from "@/utils/prelims";
 import { EXAM_STEPS, ExamSalt, idealSteps } from "@/utils/exam";
 import { trackEvent } from "@/utils/mixpanel";
 import { whatsappHref } from "@/components/ShareBar";
+import { breadcrumbJsonLd } from "@/components/ContentBlocks";
+import { contentDate } from "@/utils/listing";
+
+const crumbs = [
+  { href: "/", label: "Salt Analysis" },
+  { href: "/exam", label: "Exam Mode" },
+];
 
 interface ExamProps {
   salts: ExamSalt[];
@@ -182,17 +189,26 @@ export default function ExamMode({ salts, cations, anions }: ExamProps) {
       description="Practise the Class 12 salt analysis practical on a random unknown salt. Choose tests in order, read the observations, then name the cation and anion."
       canonicalUrl="https://saltanalysis.com/exam"
       keywords="salt analysis simulator, salt analysis practice, unknown salt practical, virtual lab salt analysis, class 12 chemistry practical practice"
-      extraJsonLd={{
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Salt Analysis Exam Mode",
-        applicationCategory: "EducationalApplication",
-        operatingSystem: "Web",
-        url: "https://saltanalysis.com/exam",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-        description:
-          "Unknown-salt practical simulator for CBSE and ISC Class 12 salt analysis.",
-      }}
+      markdownUrl="https://saltanalysis.com/exam.md"
+      extraJsonLd={[
+        breadcrumbJsonLd(crumbs),
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "Salt Analysis Exam Mode",
+          applicationCategory: "EducationalApplication",
+          operatingSystem: "Web",
+          url: "https://saltanalysis.com/exam",
+          inLanguage: "en-IN",
+          isAccessibleForFree: true,
+          dateModified: contentDate("exam"),
+          author: { "@id": AUTHOR_ID },
+          publisher: { "@id": ORG_ID },
+          offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+          description:
+            "Unknown-salt practical simulator for CBSE and ISC Class 12 salt analysis.",
+        },
+      ]}
     >
       <main className={styles.page}>
         <h1>Exam Mode: find the unknown salt</h1>

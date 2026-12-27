@@ -1,5 +1,16 @@
 import Head from "next/head";
 import Navigation from "@/components/Navigation";
+import { NCERT_URL } from "@/components/NcertNote";
+
+export const SITE_URL = "https://saltanalysis.com";
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const AUTHOR_ID = `${SITE_URL}/#author`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const NCERT_CITATION = {
+  "@type": "CreativeWork",
+  name: "NCERT Laboratory Manual — Chemistry Class XII, Unit 7: Systematic Qualitative Analysis",
+  url: NCERT_URL,
+};
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -10,6 +21,7 @@ interface LayoutProps {
   keywords?: string;
   author?: string;
   robots?: string;
+  markdownUrl?: string;
   faqs?: Array<{ q: string; a: string }>;
   extraJsonLd?: object | object[];
   salt?: {
@@ -43,33 +55,52 @@ const Layout: React.FC<LayoutProps> = ({
   keywords = "salt analysis, chemistry practical, qualitative analysis, cations, anions, chemical reactions, lab experiments, chemistry writeup",
   author = "Aabis",
   robots = "index, follow",
+  markdownUrl,
   faqs,
   extraJsonLd,
   salt,
 }) => {
-  const isHomePage =
-    canonicalUrl.replace(/\/$/, "") === "https://saltanalysis.com";
+  const isHomePage = canonicalUrl.replace(/\/$/, "") === SITE_URL;
+  const isIndexable = !robots.toLowerCase().includes("noindex");
   const robotsContent = robots.includes("max-image-preview")
     ? robots
     : `${robots}, max-image-preview:large, max-snippet:-1, max-video-preview:-1`;
 
-  const websiteJsonLd = isHomePage
-    ? {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://saltanalysis.com/#website",
-        name: "Salt Analysis",
-        alternateName: ["Salt Analysis Guide", "Class 12 Salt Analysis"],
-        url: "https://saltanalysis.com",
-        description,
-        inLanguage: "en-IN",
-        publisher: {
-          "@type": "Person",
-          name: "Aabis",
-          sameAs: ["https://aabis.dev"],
-        },
-      }
-    : null;
+  const websiteJsonLd =
+    isHomePage && isIndexable
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": ORG_ID,
+              name: "Salt Analysis",
+              url: `${SITE_URL}/`,
+              logo: `${SITE_URL}/og.png`,
+              founder: { "@id": AUTHOR_ID },
+            },
+            {
+              "@type": "Person",
+              "@id": AUTHOR_ID,
+              name: "Aabis",
+              url: "https://aabis.dev",
+              sameAs: ["https://aabis.dev"],
+              worksFor: { "@id": ORG_ID },
+            },
+            {
+              "@type": "WebSite",
+              "@id": WEBSITE_ID,
+              name: "Salt Analysis",
+              alternateName: ["Salt Analysis Guide", "Class 12 Salt Analysis"],
+              url: `${SITE_URL}/`,
+              description,
+              inLanguage: "en-IN",
+              publisher: { "@id": ORG_ID },
+              creator: { "@id": AUTHOR_ID },
+            },
+          ],
+        }
+      : null;
 
   const faqJsonLd =
     faqs && faqs.length > 0
@@ -87,6 +118,29 @@ const Layout: React.FC<LayoutProps> = ({
         }
       : null;
 
+  const bioParts = salt
+    ? [
+        ...(salt.cation
+          ? [
+              {
+                "@type": "MolecularEntity",
+                name: `${salt.cation.name} (cation)`,
+                molecularFormula: salt.cation.formula,
+              },
+            ]
+          : []),
+        ...(salt.anion
+          ? [
+              {
+                "@type": "MolecularEntity",
+                name: `${salt.anion.name} (anion)`,
+                molecularFormula: salt.anion.formula,
+              },
+            ]
+          : []),
+      ]
+    : [];
+
   const saltJsonLd = salt
     ? {
         "@context": "https://schema.org",
@@ -99,17 +153,19 @@ const Layout: React.FC<LayoutProps> = ({
             description,
             dateModified: salt.modifiedTime,
             about: { "@id": `${canonicalUrl}#salt` },
-            isPartOf: { "@id": "https://saltanalysis.com/#website" },
+            isPartOf: { "@id": WEBSITE_ID },
             inLanguage: "en-IN",
             isAccessibleForFree: true,
           },
           {
-            "@type": "ChemicalSubstance",
+            "@type": ["ChemicalSubstance", "MolecularEntity"],
             "@id": `${canonicalUrl}#salt`,
             name: salt.name,
             alternateName: salt.aliases,
             description: salt.description,
+            chemicalComposition: salt.formula,
             molecularFormula: salt.formula,
+            ...(bioParts.length > 0 ? { hasBioChemEntityPart: bioParts } : {}),
             url: canonicalUrl,
           },
           {
@@ -119,10 +175,14 @@ const Layout: React.FC<LayoutProps> = ({
             description,
             url: canonicalUrl,
             learningResourceType: "Lab writeup",
-            educationalLevel: "CBSE Class 12",
+            educationalLevel: ["CBSE Class 11", "CBSE Class 12", "ISC Class 12"],
             educationalUse: "practical",
             inLanguage: "en-IN",
             isAccessibleForFree: true,
+            ...(salt.modifiedTime ? { dateModified: salt.modifiedTime } : {}),
+            author: { "@id": AUTHOR_ID },
+            publisher: { "@id": ORG_ID },
+            ...(isIndexable ? { citation: NCERT_CITATION } : {}),
             about: { "@id": `${canonicalUrl}#salt` },
           },
           {
@@ -132,7 +192,7 @@ const Layout: React.FC<LayoutProps> = ({
                 "@type": "ListItem",
                 position: 1,
                 name: "Salt Analysis",
-                item: "https://saltanalysis.com/",
+                item: `${SITE_URL}/`,
               },
               {
                 "@type": "ListItem",
@@ -164,8 +224,22 @@ const Layout: React.FC<LayoutProps> = ({
           rel="alternate"
           type="text/plain"
           href="https://saltanalysis.com/llms.txt"
-          title="LLM"
+          title="LLM Index"
         />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="https://saltanalysis.com/llms-full.txt"
+          title="LLM Full Reference"
+        />
+        {markdownUrl && isIndexable && (
+          <link
+            rel="alternate"
+            type="text/markdown"
+            href={markdownUrl}
+            title={`${title} (Markdown)`}
+          />
+        )}
         <meta name="theme-color" content="#10141b" />
         <meta name="application-name" content="Salt Analysis" />
         <meta name="apple-mobile-web-app-title" content="Salt Analysis" />

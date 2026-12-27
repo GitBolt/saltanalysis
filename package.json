@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "postbuild": "next-sitemap",
+    "generate:ai-docs": "node scripts/generate-ai-docs.mjs",
+    "verify:aeo": "node scripts/verify-aeo.mjs",
+    "postbuild": "next-sitemap && node scripts/generate-ai-docs.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

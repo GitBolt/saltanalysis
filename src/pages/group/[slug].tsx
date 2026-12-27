@@ -1,6 +1,6 @@
 import { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
-import Layout from "@/components/Layout";
+import Layout, { NCERT_CITATION } from "@/components/Layout";
 import ShareBar from "@/components/ShareBar";
 import NcertNote from "@/components/NcertNote";
 import styles from "@/styles/Content.module.css";
@@ -13,6 +13,7 @@ import {
   Section,
   VivaList,
   breadcrumbJsonLd,
+  howToJsonLd,
   learningJsonLd,
 } from "@/components/ContentBlocks";
 import { GROUPS_CONTENT, groupBySlug, ionByFormula, saltsWithIon } from "@/data/content";
@@ -48,15 +49,23 @@ export default function GroupPage({ group, ions, salts, others }: GroupPageProps
       description={description}
       canonicalUrl={url}
       keywords={`${group.name} cations, ${group.name} reagent, ${ionList}, cation analysis, salt analysis class 12`}
+      markdownUrl={`${url}.md`}
       faqs={[group.quickAnswer, ...group.viva]}
       extraJsonLd={[
         breadcrumbJsonLd(crumbs),
+        howToJsonLd({
+          name: `${group.name} cation analysis (${ionList})`,
+          description: group.summary,
+          supply: [group.reagent],
+          steps: group.procedure.map((text) => ({ text })),
+        }),
         learningJsonLd({
           url,
           name: title,
           description,
           about: `${group.name} cations`,
           dateModified: contentDate("group"),
+          citation: NCERT_CITATION,
         }),
       ]}
     >

@@ -3,6 +3,7 @@ import styles from "@/styles/Content.module.css";
 import { VivaItem } from "@/types/ions";
 import { Test } from "@/types/ions";
 import { trackEvent } from "@/utils/mixpanel";
+import { AUTHOR_ID, ORG_ID } from "@/components/Layout";
 
 export type SaltLink = { id: string; name: string; formula: string };
 
@@ -148,6 +149,7 @@ export const learningJsonLd = (opts: {
   description: string;
   about: string;
   dateModified: string;
+  citation?: object;
 }) => ({
   "@context": "https://schema.org",
   "@type": "LearningResource",
@@ -161,6 +163,30 @@ export const learningJsonLd = (opts: {
   inLanguage: "en-IN",
   isAccessibleForFree: true,
   dateModified: opts.dateModified,
-  author: { "@type": "Person", name: "Aabis", url: "https://aabis.dev" },
-  publisher: { "@type": "Organization", name: "Salt Analysis", url: "https://saltanalysis.com" },
+  author: { "@id": AUTHOR_ID },
+  publisher: { "@id": ORG_ID },
+  ...(opts.citation ? { citation: opts.citation } : {}),
+});
+
+export const howToJsonLd = (opts: {
+  name: string;
+  description: string;
+  steps: Array<{ name?: string; text: string }>;
+  supply?: string[];
+}) => ({
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: opts.name,
+  description: opts.description,
+  inLanguage: "en-IN",
+  isAccessibleForFree: true,
+  ...(opts.supply && opts.supply.length > 0
+    ? { supply: opts.supply.map((name) => ({ "@type": "HowToSupply", name })) }
+    : {}),
+  step: opts.steps.map((s, i) => ({
+    "@type": "HowToStep",
+    position: i + 1,
+    ...(s.name ? { name: s.name } : {}),
+    text: s.text,
+  })),
 });

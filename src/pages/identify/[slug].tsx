@@ -38,6 +38,7 @@ export default function IdentifyPage({ item, ionHrefs, others }: IdentifyPagePro
       description={description}
       canonicalUrl={url}
       keywords={`${item.title.toLowerCase()}, ${item.quickAnswer.q.toLowerCase()}, salt analysis, identify salt, class 12`}
+      markdownUrl={`${url}.md`}
       faqs={[item.quickAnswer]}
       extraJsonLd={[
         breadcrumbJsonLd(crumbs),

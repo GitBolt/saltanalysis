@@ -1,12 +1,18 @@
 import Link from "next/link";
-import Layout from "@/components/Layout";
+import Layout, { AUTHOR_ID, ORG_ID } from "@/components/Layout";
 import ShareBar from "@/components/ShareBar";
 import styles from "@/styles/Chart.module.css";
 import { CHART_ANIONS, CHART_CATIONS, CHART_FLAME, CHART_PRELIM } from "@/data/chart";
 import { trackEvent } from "@/utils/mixpanel";
 import { contentDate } from "@/utils/listing";
+import { breadcrumbJsonLd } from "@/components/ContentBlocks";
 
 const download = (format: string) => trackEvent("Chart Downloaded", { format });
+
+const crumbs = [
+  { href: "/", label: "Salt Analysis" },
+  { href: "/salt-analysis-chart", label: "Salt analysis chart" },
+];
 
 export default function SaltAnalysisChart() {
   return (
@@ -15,6 +21,7 @@ export default function SaltAnalysisChart() {
       description="One-page salt analysis chart for Class 12 CBSE and ISC: anion tests with dilute and conc. H₂SO₄, cation groups 0 to VI with group reagents, precipitates, confirmatory tests and flame colours. Free A4 PDF and phone image."
       canonicalUrl="https://saltanalysis.com/salt-analysis-chart"
       keywords="salt analysis chart, salt analysis chart pdf, salt analysis chart class 12, salt analysis table, group reagent chart, cation anion chart"
+      markdownUrl="https://saltanalysis.com/salt-analysis-chart.md"
       faqs={[
         {
           q: "Is this salt analysis chart free to download?",
@@ -25,29 +32,34 @@ export default function SaltAnalysisChart() {
           a: "Physical examination and flame test, then dilute H₂SO₄ and conc. H₂SO₄ for the anion, then cation groups 0 to VI in order, stopping at the first positive group, then the confirmatory tests.",
         },
       ]}
-      extraJsonLd={{
-        "@context": "https://schema.org",
-        "@type": "LearningResource",
-        name: "Salt analysis chart (one page)",
-        url: "https://saltanalysis.com/salt-analysis-chart",
-        learningResourceType: "Chart",
-        educationalLevel: ["CBSE Class 11", "CBSE Class 12", "ISC Class 12"],
-        inLanguage: "en-IN",
-        isAccessibleForFree: true,
-        dateModified: contentDate("chart"),
-        encoding: [
-          {
-            "@type": "MediaObject",
-            contentUrl: "https://saltanalysis.com/salt-analysis-chart.pdf",
-            encodingFormat: "application/pdf",
-          },
-          {
-            "@type": "MediaObject",
-            contentUrl: "https://saltanalysis.com/salt-analysis-chart.png",
-            encodingFormat: "image/png",
-          },
-        ],
-      }}
+      extraJsonLd={[
+        breadcrumbJsonLd(crumbs),
+        {
+          "@context": "https://schema.org",
+          "@type": "LearningResource",
+          name: "Salt analysis chart (one page)",
+          url: "https://saltanalysis.com/salt-analysis-chart",
+          learningResourceType: "Chart",
+          educationalLevel: ["CBSE Class 11", "CBSE Class 12", "ISC Class 12"],
+          inLanguage: "en-IN",
+          isAccessibleForFree: true,
+          dateModified: contentDate("chart"),
+          author: { "@id": AUTHOR_ID },
+          publisher: { "@id": ORG_ID },
+          encoding: [
+            {
+              "@type": "MediaObject",
+              contentUrl: "https://saltanalysis.com/salt-analysis-chart.pdf",
+              encodingFormat: "application/pdf",
+            },
+            {
+              "@type": "MediaObject",
+              contentUrl: "https://saltanalysis.com/salt-analysis-chart.png",
+              encodingFormat: "image/png",
+            },
+          ],
+        },
+      ]}
     >
       <main className={styles.page}>
         <header className={styles.screenOnly}>

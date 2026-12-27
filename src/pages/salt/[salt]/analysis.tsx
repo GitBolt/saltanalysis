@@ -4,6 +4,7 @@ import styles from "@/styles/Analysis.module.css";
 import { formulaToUrl, normalizeSaltId } from "@/utils/encoders";
 import { Ion, Test, SaltWriteup, VivaItem } from "@/types/ions";
 import Layout from "@/components/Layout";
+import { howToJsonLd } from "@/components/ContentBlocks";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
@@ -142,32 +143,65 @@ const Analysis: React.FC<AnalysisProps> = ({
     });
   };
 
-  const faqs: VivaItem[] = writeup?.faqs ?? [
-    {
-      q: `What is the cation and anion in ${salt.name}?`,
-      a: `${cation.formula} is the cation and ${anion.formula} is the anion. The salt is ${salt.formula}.`,
-    },
-    {
-      q: `What colour is ${salt.formula}?`,
-      a: prelims.color,
-    },
-    {
-      q: `Does ${salt.formula} have an odour?`,
-      a: prelims.odor,
-    },
-  ];
-
   const title = `${salt.name} (${salt.formula}) Salt Analysis | Class 12 CBSE Practical`;
   const featured = getFeaturedSalt(cation.formula, anion.formula);
   const unlisted = isUnlistedSaltId(salt.id);
+  const canonicalUrl = `https://saltanalysis.com/salt/${encodeURI(salt.id)}/analysis`;
+  const listedFaqs: VivaItem[] = !unlisted
+    ? [...(answer ? [answer] : []), ...(writeup?.viva ?? [])]
+    : [];
+  const precautionsList = writeup?.precautions ?? [
+    "Handle the chemicals with care.",
+    "Don't use excess of chemicals.",
+    "Keep the mouth of the test tube away from the face.",
+  ];
+  const summarizeTests = (tests: Test[]) =>
+    tests
+      .map(
+        (t) =>
+          `${t.name ? `${t.name}: ` : ""}${t.experiment} — ${t.observation} (${t.inference})`
+      )
+      .join("; ");
+  const saltHowTo = !unlisted
+    ? howToJsonLd({
+        name: `${salt.name} (${salt.formula}) Salt Analysis`,
+        description: `Systematic qualitative analysis of ${salt.name} (${salt.formula}) for ${cation.formula} cation and ${anion.formula} anion.`,
+        steps: [
+          {
+            name: "Preliminary Test",
+            text: writeup
+              ? summarizeTests(writeup.prelims)
+              : `Colour: ${prelims.color}. Odour: ${prelims.odor}. State: ${prelims.texture}. Solubility: ${prelims.solubility}.`,
+          },
+          {
+            name: `Test of Anion (${anion.formula})`,
+            text: summarizeTests(writeup?.anionTests ?? anion.tests),
+          },
+          {
+            name: `Test of Cation (${cation.formula})`,
+            text: summarizeTests(writeup?.cationTests ?? cation.tests),
+          },
+          {
+            name: "Result",
+            text: `The given salt contains ${cation.formula} as the cation (basic radical) and ${anion.formula} as the anion (acidic radical). The salt is ${salt.name} (${salt.formula}).`,
+          },
+          {
+            name: "Precautions",
+            text: precautionsList.join(" "),
+          },
+        ],
+      })
+    : undefined;
 
   return (
     <Layout
       title={title}
       description={`Qualitative analysis of ${salt.name} (${salt.formula}). Preliminary tests, anion and cation tables, confirmatory tests, equations, viva.`}
-      canonicalUrl={`https://saltanalysis.com/salt/${encodeURI(salt.id)}/analysis`}
+      canonicalUrl={canonicalUrl}
       keywords={`${salt.name}, ${salt.formula}, salt analysis, class 12, CBSE practical, ISC, qualitative analysis, ${cation.name}, ${anion.name}${featured ? `, ${featured.aliases.join(", ")}` : ""}`}
-      faqs={answer ? [answer, ...faqs] : faqs}
+      markdownUrl={!unlisted ? `${canonicalUrl}.md` : undefined}
+      faqs={listedFaqs}
+      extraJsonLd={saltHowTo}
       robots={unlisted ? "noindex, follow" : undefined}
       salt={{
         name: salt.name,

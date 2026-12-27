@@ -1,6 +1,6 @@
 import { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
-import Layout from "@/components/Layout";
+import Layout, { NCERT_CITATION } from "@/components/Layout";
 import ShareBar from "@/components/ShareBar";
 import NcertNote from "@/components/NcertNote";
 import styles from "@/styles/Content.module.css";
@@ -71,6 +71,7 @@ export default function IonPage({ ion, tests, salts, testLinkList, siblings }: I
       description={description}
       canonicalUrl={url}
       keywords={`${ion.name}, ${ion.formula}, test for ${ion.name.toLowerCase()}, confirmatory test for ${ion.formula}, salt analysis, class 12`}
+      markdownUrl={`${url}.md`}
       faqs={[ion.quickAnswer, ...ion.viva]}
       extraJsonLd={[
         breadcrumbJsonLd(crumbs),
@@ -80,6 +81,7 @@ export default function IonPage({ ion, tests, salts, testLinkList, siblings }: I
           description,
           about: `${ion.name} (${ion.formula})`,
           dateModified: contentDate("ion"),
+          citation: NCERT_CITATION,
         }),
       ]}
     >

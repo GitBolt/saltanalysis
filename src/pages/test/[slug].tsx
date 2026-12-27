@@ -1,6 +1,6 @@
 import { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
-import Layout from "@/components/Layout";
+import Layout, { NCERT_CITATION } from "@/components/Layout";
 import ShareBar from "@/components/ShareBar";
 import NcertNote from "@/components/NcertNote";
 import styles from "@/styles/Content.module.css";
@@ -62,6 +62,7 @@ export default function TestPage({ test, ions, salts, others }: TestPageProps) {
       description={description}
       canonicalUrl={url}
       keywords={`${test.name}, ${test.aka.join(", ")}, ${detects}, salt analysis, class 12 practical`}
+      markdownUrl={`${url}.md`}
       faqs={[test.quickAnswer, ...test.viva]}
       extraJsonLd={[
         breadcrumbJsonLd(crumbs),
@@ -72,6 +73,7 @@ export default function TestPage({ test, ions, salts, others }: TestPageProps) {
           description,
           about: test.name,
           dateModified: contentDate("test"),
+          citation: NCERT_CITATION,
         }),
       ]}
     >

@@ -6,54 +6,102 @@ Disallow: /api/*
 # Googlebot
 User-agent: Googlebot
 Allow: /
+Disallow: /api/*
 
 # Bingbot
 User-agent: Bingbot
 Allow: /
+Disallow: /api/*
 
 # OAI-SearchBot
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/*
 
 # ChatGPT-User
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/*
 
 # GPTBot
 User-agent: GPTBot
 Allow: /
+Disallow: /api/*
 
 # PerplexityBot
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/*
 
 # Perplexity-User
 User-agent: Perplexity-User
 Allow: /
+Disallow: /api/*
 
 # ClaudeBot
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/*
 
 # Claude-SearchBot
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/*
 
 # Claude-User
 User-agent: Claude-User
 Allow: /
+Disallow: /api/*
 
 # Google-Extended
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/*
 
 # Applebot
 User-agent: Applebot
 Allow: /
+Disallow: /api/*
 
 # Applebot-Extended
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/*
+
+# Meta-ExternalAgent
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /api/*
+
+# Meta-ExternalFetcher
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /api/*
+
+# DuckAssistBot
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/*
+
+# MistralAI-User
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/*
+
+# Amazonbot
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/*
+
+# YouBot
+User-agent: YouBot
+Allow: /
+Disallow: /api/*
+
+# cohere-ai
+User-agent: cohere-ai
+Allow: /
+Disallow: /api/*
 
 # Host
 Host: https://saltanalysis.com

@@ -4,6 +4,9 @@ import styles from "@/styles/Guide.module.css";
 import { getFeaturedSaltPages } from "@/data/salts";
 import { GetStaticProps } from "next";
 import { trackEvent } from "@/utils/mixpanel";
+import { GUIDE_ANIONS, GUIDE_FAQS, GUIDE_GROUPS, GUIDE_STEPS } from "@/data/guide";
+import { breadcrumbJsonLd, howToJsonLd, learningJsonLd } from "@/components/ContentBlocks";
+import { contentDate } from "@/utils/listing";
 
 type SaltLink = {
   id: string;
@@ -11,92 +14,43 @@ type SaltLink = {
   formula: string;
 };
 
-const GROUPS = [
-  ["0", "NH₄⁺", "NaOH, heat; Nessler’s reagent. Always first. Then stop if positive."],
-  ["I", "Pb²⁺ (also Ag⁺, Hg₂²⁺ in older lists)", "Dilute HCl. White ppt; PbCl₂ soluble in hot water."],
-  ["II", "Pb²⁺, Cu²⁺, As³⁺", "H₂S in dilute HCl. PbS and CuS are black; As₂S₃ is yellow."],
-  ["III", "Al³⁺, Fe³⁺", "Original solution heated with a few drops of conc. HNO₃, cooled, then solid NH₄Cl + excess NH₄OH. White gelatinous Al(OH)₃ or reddish-brown Fe(OH)₃."],
-  ["IV", "Zn²⁺, Ni²⁺, Co²⁺, Mn²⁺", "H₂S in ammoniacal medium. ZnS is white."],
-  ["V", "Ba²⁺, Sr²⁺, Ca²⁺", "Original solution + solid NH₄Cl + excess NH₄OH + solid (NH₄)₂CO₃. Then chromate / sulphate / oxalate, and flame."],
-  ["VI", "Mg²⁺", "Na₂HPO₄ in the ammoniacal original solution after I-V are absent. Warm and scratch the tube."],
+const guideUrl = "https://saltanalysis.com/how-to-do-salt-analysis";
+const guideTitle = "How to Do Salt Analysis | Class 12 CBSE Practical";
+const guideDescription =
+  "Class 12 qualitative analysis: Groups 0-VI, anion tests, and writeups for the common salts.";
+
+const crumbs = [
+  { href: "/", label: "Salt Analysis" },
+  { href: "/how-to-do-salt-analysis", label: "How to do salt analysis" },
 ];
 
-const ANIONS = [
-  ["Dilute H₂SO₄", "CO₃²⁻, S²⁻, SO₃²⁻, NO₂⁻, CH₃COO⁻", "CO₂ (lime water), H₂S (rotten eggs), SO₂, NO₂, vinegar."],
-  ["Conc. H₂SO₄", "Cl⁻, Br⁻, I⁻, NO₃⁻, C₂O₄²⁻", "HCl fumes, Br₂ brown, I₂ violet, NO₂, CO + CO₂."],
-  ["Independent", "SO₄²⁻, PO₄³⁻", "BaCl₂ (acid-insoluble ppt); ammonium molybdate (canary yellow)."],
-];
-
-const GUIDE_FAQS = [
-  {
-    q: "What is salt analysis in Class 12?",
-    a: "You identify the anion and the cation in an unknown inorganic salt with systematic tests, then write Experiment, Observation, Inference.",
-  },
-  {
-    q: "Which cation is tested first?",
-    a: "Group 0, ammonium. Heat with NaOH and confirm with Nessler’s reagent. If NH₄⁺ is present, stop further cation groups.",
-  },
-  {
-    q: "Do you test the anion or the cation first?",
-    a: "Both. Dilute then conc. H₂SO₄ on the original salt for anions, and Group 0 on the original salt. Then make original solution for Groups I to VI.",
-  },
-  {
-    q: "Is this for CBSE or ISC?",
-    a: "The same qualitative analysis scheme is used in CBSE, ISC, and most state boards.",
-  },
-];
-
-const howToJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
+const guideHowToJsonLd = howToJsonLd({
   name: "How to do Class 12 salt analysis",
   description:
     "Find the anion and the cation, then write Experiment, Observation, Inference for the practical file.",
-  inLanguage: "en-IN",
-  isAccessibleForFree: true,
-  step: [
-    {
-      "@type": "HowToStep",
-      name: "Physical examination",
-      text: "Note colour, odour, state, and solubility.",
-    },
-    {
-      "@type": "HowToStep",
-      name: "Dry tests",
-      text: "Dry heating and flame test.",
-    },
-    {
-      "@type": "HowToStep",
-      name: "Anion tests",
-      text: "Dilute H₂SO₄, then conc. H₂SO₄, then confirmatory tests such as AgNO₃, BaCl₂, brown ring, and lime water.",
-    },
-    {
-      "@type": "HowToStep",
-      name: "Group 0",
-      text: "Test NH₄⁺ on the original salt. If positive, stop cations.",
-    },
-    {
-      "@type": "HowToStep",
-      name: "Cation groups",
-      text: "Make original solution, then Groups I to VI until one cation is confirmed.",
-    },
-    {
-      "@type": "HowToStep",
-      name: "Write the file",
-      text: "Result, precautions, and viva.",
-    },
-  ],
-};
+  steps: GUIDE_STEPS,
+});
 
 export default function HowTo({ salts }: { salts: SaltLink[] }) {
   return (
     <Layout
-      title="How to Do Salt Analysis | Class 12 CBSE Practical"
-      description="Class 12 qualitative analysis: Groups 0-VI, anion tests, and writeups for the common salts."
-      canonicalUrl="https://saltanalysis.com/how-to-do-salt-analysis"
+      title={guideTitle}
+      description={guideDescription}
+      canonicalUrl={guideUrl}
       keywords="how to do salt analysis, salt analysis class 12, CBSE practical, ISC, qualitative analysis groups, viva"
+      markdownUrl={`${guideUrl}.md`}
       faqs={GUIDE_FAQS}
-      extraJsonLd={howToJsonLd}
+      extraJsonLd={[
+        breadcrumbJsonLd(crumbs),
+        guideHowToJsonLd,
+        learningJsonLd({
+          url: guideUrl,
+          name: guideTitle,
+          description: guideDescription,
+          about: "Qualitative inorganic salt analysis",
+          dateModified: contentDate("guide"),
+        }),
+      ]}
     >
       <div className={styles.page}>
         <h1>How to do salt analysis</h1>
@@ -139,7 +93,7 @@ export default function HowTo({ salts }: { salts: SaltLink[] }) {
             </tr>
           </thead>
           <tbody>
-            {GROUPS.map(([group, ions, note]) => (
+            {GUIDE_GROUPS.map(([group, ions, note]) => (
               <tr key={group}>
                 <td>{group}</td>
                 <td>{ions}</td>
@@ -159,7 +113,7 @@ export default function HowTo({ salts }: { salts: SaltLink[] }) {
             </tr>
           </thead>
           <tbody>
-            {ANIONS.map(([step, ions, note]) => (
+            {GUIDE_ANIONS.map(([step, ions, note]) => (
               <tr key={step}>
                 <td>{step}</td>
                 <td>{ions}</td>

@@ -1,7 +1,9 @@
 import Link from "next/link";
-import Layout from "@/components/Layout";
+import Layout, { AUTHOR_ID, ORG_ID, WEBSITE_ID } from "@/components/Layout";
 import styles from "@/styles/Content.module.css";
 import { Breadcrumbs, breadcrumbJsonLd } from "@/components/ContentBlocks";
+import { contentDate, Section } from "@/utils/listing";
+import DATES from "@/data/content-dates.json";
 
 export type HubCard = { href: string; title: string; text: string };
 
@@ -27,6 +29,10 @@ const HubPage: React.FC<HubPageProps> = ({
   footer,
 }) => {
   const url = `https://saltanalysis.com${path}`;
+  const sectionKey = path.replace(/^\//, "");
+  const dateModified = Object.prototype.hasOwnProperty.call(DATES, sectionKey)
+    ? contentDate(sectionKey as Section)
+    : contentDate("home");
   const crumbs = [
     { href: "/", label: "Salt Analysis" },
     { href: path, label: heading },
@@ -34,6 +40,7 @@ const HubPage: React.FC<HubPageProps> = ({
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": `${url}#itemlist`,
     name: heading,
     itemListElement: groups
       .flatMap((g) => g.cards)
@@ -44,13 +51,29 @@ const HubPage: React.FC<HubPageProps> = ({
         url: `https://saltanalysis.com${card.href}`,
       })),
   };
+  const collectionPage = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    name: heading,
+    description,
+    url,
+    inLanguage: "en-IN",
+    isAccessibleForFree: true,
+    dateModified,
+    isPartOf: { "@id": WEBSITE_ID },
+    author: { "@id": AUTHOR_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntity: { "@id": `${url}#itemlist` },
+  };
   return (
     <Layout
       title={title}
       description={description}
       canonicalUrl={url}
       keywords={keywords}
-      extraJsonLd={[breadcrumbJsonLd(crumbs), itemList]}
+      markdownUrl={`${url}.md`}
+      extraJsonLd={[breadcrumbJsonLd(crumbs), itemList, collectionPage]}
     >
       <main className={styles.page}>
         <Breadcrumbs items={crumbs} />
